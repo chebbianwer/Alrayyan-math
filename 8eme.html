@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Rayyan | الريان - 20 تمريناً تفاعلياً في الرياضيات (8 أساسي)</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* تنسيق الصيغ الرياضية لضمان عرض الكسور بسط فوق مقام من اليسار لليمين */
+        .math {
+            direction: ltr;
+            display: inline-block;
+            unicode-bidi: isolate;
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            font-weight: 700;
+            padding: 0 4px;
+            color: #0f172a;
+        }
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 3px;
+            font-size: 0.92em;
+            line-height: 1.15;
+        }
+        .frac .num {
+            border-bottom: 1.8px solid currentColor;
+            padding: 0 4px 1px;
+            min-width: 16px;
+            text-align: center;
+        }
+        .frac .den {
+            padding: 1px 4px 0;
+            min-width: 16px;
+            text-align: center;
+        }
+        /* حركة ظهور سلسة */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- الهيدر الرئيسي الثابت مع شعار Al Rayyan | الريان -->
+    <header class="bg-gradient-to-l from-slate-900 via-indigo-950 to-blue-900 text-white shadow-xl sticky top-0 z-30 border-b border-amber-400/30">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 sm:py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                
+                <!-- الشعار والعنوان -->
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 via-amber-400 to-yellow-200 text-slate-950 flex items-center justify-center font-black text-2xl shadow-lg shadow-amber-500/25 shrink-0 select-none border border-yellow-100">
+                        R
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-xl sm:text-2xl font-black tracking-wide text-amber-300" dir="ltr">Al Rayyan</span>
+                            <span class="text-indigo-400 font-light">|</span>
+                            <span class="text-xl sm:text-2xl font-extrabold text-white">الريان</span>
+                            <span class="bg-white/10 border border-white/20 text-sky-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full">8 أساسي • 20 تمريناً</span>
+                        </div>
+                        <p class="text-indigo-200 text-xs sm:text-sm mt-0.5">
+                            تمارين تفاعلية في الرياضيات: جمع وطرح وضرب الكسور مع الاختزال • تقايس المثلثات
+                        </p>
+                    </div>
+                </div>
+
+                <!-- بطاقات الإحصائيات وزر إعادة المحاولة -->
+                <div class="flex items-center gap-2.5 self-end md:self-auto">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl px-3.5 py-1.5 text-center">
+                        <div class="text-[10px] text-indigo-200">الإجابات الصحيحة</div>
+                        <div class="font-black text-base sm:text-lg leading-tight text-amber-300" id="score-display">0 / 20</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl px-3.5 py-1.5 text-center">
+                        <div class="text-[10px] text-indigo-200">نسبة النجاح</div>
+                        <div class="font-black text-base sm:text-lg leading-tight text-emerald-300" id="accuracy-display">0%</div>
+                    </div>
+                    <button onclick="openResetModal()" class="bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl shadow-md transition flex items-center gap-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        <span>إعادة المحاولة</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شريط التقدم الديناميكي -->
+            <div class="mt-3.5">
+                <div class="flex justify-between text-[11px] sm:text-xs text-indigo-100 mb-1">
+                    <span id="progress-text">تمت الإجابة على 0 من 20 تمريناً</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="w-full bg-slate-950/60 rounded-full h-2.5 overflow-hidden border border-white/10">
+                    <div id="progress-bar" class="bg-gradient-to-l from-emerald-400 to-teal-300 h-full rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-grow">
+
+        <!-- أزرار التصفية (الفلاتر) -->
+        <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-3 mb-5" id="filter-tabs">
+            <!-- يتم توليد الأزرار عبر JS -->
+        </div>
+
+        <!-- بانر التهنئة عند إتمام جميع التمارين الـ 20 -->
+        <div id="completion-banner" class="hidden mb-6 bg-white border-2 border-emerald-500 rounded-2xl p-6 shadow-lg text-center animate-fade-in">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3 text-3xl">🏆</div>
+            <h2 class="text-2xl font-black text-slate-800" id="final-title">أحسنت! لقد أنهيت جميع التمارين</h2>
+            <p class="text-slate-600 mt-1 text-base" id="final-message"></p>
+            <button onclick="openResetModal()" class="mt-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-2.5 rounded-xl transition shadow">
+                إعادة المحاولة من جديد
+            </button>
+        </div>
+
+        <!-- حاوية بطاقات التمارين -->
+        <div id="exercises-container" class="grid grid-cols-1 gap-6">
+            <!-- يتم توليد الـ 20 تمريناً عبر JS -->
+        </div>
+    </main>
+
+    <!-- التذييل -->
+    <footer class="bg-slate-900 text-slate-300 text-center py-5 text-xs mt-12 border-t border-slate-800">
+        <p class="font-bold text-amber-300 text-sm mb-1">Al Rayyan | الريان</p>
+        <p>منصة تعليمية تفاعلية لمادة الرياضيات (8 أساسي) • بالتوفيق في دراستكم</p>
+    </footer>
+
+    <!-- نافذة تأكيد إعادة المحاولة (بديل آمن عن confirm) -->
+    <div id="reset-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl animate-fade-in text-center">
+            <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-800">إعادة المحاولة؟</h3>
+            <p class="text-sm text-slate-600 mt-1">سيتم مسح جميع إجاباتك الحالية والبدء من الصفر.</p>
+            <div class="flex gap-3 mt-5">
+                <button onclick="confirmReset()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition">نعم، أعد البدء</button>
+                <button onclick="closeResetModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl transition">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // دالة مساعدة لإنشاء كسر أنيق بسط فوق مقام
+        const frac = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+
+        // تعريف المحاور والتبويبات
+        const TOPICS = [
+            { id: 'all', name: 'الكل (20)', color: 'bg-indigo-600' },
+            { id: 'fractions', name: 'العمليات على الكسور (10)', color: 'bg-blue-600' },
+            { id: 'triangles', name: 'تقايس المثلثات (10)', color: 'bg-emerald-600' }
+        ];
+
+        // رسومات SVG هندسية لتقايس المثلثات
+        const svgTwoTriangles = ({
+            v1 = ['A', 'B', 'C'],
+            v2 = ['D', 'E', 'F'],
+            markSide1 = '', // 'tick1' | 'tick2' | 'tick3'
+            lbl1 = ['', '', ''], // [AB, AC, BC]
+            lbl2 = ['', '', ''], // [DE, DF, EF]
+            angle1 = [false, false, false], // [A, B, C]
+            angle2 = [false, false, false], // [D, E, F]
+            angleTxt1 = ['', '', ''],
+            angleTxt2 = ['', '', '']
+        }) => {
+            const drawTick = (x1, y1, x2, y2, count) => {
+                if (!count) return '';
+                const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+                const dx = x2 - x1, dy = y2 - y1;
+                const len = Math.hypot(dx, dy) || 1;
+                const nx = -dy / len * 5, ny = dx / len * 5;
+                const ux = dx / len * 4, uy = dy / len * 4;
+                let lines = '';
+                for (let i = 0; i < count; i++) {
+                    const offset = (i - (count - 1) / 2) * 1.1;
+                    const cx = mx + ux * offset, cy = my + uy * offset;
+                    lines += `<line x1="${cx - nx}" y1="${cy - ny}" x2="${cx + nx}" y2="${cy + ny}" stroke="#dc2626" stroke-width="2"/>`;
+                }
+                return lines;
+            };
+            return `
+            <svg viewBox="0 0 360 150" class="w-full max-w-[380px] h-auto mx-auto bg-slate-50 rounded-xl border border-slate-200 p-2">
+                <!-- المثلث الأول -->
+                <polygon points="85,22 25,122 145,122" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>
+                <text x="80" y="16" font-size="13" font-weight="bold" fill="#0f172a">${v1[0]}</text>
+                <text x="10" y="128" font-size="13" font-weight="bold" fill="#0f172a">${v1[1]}</text>
+                <text x="150" y="128" font-size="13" font-weight="bold" fill="#0f172a">${v1[2]}</text>
+                ${angle1[0] ? `<path d="M 73,42 A 22,22 0 0,0 97,42" fill="none" stroke="#d97706" stroke-width="2.2"/>` : ''}
+                ${angle1[1] ? `<path d="M 48,122 A 23,23 0 0,0 37,102" fill="none" stroke="#d97706" stroke-width="2.2"/>` : ''}
+                ${angle1[2] ? `<path d="M 133,102 A 23,23 0 0,0 122,122" fill="none" stroke="#d97706" stroke-width="2.2"/>` : ''}
+                ${angleTxt1[0] ? `<text x="74" y="57" font-size="10.5" font-weight="bold" fill="#b45309">${angleTxt1[0]}</text>` : ''}
+                ${angleTxt1[1] ? `<text x="48" y="114" font-size="10.5" font-weight="bold" fill="#b45309">${angleTxt1[1]}</text>` : ''}
+                ${angleTxt1[2] ? `<text x="104" y="114" font-size="10.5" font-weight="bold" fill="#b45309">${angleTxt1[2]}</text>` : ''}
+                ${lbl1[0] ? `<text x="26" y="70" font-size="10.5" font-weight="bold" fill="#1e40af">${lbl1[0]}</text>` : ''}
+                ${lbl1[1] ? `<text x="122" y="70" font-size="10.5" font-weight="bold" fill="#1e40af">${lbl1[1]}</text>` : ''}
+                ${lbl1[2] ? `<text x="75" y="139" font-size="10.5" font-weight="bold" fill="#1e40af">${lbl1[2]}</text>` : ''}
+                ${markSide1 === 'sss' ? drawTick(85,22,25,122,1) + drawTick(85,22,145,122,2) + drawTick(25,122,145,122,3) : ''}
+                ${markSide1 === 'sas' ? drawTick(85,22,25,122,1) + drawTick(85,22,145,122,2) : ''}
+                ${markSide1 === 'asa' ? drawTick(25,122,145,122,1) : ''}
+
+                <!-- علامة التقايس -->
+                <text x="172" y="82" font-size="18" font-weight="bold" fill="#059669">≅</text>
+
+                <!-- المثلث الثاني -->
+                <polygon points="275,22 215,122 335,122" fill="#dcfce7" stroke="#047857" stroke-width="2.2"/>
+                <text x="270" y="16" font-size="13" font-weight="bold" fill="#0f172a">${v2[0]}</text>
+                <text x="200" y="128" font-size="13" font-weight="bold" fill="#0f172a">${v2[1]}</text>
+                <text x="340" y="128" font-size="13" font-weight="bold" fill="#0f172a">${v2[2]}</text>
+                ${angle2[0] ? `<path d="M 263,42 A 22,22 0 0,0 287,42" fill="none" stroke="#d97706" stroke-width="2.2"/>` : ''}
+                ${angle2[1] ? `<path d="M 238,122 A 23,23 0 0,0 227,102" fill="none" stroke="#d97706" stroke-width="2.2"/>` : ''}
+                ${angle2[2] ? `<path d="M 323,102 A 23,23 0 0,0 312,122" fill="none" stroke="#d97706" stroke-width="2.2"/>` : ''}
+                ${angleTxt2[0] ? `<text x="264" y="57" font-size="10.5" font-weight="bold" fill="#b45309">${angleTxt2[0]}</text>` : ''}
+                ${angleTxt2[1] ? `<text x="238" y="114" font-size="10.5" font-weight="bold" fill="#b45309">${angleTxt2[1]}</text>` : ''}
+                ${angleTxt2[2] ? `<text x="294" y="114" font-size="10.5" font-weight="bold" fill="#b45309">${angleTxt2[2]}</text>` : ''}
+                ${lbl2[0] ? `<text x="216" y="70" font-size="10.5" font-weight="bold" fill="#065f46">${lbl2[0]}</text>` : ''}
+                ${lbl2[1] ? `<text x="312" y="70" font-size="10.5" font-weight="bold" fill="#065f46">${lbl2[1]}</text>` : ''}
+                ${lbl2[2] ? `<text x="265" y="139" font-size="10.5" font-weight="bold" fill="#065f46">${lbl2[2]}</text>` : ''}
+                ${markSide1 === 'sss' ? drawTick(275,22,215,122,1) + drawTick(275,22,335,122,2) + drawTick(215,122,335,122,3) : ''}
+                ${markSide1 === 'sas' ? drawTick(275,22,215,122,1) + drawTick(275,22,335,122,2) : ''}
+                ${markSide1 === 'asa' ? drawTick(215,122,335,122,1) : ''}
+            </svg>`;
+        };
+
+        // رسم مثلثين متشاركين في ضلع مشترك (متوازي أضلاع أو معين / ارتفاع)
+        const svgSharedSide = () => `
+            <svg viewBox="0 0 260 150" class="w-full max-w-[280px] h-auto mx-auto bg-slate-50 rounded-xl border border-slate-200 p-2">
+                <polygon points="130,18 35,120 130,120" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+                <polygon points="130,18 225,120 130,120" fill="#dcfce7" stroke="#047857" stroke-width="2"/>
+                <line x1="130" y1="18" x2="130" y2="120" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4,2"/>
+                <rect x="118" y="108" width="12" height="12" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+                <text x="125" y="13" font-size="13" font-weight="bold">A</text>
+                <text x="20" y="126" font-size="13" font-weight="bold">B</text>
+                <text x="230" y="126" font-size="13" font-weight="bold">C</text>
+                <text x="124" y="138" font-size="13" font-weight="bold" fill="#dc2626">H</text>
+                <text x="58" y="64" font-size="11" font-weight="bold" fill="#1e40af">AB</text>
+                <text x="184" y="64" font-size="11" font-weight="bold" fill="#065f46">AC</text>
+                <line x1="76" y1="68" x2="86" y2="75" stroke="#dc2626" stroke-width="2"/>
+                <line x1="184" y1="68" x2="174" y2="75" stroke="#dc2626" stroke-width="2"/>
+            </svg>`;
+
+        // رسم مثلثين متقابلين بالرأس (فراشة متقايسة)
+        const svgVerticalAngles = () => `
+            <svg viewBox="0 0 260 150" class="w-full max-w-[280px] h-auto mx-auto bg-slate-50 rounded-xl border border-slate-200 p-2">
+                <polygon points="45,25 45,125 130,75" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+                <polygon points="215,25 215,125 130,75" fill="#dcfce7" stroke="#047857" stroke-width="2"/>
+                <path d="M 110,63 A 22,22 0 0,0 110,87" fill="none" stroke="#d97706" stroke-width="2.2"/>
+                <path d="M 150,63 A 22,22 0 0,1 150,87" fill="none" stroke="#d97706" stroke-width="2.2"/>
+                <text x="30" y="25" font-size="13" font-weight="bold">A</text>
+                <text x="30" y="130" font-size="13" font-weight="bold">B</text>
+                <text x="125" y="62" font-size="13" font-weight="bold" fill="#b45309">O</text>
+                <text x="221" y="25" font-size="13" font-weight="bold">C</text>
+                <text x="221" y="130" font-size="13" font-weight="bold">D</text>
+                <text x="80" y="42" font-size="10" font-weight="bold" fill="#1e40af">OA=OC</text>
+                <text x="148" y="114" font-size="10" font-weight="bold" fill="#065f46">OB=OD</text>
+            </svg>`;
+
+        // ============================================================
+        // جميع التمارين الـ 20 كاملة
+        // ============================================================
+        const exercises = [
+            // ---------- المحور الأول: جمع وطرح وضرب الكسور مع الاختزال (1 - 10) ----------
+            {
+                id: 1, topic: 'fractions', topicLabel: 'العمليات على الكسور',
+                question: `احسب وبسّط إلى أقصى حد: <span class="math">${frac('2','3')} + ${frac('5','6')}</span>`,
+                svg: null,
+                options: [
+                    `<span class="math">${frac('7','9')}</span>`,
+                    `<span class="math">${frac('3','2')}</span>`,
+                    `<span class="math">${frac('7','6')}</span>`,
+                    `<span class="math">${frac('9','6')}</span>`
+                ],
+                correct: 1,
+                explanation: `نوحّد المقامين على <span class="math">6</span>:<br><span class="math">${frac('2×2','3×2')} + ${frac('5','6')} = ${frac('4','6')} + ${frac('5','6')} = ${frac('9','6')}</span><br>ثم نختزل بقسمة البسط والمقام على <span class="math">3</span>: <span class="math">${frac('9÷3','6÷3')} = ${frac('3','2')}</span>.`
+            },
+            {
+                id: 2, topic: 'fractions', topicLabel: 'العمليات على الكسور',
+                question: `احسب واختزل النتيجة: <span class="math">${frac('7','4')} - ${frac('5','12')}</span>`,
+                svg: null,
+                options: [
+                    `<span class="math">${frac('4','3')}</span>`,
+                    `<span class="math">${frac('2','8')}</span>`,
+                    `<span class="math">${frac('16','12')}</span>`,
+                    `<span class="math">${frac('5','3')}</span>`
+                ],
+                correct: 0,
+                explanation: `نوحّد المقامين على <span class="math">12</span>:<br><span class="math">${frac('7×3','4×3')} - ${frac('5','12')} = ${frac('21','12')} - ${frac('5','12')} = ${frac('16','12')}</span><br>نختزل على <span class="math">4</span>: <span class="math">${frac('16÷4','12÷4')} = ${frac('4','3')}</span>.`
+            },
+            {
+                id: 3, topic: 'fractions', topicLabel: 'العمليات على الكسور',
+                question: `احسب باستعمال الاختزال قبل الضرب: <span class="math">${frac('3','5')} × ${frac('10','9')}</span>`,
+                svg: null,
+                options: [
+                    `<span class="math">${frac('30','45')}</span>`,
+                    `<span class="math">${frac('2','3')}</span>`,
+                    `<span class="math">${frac('1','3')}</span>`,
+                    `<span class="math">${frac('3','2')}</span>`
+                ],
+                correct: 1,
+                explanation: `نختزل <span class="math">10</span> مع <span class="math">5</span> (يبقى <span class="math">2</span> في البسط) و<span class="math">3</span> مع <span class="math">9</span> (يبقى <span class="math">3</span> في المقام):<br><span class="math">${frac('3','5')} × ${frac('10','9')} = ${frac('1×2','1×3')} = ${frac('2','3')}</span>.`
+            },
+            {
+                id: 4, topic: 'fractions', topicLabel: 'العمليات على الكسور',
+                question: `احسب واختزل النتيجة: <span class="math">${frac('-4','7')} × ${frac('14','16')}</span>`,
+                svg: null,
+                options: [
+                    `<span class="math">${frac('1','2')}</span>`,
+                    `<span class="math">${frac('-1','2')}</span>`,
+                    `<span class="math">${frac('-2','4')}</span>`,
+                    `<span class="math">${frac('-4','11')}</span>`
+                ],
+                correct: 1,
+                explanation: `نختزل <span class="math">14</span> مع <span class="math">7</span> (= <span class="math">2</span>) و<span class="math">-4</span> مع <span class="math">16</span> (= <span class="math">${frac('-1','4')}</span>):<br><span class="math">${frac('-1','1')} × ${frac('2','4')} = ${frac('-2','4')} = ${frac('-1','2')}</span>.`
+            },
+            {
+                id: 5, topic: 'fractions', topicLabel: 'العمليات على الكسور',
+                question: `احسب بأبسط صورة ممكنة: <span class="math">${frac('3','4')} + ${frac('1','6')}</span>`,
+                svg: null,
+                options: [
+                    `<span class="math">${frac('4','10')}</span>`,
+                    `<span class="math">${frac('11','12')}</span>`,
+                    `<span class="math">${frac('10','12')}</span>`,
+                    `<span class="math">${frac('5','6')}</span>`
+                ],
+                correct: 1,
+                explanation: `المقام المشترك الأصغر لـ <span class="math">4</span> و <span class="math">6</span> هو <span class="math">12</span>:<br><span class="math">${frac('3×3','4×3')} + ${frac('1×2','6×2')} = ${frac('9','12')} + ${frac('2','12')} = ${frac('11','12')}</span> (كسر غير قابل للاختزال).`
+            },
+            {
+                id: 6, topic: 'fractions', topicLabel: 'العمليات على الكسور',
+                question: `احسب وبسّط: <span class="math">${frac('5','8')} - ${frac('1','3')}</span>`,
+                svg: null,
+                options: [
+                    `<span class="math">${frac('7','24')}</span>`,
+                    `<span class="math">${frac('4','5')}</span>`,
+                    `<span class="math">${frac('1','6')}</span>`,
+                    `<span class="math">${frac('11','24')}</span>`
+                ],
+                correct: 0,
+                explanation: `المقام المشترك هو <span class="math">24</span>:<br><span class="math">${frac('5×3','8×3')} - ${frac('1×8','3×8')} = ${frac('15','24')} - ${frac('8','24')} = ${frac('7','24')}</span>.`
+            },
+            {
+                id: 7, topic: 'fractions', topicLabel: 'العمليات على الكسور',
+                question: `احسب سلسلة العمليات التالية (احترم الأولوية): <span class="math">${frac('1','2')} + ${frac('1','3')} × ${frac('3','4')}</span>`,
+                svg: null,
+                options: [
+                    `<span class="math">${frac('5','8')}</span>`,
+                    `<span class="math">${frac('3','4')}</span>`,
+                    `<span class="math">${frac('5','4')}</span>`,
+                    `<span class="math">${frac('2','3')}</span>`
+                ],
+                correct: 1,
+                explanation: `الأولوية للضرب: <span class="math">${frac('1','3')} × ${frac('3','4')} = ${frac('1','4')}</span> (باختزال <span class="math">3</span>).<br>ثم الجمع: <span class="math">${frac('1','2')} + ${frac('1','4')} = ${frac('2','4')} + ${frac('1','4')} = ${frac('3','4')}</span>.`
+            },
+            {
+                id: 8, topic: 'fractions', topicLabel: 'العمليات على الكسور',
+                question: `احسب: <span class="math">${frac('-5','6')} × ${frac('-12','25')}</span>`,
+                svg: null,
+                options: [
+                    `<span class="math">${frac('-2','5')}</span>`,
+                    `<span class="math">${frac('2','5')}</span>`,
+                    `<span class="math">${frac('60','150')}</span>`,
+                    `<span class="math">${frac('1','5')}</span>`
+                ],
+                correct: 1,
+                explanation: `جذاء عددين سالبين هو عدد موجب. نختزل <span class="math">12</span> مع <span class="math">6</span> (= <span class="math">2</span>) و<span class="math">5</span> مع <span class="math">25</span> (= <span class="math">${frac('1','5')}</span>):<br><span class="math">${frac('5','6')} × ${frac('12','25')} = ${frac('2','5')}</span>.`
+            },
+            {
+                id: 9, topic: 'fractions', topicLabel: 'العمليات على الكسور',
+                question: `احسب وبسّط: <span class="math">(${frac('2','3')} - ${frac('1','6')}) × ${frac('4','5')}</span>`,
+                svg: null,
+                options: [
+                    `<span class="math">${frac('2','5')}</span>`,
+                    `<span class="math">${frac('4','10')}</span>`,
+                    `<span class="math">${frac('1','5')}</span>`,
+                    `<span class="math">${frac('3','5')}</span>`
+                ],
+                correct: 0,
+                explanation: `الأولوية للأقواس: <span class="math">${frac('2','3')} - ${frac('1','6')} = ${frac('4','6')} - ${frac('1','6')} = ${frac('3','6')} = ${frac('1','2')}</span>.<br>ثم نضرب: <span class="math">${frac('1','2')} × ${frac('4','5')} = ${frac('2','5')}</span>.`
+            },
+            {
+                id: 10, topic: 'fractions', topicLabel: 'العمليات على الكسور',
+                question: `احسب: <span class="math">2 - ${frac('3','4')} + ${frac('1','8')}</span>`,
+                svg: null,
+                options: [
+                    `<span class="math">${frac('11','8')}</span>`,
+                    `<span class="math">${frac('9','8')}</span>`,
+                    `<span class="math">${frac('13','8')}</span>`,
+                    `<span class="math">${frac('5','4')}</span>`
+                ],
+                correct: 0,
+                explanation: `نوحّد جميع المقامات على <span class="math">8</span>:<br><span class="math">${frac('16','8')} - ${frac('6','8')} + ${frac('1','8')} = ${frac('10 + 1','8')} = ${frac('11','8')}</span>.`
+            },
+
+            // ---------- المحور الثاني: تقايس المثلثات (11 - 20) ----------
+            {
+                id: 11, topic: 'triangles', topicLabel: 'تقايس المثلثات',
+                question: `في المثلثين <span class="math">ABC</span> و <span class="math">DEF</span> لدينا: <span class="math">AB = DE</span> و <span class="math">AC = DF</span> و <span class="math">BC = EF</span>. ما هي حالة تقايسهما؟`,
+                svg: svgTwoTriangles({ markSide1: 'sss' }),
+                options: [`ض - ض - ض (الأضلاع الثلاثة)`, `ض - ز - ض`, `ز - ض - ز`, `غير متقايسين`],
+                correct: 0,
+                explanation: `بما أن كل ضلع في المثلث الأول يساوي الضلع الموافق له في المثلث الثاني (<span class="math">AB=DE, AC=DF, BC=EF</span>)، فالمثلثان متقايسان حسب الحالة الثالثة: <strong>ض - ض - ض</strong>.`
+            },
+            {
+                id: 12, topic: 'triangles', topicLabel: 'تقايس المثلثات',
+                question: `إذا كان <span class="math">AB = DE = 5 cm</span> و <span class="math">AC = DF = 6 cm</span> والزاوية المحصورة بينهما <span class="math">Â = D̂ = 50°</span>، فالمثلثان متقايسان حسب:`,
+                svg: svgTwoTriangles({ markSide1: 'sas', lbl1: ['5','6',''], lbl2: ['5','6',''], angle1: [true,false,false], angle2: [true,false,false], angleTxt1: ['50°','',''], angleTxt2: ['50°','',''] }),
+                options: [`ض - ز - ض`, `ض - ض - ض`, `ز - ض - ز`, `زاوية واحدة فقط`],
+                correct: 0,
+                explanation: `تساوي ضلعين والزاوية المحصورة بينهما في كل مثلث يحقق حالة التقايس: <strong>ض - ز - ض</strong>.`
+            },
+            {
+                id: 13, topic: 'triangles', topicLabel: 'تقايس المثلثات',
+                question: `في المثلثين <span class="math">ABC</span> و <span class="math">DEF</span> لدينا: <span class="math">BC = EF = 7 cm</span> و <span class="math">B̂ = Ê = 45°</span> و <span class="math">Ĉ = F̂ = 60°</span>. ما هي حالة التقايس؟`,
+                svg: svgTwoTriangles({ markSide1: 'asa', lbl1: ['','','7 cm'], lbl2: ['','','7 cm'], angle1: [false,true,true], angle2: [false,true,true], angleTxt1: ['','45°','60°'], angleTxt2: ['','45°','60°'] }),
+                options: [`ض - ض - ض`, `ض - ز - ض`, `ز - ض - ز`, `لا يمكن الجزم`],
+                correct: 2,
+                explanation: `بما أن ضلعاً (<span class="math">BC=EF</span>) والزاويتين المجاورتين له متساوية، فالمثلثان متقايسان حسب حالة: <strong>ز - ض - ز</strong>.`
+            },
+            {
+                id: 14, topic: 'triangles', topicLabel: 'تقايس المثلثات',
+                question: `المثلث <span class="math">ABC</span> متساوي الضلعين قمته <span class="math">A</span> (<span class="math">AB = AC</span>)، و<span class="math">[AH]</span> ارتفاع عمودي على <span class="math">[BC]</span>. لماذا يتقايس المثلثان <span class="math">ABH</span> و <span class="math">ACH</span>؟`,
+                svg: svgSharedSide(),
+                options: [`لأنهما قائمان ولهما وتر وضلع مشترك`, `حسب حالة ز-ض-ز فقط`, `ليس لهما ضلع مشترك`, `غير متقايسين`],
+                correct: 0,
+                explanation: `المثلثان قائمان في <span class="math">H</span>، ووتراهما متساويان (<span class="math">AB = AC</span>)، والضلع <span class="math">[AH]</span> مشترك بينهما. إذن هما متقايسان (تقايس مثلثين قائمين: وتر وضلع).`
+            },
+            {
+                id: 15, topic: 'triangles', topicLabel: 'تقايس المثلثات',
+                question: `يتقاطع المستقيمان <span class="math">(AC)</span> و <span class="math">(BD)</span> في <span class="math">O</span> بحيث <span class="math">OA = OC</span> و <span class="math">OB = OD</span>. المثلثان <span class="math">OAB</span> و <span class="math">OCD</span> متقايسان لأن:`,
+                svg: svgVerticalAngles(),
+                options: [`ضلعان والزاوية المتقابلة بالرأس (ض-ز-ض)`, `ض-ض-ض`, `ز-ض-ز`, `قائمان في O`],
+                correct: 0,
+                explanation: `لدينا <span class="math">OA = OC</span> و <span class="math">OB = OD</span> والزاويتان <span class="math">AÔB = CÔD</span> متقابلتان بالرأس (متقايستان). إذن يتقايسان حسب حالة <strong>ض - ز - ض</strong>.`
+            },
+            {
+                id: 16, topic: 'triangles', topicLabel: 'تقايس المثلثات',
+                question: `إذا كان المثلثان <span class="math">ABC</span> و <span class="math">DEF</span> متقايسين بحيث <span class="math">A</span> توافق <span class="math">D</span> و <span class="math">B</span> توافق <span class="math">E</span> و <span class="math">C</span> توافق <span class="math">F</span>.<br>إذا كان <span class="math">AB = 6 cm</span> و <span class="math">Ĉ = 40°</span>، فما قيمة <span class="math">DE</span>؟`,
+                svg: svgTwoTriangles({ lbl1: ['6 cm','',''], lbl2: ['?','',''], angle1: [false,false,true], angle2: [false,false,true], angleTxt1: ['','','40°'], angleTxt2: ['','','40°'] }),
+                options: [`<span class="math">40 cm</span>`, `<span class="math">6 cm</span>`, `<span class="math">12 cm</span>`, `<span class="math">3 cm</span>`],
+                correct: 1,
+                explanation: `من تقايس المثلثين، كل ضلع يساوي الضلع الموافق له. وبما أن <span class="math">AB</span> يوافق <span class="math">DE</span>، فإن <span class="math">DE = AB = 6 cm</span>.`
+            },
+            {
+                id: 17, topic: 'triangles', topicLabel: 'تقايس المثلثات',
+                question: `في المثلثين المتقايسين <span class="math">ABC ≅ DEF</span>، إذا كانت <span class="math">Â = 65°</span> و <span class="math">B̂ = 55°</span>، فما قياس الزاوية <span class="math">F̂</span>؟`,
+                svg: svgTwoTriangles({ angle1: [true,true,false], angle2: [false,false,true], angleTxt1: ['65°','55°',''], angleTxt2: ['','','?'] }),
+                options: [`<span class="math">65°</span>`, `<span class="math">55°</span>`, `<span class="math">60°</span>`, `<span class="math">120°</span>`],
+                correct: 2,
+                explanation: `مجموع زوايا المثلث <span class="math">180°</span>، إذن <span class="math">Ĉ = 180° - (65° + 55°) = 60°</span>. وبما أن <span class="math">F̂</span> توافق <span class="math">Ĉ</span> فإن <span class="math">F̂ = 60°</span>.`
+            },
+            {
+                id: 18, topic: 'triangles', topicLabel: 'تقايس المثلثات',
+                question: `أي من الشروط التالية <strong>لا تكفي</strong> وحدها لإثبات تقايس مثلثين؟`,
+                svg: svgTwoTriangles({ angle1: [true,true,true], angle2: [true,true,true] }),
+                options: [`تساوي الأضلاع الثلاثة (ض-ض-ض)`, `تساوي الزوايا الثلاث (ز-ز-ز)`, `تساوي ضلعين والزاوية المحصورة`, `تساوي ضلع والزاويتين المجاورتين`],
+                correct: 1,
+                explanation: `تساوي الزوايا الثلاث (ز-ز-ز) يثبت <strong>التشابه</strong> فقط ولا يثبت التقايس (قد يكون أحد المثلثين تكبيراً للآخر).`
+            },
+            {
+                id: 19, topic: 'triangles', topicLabel: 'تقايس المثلثات',
+                question: `في المثلثين المتقايسين في وضعية <span class="math">OAB ≅ OCD</span>، إذا كان طول <span class="math">AB = 4.5 cm</span>، فإن طول الضلع <span class="math">CD</span> يساوي:`,
+                svg: svgVerticalAngles(),
+                options: [`<span class="math">9 cm</span>`, `<span class="math">4.5 cm</span>`, `<span class="math">2.25 cm</span>`, `<span class="math">5 cm</span>`],
+                correct: 1,
+                explanation: `بما أن المثلثين <span class="math">OAB</span> و <span class="math">OCD</span> متقايسان، فإن الضلعين الموافقين للزاويتين المتقابلتين بالرأس متساويان: <span class="math">CD = AB = 4.5 cm</span>.`
+            },
+            {
+                id: 20, topic: 'triangles', topicLabel: 'تقايس المثلثات',
+                question: `في المثلث المتساوي الضلعين <span class="math">ABC</span> (<span class="math">AB = AC</span>)، من تقايس <span class="math">ABH</span> و <span class="math">ACH</span> نستنتج أن:`,
+                svg: svgSharedSide(),
+                options: [`<span class="math">BH = CH</span> (أي H منتصف [BC])`, `<span class="math">AB = BC</span>`, `<span class="math">AH = BC</span>`, `<span class="math">BH = 2 × CH</span>`],
+                correct: 0,
+                explanation: `من تقايس المثلثين <span class="math">ABH</span> و <span class="math">ACH</span> نستنتج أن الضلعين المتناظرين متساويان، أي <span class="math">BH = CH</span>، ومنه <span class="math">H</span> منتصف <span class="math">[BC]</span>.`
+            }
+        ];
+
+        // حالة التطبيق
+        let activeFilter = 'all';
+        let userAnswers = {};
+
+        // رسم أزرار التصفية
+        function renderTabs() {
+            const container = document.getElementById('filter-tabs');
+            container.innerHTML = TOPICS.map(t => {
+                const isActive = activeFilter === t.id;
+                const classes = isActive
+                    ? `${t.color} text-white shadow-md scale-[1.02]`
+                    : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200';
+                return `
+                    <button onclick="setFilter('${t.id}')" class="whitespace-nowrap px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 ${classes}">
+                        ${t.name}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setFilter(topicId) {
+            activeFilter = topicId;
+            renderTabs();
+            renderExercises();
+        }
+
+        function getTopicBadgeClass(topic) {
+            return topic === 'fractions'
+                ? 'bg-blue-100 text-blue-700'
+                : 'bg-emerald-100 text-emerald-700';
+        }
+
+        // عرض التمارين
+        function renderExercises() {
+            const container = document.getElementById('exercises-container');
+            const filtered = activeFilter === 'all'
+                ? exercises
+                : exercises.filter(ex => ex.topic === activeFilter);
+
+            container.innerHTML = filtered.map(ex => {
+                const answeredIdx = userAnswers[ex.id];
+                const isAnswered = answeredIdx !== undefined;
+                const isCorrect = answeredIdx === ex.correct;
+                const letters = ['أ', 'ب', 'ج', 'د'];
+
+                const optionsHtml = ex.options.map((opt, idx) => {
+                    let btnClass = 'bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 border-slate-200 text-slate-800 cursor-pointer';
+                    let badge = '';
+
+                    if (isAnswered) {
+                        if (idx === ex.correct) {
+                            btnClass = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold ring-1 ring-emerald-500 cursor-default';
+                            badge = `<span class="text-emerald-600 font-black text-lg">✓</span>`;
+                        } else if (idx === answeredIdx) {
+                            btnClass = 'bg-rose-50 border-rose-500 text-rose-900 font-bold ring-1 ring-rose-500 cursor-default';
+                            badge = `<span class="text-rose-600 font-black text-lg">✗</span>`;
+                        } else {
+                            btnClass = 'bg-slate-50 border-slate-200 text-slate-400 opacity-70 cursor-default';
+                        }
+                    }
+
+                    return `
+                        <button
+                            onclick="selectAnswer(${ex.id}, ${idx})"
+                            ${isAnswered ? 'disabled' : ''}
+                            class="w-full text-right p-3.5 rounded-xl border-2 transition-all duration-200 flex items-center justify-between gap-3 ${btnClass}">
+                            <div class="flex items-center gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-white border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">${letters[idx]}</span>
+                                <span class="text-sm sm:text-base">${opt}</span>
+                            </div>
+                            ${badge}
+                        </button>
+                    `;
+                }).join('');
+
+                const feedbackHtml = isAnswered ? `
+                    <div class="mt-4 p-4 rounded-xl border-r-4 animate-fade-in ${isCorrect ? 'bg-emerald-50 border-emerald-500 text-emerald-900' : 'bg-rose-50 border-rose-500 text-rose-900'}">
+                        <div class="font-bold text-sm mb-1">
+                            ${isCorrect ? '✅ إجابة صحيحة! أحسنت.' : '❌ إجابة غير صحيحة. إليك خطوات الحل:'}
+                        </div>
+                        <div class="text-xs sm:text-sm leading-relaxed">${ex.explanation}</div>
+                    </div>
+                ` : '';
+
+                const svgHtml = ex.svg ? `<div class="my-4 flex justify-center">${ex.svg}</div>` : '';
+
+                return `
+                    <article id="ex-${ex.id}" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 transition hover:shadow-md">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold px-3 py-1 rounded-full ${getTopicBadgeClass(ex.topic)}">
+                                ${ex.topicLabel}
+                            </span>
+                            <span class="text-xs font-bold text-slate-400">تمرين ${ex.id} من 20</span>
+                        </div>
+
+                        <h2 class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed mb-2">
+                            ${ex.question}
+                        </h2>
+
+                        ${svgHtml}
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                            ${optionsHtml}
+                        </div>
+
+                        ${feedbackHtml}
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function selectAnswer(exId, optionIdx) {
+            if (userAnswers[exId] !== undefined) return;
+            userAnswers[exId] = optionIdx;
+            updateStats();
+            renderExercises();
+        }
+
+        function updateStats() {
+            const total = exercises.length;
+            const answeredCount = Object.keys(userAnswers).length;
+            let score = 0;
+
+            for (const [id, ansIdx] of Object.entries(userAnswers)) {
+                const ex = exercises.find(e => e.id === Number(id));
+                if (ex && ex.correct === ansIdx) {
+                    score++;
+                }
+            }
+
+            const progressPercent = Math.round((answeredCount / total) * 100);
+            const accuracyPercent = answeredCount > 0 ? Math.round((score / answeredCount) * 100) : 0;
+
+            document.getElementById('score-display').textContent = `${score} / ${total}`;
+            document.getElementById('accuracy-display').textContent = `${accuracyPercent}%`;
+            document.getElementById('progress-text').textContent = `تمت الإجابة على ${answeredCount} من ${total} تمريناً`;
+            document.getElementById('progress-percent').textContent = `${progressPercent}%`;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            const banner = document.getElementById('completion-banner');
+            if (answeredCount === total) {
+                banner.classList.remove('hidden');
+                const title = document.getElementById('final-title');
+                const msg = document.getElementById('final-message');
+                if (score >= 17) {
+                    title.textContent = 'ممتاز جداً! بطل الرياضيات';
+                    msg.textContent = `حصلت على ${score} من ${total} (${accuracyPercent}%). إتقان رائع للكسور وتقايس المثلثات!`;
+                } else if (score >= 12) {
+                    title.textContent = 'أحسنت! نتيجة جيدة جداً';
+                    msg.textContent = `حصلت على ${score} من ${total} (${accuracyPercent}%). راجع التمارين التي أخطأت فيها لتصل للعلامة الكاملة.`;
+                } else {
+                    title.textContent = 'بداية طيبة! واصل التدريب';
+                    msg.textContent = `حصلت على ${score} من ${total} (${accuracyPercent}%). اقرأ الشروحات جيداً وأعد المحاولة لتحسين مستواك.`;
+                }
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        function openResetModal() {
+            if (Object.keys(userAnswers).length === 0) return;
+            document.getElementById('reset-modal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.add('hidden');
+        }
+
+        function confirmReset() {
+            userAnswers = {};
+            closeResetModal();
+            updateStats();
+            renderExercises();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.onload = function() {
+            renderTabs();
+            updateStats();
+            renderExercises();
+        };
+    </script>
+</body>
+</html>
