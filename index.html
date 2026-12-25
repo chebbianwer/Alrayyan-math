@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Rayyan | الريان - بوابة التمارين التفاعلية في الرياضيات</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* خلفية شبكية خفيفة للواجهة العلوية */
+        .hero-pattern {
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(135deg, #090e26 0%, #172554 50%, #1e1b4b 100%);
+            background-size: 28px 28px, 100% 100%;
+        }
+        /* تأثير الرفع والإضاءة الخفيفة عند التمرير على البطاقات */
+        .level-card {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+        .level-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px -12px rgba(15, 23, 42, 0.14);
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.45s ease-out forwards;
+        }
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.65; }
+        }
+        .pulse-dot {
+            animation: pulseDot 1.8s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- الواجهة العلوية (Hero Header) -->
+    <header class="hero-pattern text-white relative overflow-hidden border-b border-amber-400/30 shadow-2xl">
+        <!-- دوائر إضاءة زخرفية -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-emerald-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 py-10 sm:py-14 relative z-10 text-center">
+            
+            <!-- شارة الشعار الرئيسية -->
+            <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-2 mb-6 shadow-lg">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-amber-400 to-yellow-200 text-slate-950 flex items-center justify-center font-black text-xl shadow-md select-none">
+                    R
+                </div>
+                <div class="flex items-center gap-2 text-lg sm:text-xl font-black">
+                    <span class="text-amber-300 tracking-wide" dir="ltr">Al Rayyan</span>
+                    <span class="text-indigo-300 font-light">|</span>
+                    <span class="text-white">الريان</span>
+                </div>
+            </div>
+
+            <!-- العنوان الرئيسي -->
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight mb-3">
+                بوابة التمارين التفاعلية في الرياضيات
+            </h1>
+
+            <!-- العنوان الفرعي -->
+            <p class="text-indigo-100 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+                الأستاذ أنور — تمارين وتحديات تفاعلية حسب المستوى الدراسي
+            </p>
+
+            <!-- شارة حساب التواصل الاجتماعي -->
+            <div class="mt-4 flex justify-center">
+                <span dir="ltr" class="inline-flex items-center gap-1.5 bg-slate-900/60 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full shadow-inner">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
+                    </svg>
+                    <span>alrayyanmathematics</span>
+                </span>
+            </div>
+
+            <!-- شريط المميزات السريعة -->
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 text-xs sm:text-sm font-bold">
+                <div class="flex items-center gap-2 bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 px-4 py-2 rounded-xl">
+                    <span>⚡</span>
+                    <span>تصحيح فوري</span>
+                </div>
+                <div class="flex items-center gap-2 bg-sky-500/15 border border-sky-400/30 text-sky-200 px-4 py-2 rounded-xl">
+                    <span>💡</span>
+                    <span>شرح مفصل</span>
+                </div>
+                <div class="flex items-center gap-2 bg-amber-500/15 border border-amber-400/30 text-amber-200 px-4 py-2 rounded-xl">
+                    <span>🏆</span>
+                    <span>ألعاب وتحديات</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-6xl w-full mx-auto px-4 py-8 sm:py-10 flex-grow">
+
+        <!-- شريط البحث والتصفية -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 sm:p-4 mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            
+            <!-- أزرار تصفية المرحلة الدراسية -->
+            <div class="flex items-center gap-2 flex-wrap" id="stage-filters">
+                <button onclick="setStageFilter('all')" data-stage="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-indigo-600 text-white shadow-sm">
+                    الكل (6 مستويات)
+                </button>
+                <button onclick="setStageFilter('college')" data-stage="college" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    المرحلة الإعدادية (7، 8، 9)
+                </button>
+                <button onclick="setStageFilter('lycee')" data-stage="lycee" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    المرحلة الثانوية (1، 2، 3)
+                </button>
+            </div>
+
+            <!-- حقل البحث السريع -->
+            <div class="relative w-full md:w-72">
+                <input
+                    id="search-input"
+                    type="text"
+                    oninput="handleSearch(this.value)"
+                    placeholder="ابحث عن مستوى أو درس (مثلاً: طالس، الكسور)..."
+                    class="w-full bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:bg-white rounded-xl py-2 pr-10 pl-3 text-sm outline-none transition"
+                >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                </svg>
+            </div>
+        </section>
+
+        <!-- شبكة بطاقات المستويات الدراسية الستة -->
+        <section id="levels-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- يتم توليد البطاقات ديناميكياً عبر JavaScript -->
+        </section>
+
+        <!-- رسالة في حال عدم وجود نتائج بحث -->
+        <div id="empty-state" class="hidden text-center py-14 bg-white rounded-2xl border border-dashed border-slate-300 mt-4">
+            <div class="text-4xl mb-2">🔍</div>
+            <h3 class="text-lg font-bold text-slate-700">لا توجد مستويات مطابقة للبحث</h3>
+            <p class="text-sm text-slate-500 mt-1">جرّب البحث بكلمة أخرى أو اضغط على "الكل".</p>
+        </div>
+    </main>
+
+    <!-- التذييل -->
+    <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-12">
+        <div class="max-w-6xl mx-auto px-4 py-6 text-center">
+            <p class="font-extrabold text-amber-300 text-sm sm:text-base mb-1">
+                © 2026 Al Rayyan | الريان — الأستاذ أنور
+            </p>
+            <p class="text-slate-400 text-xs sm:text-sm">
+                التمارين اليومية هي مفتاح التميّز والإتقان في الرياضيات — واصل التدريب بثقة!
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات المستويات الدراسية الستة
+        const LEVELS = [
+            {
+                id: '7eme',
+                stage: 'college',
+                stageLabel: 'المرحلة الإعدادية',
+                number: '7',
+                title: 'السابعة أساسي',
+                subtitle: '7ème année de base',
+                href: '7eme.html',
+                tags: 'الأعداد الصحيحة، الكسور، الهندسة...',
+                active: false,
+                gradient: 'from-sky-500 to-blue-600',
+                accentBorder: 'hover:border-sky-400',
+                accentText: 'text-sky-700',
+                btnBg: 'bg-sky-50 group-hover:bg-sky-600 text-sky-700 group-hover:text-white'
+            },
+            {
+                id: '8eme',
+                stage: 'college',
+                stageLabel: 'المرحلة الإعدادية',
+                number: '8',
+                title: 'الثامنة أساسي',
+                subtitle: '8ème année de base',
+                href: '8eme.html',
+                tags: 'العمليات على الكسور، تقايس المثلثات...',
+                active: true,
+                gradient: 'from-emerald-500 to-teal-600',
+                accentBorder: 'hover:border-emerald-400',
+                accentText: 'text-emerald-700',
+                btnBg: 'bg-emerald-50 group-hover:bg-emerald-600 text-emerald-700 group-hover:text-white'
+            },
+            {
+                id: '9eme',
+                stage: 'college',
+                stageLabel: 'المرحلة الإعدادية',
+                number: '9',
+                title: 'التاسعة أساسي',
+                subtitle: '9ème année de base',
+                href: '9eme.html',
+                tags: 'طالس، فيتاغورس، الجداءات المعتبرة، الجذور...',
+                active: true,
+                gradient: 'from-indigo-500 to-violet-600',
+                accentBorder: 'hover:border-indigo-400',
+                accentText: 'text-indigo-700',
+                btnBg: 'bg-indigo-50 group-hover:bg-indigo-600 text-indigo-700 group-hover:text-white'
+            },
+            {
+                id: '1ere',
+                stage: 'lycee',
+                stageLabel: 'المرحلة الثانوية',
+                number: '1',
+                title: 'الأولى ثانوي',
+                subtitle: '1ère année secondaire',
+                href: '1ere.html',
+                tags: 'الأعداد الحقيقية، المجالات، الهندسة...',
+                active: false,
+                gradient: 'from-amber-500 to-orange-600',
+                accentBorder: 'hover:border-amber-400',
+                accentText: 'text-amber-700',
+                btnBg: 'bg-amber-50 group-hover:bg-amber-600 text-amber-800 group-hover:text-white'
+            },
+            {
+                id: '2eme',
+                stage: 'lycee',
+                stageLabel: 'المرحلة الثانوية',
+                number: '2',
+                title: 'الثانية ثانوي',
+                subtitle: '2ème année secondaire',
+                href: '2eme.html',
+                tags: 'الدوال، المعادلات، الأشعة...',
+                active: false,
+                gradient: 'from-rose-500 to-pink-600',
+                accentBorder: 'hover:border-rose-400',
+                accentText: 'text-rose-700',
+                btnBg: 'bg-rose-50 group-hover:bg-rose-600 text-rose-700 group-hover:text-white'
+            },
+            {
+                id: '3eme',
+                stage: 'lycee',
+                stageLabel: 'المرحلة الثانوية',
+                number: '3',
+                title: 'الثالثة ثانوي',
+                subtitle: '3ème année secondaire',
+                href: '3eme.html',
+                tags: 'التحليل، الجبر، الاحتمالات...',
+                active: false,
+                gradient: 'from-cyan-600 to-blue-700',
+                accentBorder: 'hover:border-cyan-400',
+                accentText: 'text-cyan-700',
+                btnBg: 'bg-cyan-50 group-hover:bg-cyan-600 text-cyan-700 group-hover:text-white'
+            }
+        ];
+
+        let currentStage = 'all';
+        let searchQuery = '';
+
+        // تصفية وعرض البطاقات
+        function renderLevels() {
+            const grid = document.getElementById('levels-grid');
+            const emptyState = document.getElementById('empty-state');
+            const q = searchQuery.trim().toLowerCase();
+
+            const filtered = LEVELS.filter(level => {
+                const matchStage = currentStage === 'all' || level.stage === currentStage;
+                const matchSearch = !q
+                    || level.title.toLowerCase().includes(q)
+                    || level.subtitle.toLowerCase().includes(q)
+                    || level.tags.toLowerCase().includes(q)
+                    || level.number.includes(q);
+                return matchStage && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map((lvl, index) => `
+                <a href="${lvl.href}"
+                   style="animation-delay: ${index * 60}ms"
+                   class="level-card group bg-white rounded-2xl border border-slate-200 ${lvl.accentBorder} p-6 flex flex-col justify-between shadow-sm animate-fade-in-up cursor-pointer relative overflow-hidden">
+                    
+                    <div>
+                        <!-- أعلى البطاقة: أيقونة الرقم + شارة الحالة -->
+                        <div class="flex items-start justify-between gap-3 mb-5">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${lvl.gradient} text-white flex items-center justify-center font-black text-2xl shadow-md shrink-0">
+                                ${lvl.number}
+                            </div>
+
+                            ${lvl.active ? `
+                                <span class="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold px-2.5 py-1 rounded-full">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
+                                    <span>متوفر الآن</span>
+                                </span>
+                            ` : `
+                                <span class="inline-flex items-center bg-slate-100 text-slate-500 text-[11px] font-semibold px-2.5 py-1 rounded-full">
+                                    ${lvl.stageLabel}
+                                </span>
+                            `}
+                        </div>
+
+                        <!-- العنوان العربي والفرنسي -->
+                        <h2 class="text-xl font-black text-slate-800 group-hover:text-indigo-900 transition">
+                            ${lvl.title}
+                        </h2>
+                        <p dir="ltr" class="text-right text-xs font-bold ${lvl.accentText} mt-0.5 tracking-wide">
+                            ${lvl.subtitle}
+                        </p>
+
+                        <!-- وصف المحاور -->
+                        <p class="text-sm text-slate-500 mt-3 leading-relaxed">
+                            ${lvl.tags}
+                        </p>
+                    </div>
+
+                    <!-- زر الدخول للتمارين -->
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <div class="w-full py-2.5 px-4 rounded-xl font-bold text-sm flex items-center justify-between transition-all duration-200 ${lvl.btnBg}">
+                            <span>الدخول للتمارين</span>
+                            <span class="transform transition-transform duration-200 group-hover:-translate-x-1">←</span>
+                        </div>
+                    </div>
+                </a>
+            `).join('');
+        }
+
+        // تغيير تصفية المرحلة
+        function setStageFilter(stage) {
+            currentStage = stage;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const isActive = btn.dataset.stage === stage;
+                btn.className = isActive
+                    ? 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-indigo-600 text-white shadow-sm'
+                    : 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200';
+            });
+            renderLevels();
+        }
+
+        // التعامل مع البحث
+        function handleSearch(val) {
+            searchQuery = val;
+            renderLevels();
+        }
+
+        window.onload = function() {
+            renderLevels();
+        };
+    </script>
+</body>
+</html>
