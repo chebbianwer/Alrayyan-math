@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Révision Mathématiques - 2ème Sciences Informatiques (Al Rayyan)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Police Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Configuration Tailwind pour la police et les animations -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Styles personnalisés pour les formules mathématiques (vecteurs, fractions, etc.) -->
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* Flèche vectorielle propre au-dessus des lettres */
+        .vec {
+            position: relative;
+            display: inline-block;
+            font-style: italic;
+            font-weight: 500;
+            padding: 0 1px;
+        }
+        .vec::before {
+            content: "→";
+            position: absolute;
+            top: -0.68em;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0.9);
+            font-size: 0.72em;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 1;
+        }
+        /* Fraction mathématique propre */
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 0.2em;
+            font-size: 0.9em;
+            line-height: 1.1;
+        }
+        .frac .num {
+            border-bottom: 1.5px solid currentColor;
+            padding: 0 0.25em;
+            text-align: center;
+        }
+        .frac .den {
+            padding: 0 0.25em;
+            text-align: center;
+        }
+        /* Animation douce pour la correction */
+        .correction-panel {
+            transition: all 0.3s ease-in-out;
+        }
+        /* Scrollbar fine pour les onglets sur mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+    <!-- En-tête principal -->
+    <header class="bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-950 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <!-- Titre et sous-titre -->
+                <div>
+                    <div class="inline-flex items-center gap-2 text-xs font-medium tracking-wider uppercase text-indigo-200 bg-white/10 px-2.5 py-1 rounded-full mb-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        Al Rayyan Mathematics — 2ème Informatique (Tunisie)
+                    </div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+                        Révision Mathématiques
+                    </h1>
+                </div>
+
+                <!-- Tableau de bord : Score & Progression -->
+                <div class="flex items-center gap-3 sm:gap-5 bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl px-4 py-2.5">
+                    <div class="flex flex-col">
+                        <span class="text-[11px] uppercase tracking-wider text-indigo-200 font-semibold">Score global</span>
+                        <div class="flex items-baseline gap-1">
+                            <span id="score-value" class="text-2xl font-extrabold text-white">0</span>
+                            <span class="text-sm text-indigo-200 font-medium">/ 20</span>
+                        </div>
+                    </div>
+
+                    <div class="h-8 w-px bg-white/20"></div>
+
+                    <div class="flex flex-col min-w-[110px] sm:min-w-[140px]">
+                        <div class="flex justify-between text-[11px] text-indigo-100 mb-1 font-medium">
+                            <span id="answered-count">0 / 20 traités</span>
+                            <span id="progress-percent">0%</span>
+                        </div>
+                        <div class="w-full bg-slate-800/70 rounded-full h-2 overflow-hidden">
+                            <div id="progress-bar" class="bg-gradient-to-r from-emerald-400 to-teal-300 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <button onclick="openResetModal()" title="Réinitialiser tous les exercices" class="ml-1 p-2 rounded-xl bg-white/10 hover:bg-rose-500/80 text-white transition-colors duration-200 flex items-center gap-1.5 text-xs font-medium">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        <span class="hidden sm:inline">Réinitialiser</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation par onglets (Filtres) -->
+    <nav class="bg-white border-b border-slate-200 shadow-sm sticky top-[128px] md:top-[84px] z-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-3" id="category-tabs">
+                <!-- Généré dynamiquement par JS -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenu principal -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Bannière d'instructions rapide -->
+        <div class="mb-6 bg-indigo-50/80 border border-indigo-100 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start sm:items-center gap-3">
+                <div class="p-2 bg-indigo-600 text-white rounded-xl shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <p class="text-sm text-indigo-950 leading-relaxed">
+                    <strong>Mode d'emploi :</strong> Sélectionnez votre réponse puis cliquez sur <strong>« Vérifier »</strong> pour valider. Vous pouvez consulter la <strong>correction détaillée</strong> étape par étape à tout moment.
+                </p>
+            </div>
+            <div class="text-xs font-semibold text-indigo-700 bg-white px-3 py-1.5 rounded-xl border border-indigo-200 shrink-0 self-start sm:self-center">
+                Programme Tunisien • 2<sup>ème</sup> Info
+            </div>
+        </div>
+
+        <!-- Grille des exercices -->
+        <div id="exercises-container" class="space-y-6">
+            <!-- Les 20 exercices seront injectés ici par JavaScript -->
+        </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500">
+            <p>© 2026 <span class="font-semibold text-slate-700">Al Rayyan Mathematics</span> — Plateforme de révision 2<sup>ème</sup> Sciences Informatiques.</p>
+            <p class="text-xs text-slate-400">Équations 2<sup>ème</sup> degré • Polynômes 3<sup>ème</sup> degré • Translations • Barycentre</p>
+        </div>
+    </footer>
+
+    <!-- Boîte de dialogue modale personnalisée pour la réinitialisation (remplace confirm()) -->
+    <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-100">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Réinitialiser la session ?</h3>
+            <p class="text-sm text-slate-600 mb-6">
+                Toutes vos réponses sélectionnées et votre score actuel (<span id="modal-score-preview" class="font-semibold text-slate-900">0</span>/20) seront effacés pour recommencer à zéro.
+            </p>
+            <div class="flex items-center justify-end gap-3">
+                <button onclick="closeResetModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors">
+                    Annuler
+                </button>
+                <button onclick="confirmReset()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition-colors">
+                    Oui, réinitialiser
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script principal contenant les 20 exercices et la logique interactive -->
+    <script>
+        // ============================================================
+        // DONNÉES DES 20 EXERCICES (4 catégories x 5 exercices)
+        // ============================================================
+        const categories = [
+            { id: 'all', label: 'Tous', count: 20 },
+            { id: 'degre2', label: '2ème Degré', count: 5 },
+            { id: 'poly3', label: 'Polynômes 3ème', count: 5 },
+            { id: 'translations', label: 'Translations', count: 5 },
+            { id: 'barycentre', label: 'Barycentre', count: 5 }
+        ];
+
+        const categoryStyles = {
+            degre2: { badge: 'bg-blue-100 text-blue-800 border-blue-200', title: 'Équations du 2ème degré' },
+            poly3: { badge: 'bg-indigo-100 text-indigo-800 border-indigo-200', title: 'Polynômes du 3ème degré' },
+            translations: { badge: 'bg-cyan-100 text-cyan-800 border-cyan-200', title: 'Translations' },
+            barycentre: { badge: 'bg-violet-100 text-violet-800 border-violet-200', title: 'Barycentre' }
+        };
+
+        const exercises = [
+            // --------------------------------------------------------
+            // 1. ÉQUATIONS DU 2ÈME DEGRÉ (5 exercices)
+            // --------------------------------------------------------
+            {
+                id: 1,
+                category: 'degre2',
+                subtopic: 'Discriminant Δ',
+                question: 'Soit l’équation (E) : <strong>2x<sup>2</sup> − 5x + 3 = 0</strong>. Quelle est la valeur de son discriminant Δ ?',
+                options: ['Δ = 1', 'Δ = 49', 'Δ = −1', 'Δ = 13'],
+                correctIndex: 0,
+                correction: `
+                    <p class="mb-1.5">On identifie les coefficients de l’équation <em>ax<sup>2</sup> + bx + c = 0</em> :</p>
+                    <p class="mb-1.5"><strong>a = 2</strong>, <strong>b = −5</strong> et <strong>c = 3</strong>.</p>
+                    <p class="mb-1.5">La formule du discriminant est : <strong>Δ = b<sup>2</sup> − 4ac</strong></p>
+                    <p class="mb-1.5">Δ = (−5)<sup>2</sup> − 4 × 2 × 3 = 25 − 24 = <strong>1</strong>.</p>
+                    <p class="text-emerald-700 font-semibold">Conclusion : Δ = 1 &gt; 0, donc l’équation admet deux solutions réelles distinctes.</p>
+                `
+            },
+            {
+                id: 2,
+                category: 'degre2',
+                subtopic: 'Nombre de solutions',
+                question: 'Combien de solutions réelles possède l’équation : <strong>x<sup>2</sup> − 4x + 5 = 0</strong> ?',
+                options: [
+                    'Aucune solution réelle (S<sub>ℝ</sub> = ∅)',
+                    'Une seule solution réelle (solution double)',
+                    'Deux solutions réelles distinctes',
+                    'Une infinité de solutions'
+                ],
+                correctIndex: 0,
+                correction: `
+                    <p class="mb-1.5">On a <strong>a = 1</strong>, <strong>b = −4</strong> et <strong>c = 5</strong>.</p>
+                    <p class="mb-1.5">Calculons le discriminant Δ :</p>
+                    <p class="mb-1.5">Δ = (−4)<sup>2</sup> − 4 × 1 × 5 = 16 − 20 = <strong>−4</strong>.</p>
+                    <p class="text-emerald-700 font-semibold">Comme Δ &lt; 0, l’équation n’admet aucune solution dans ℝ : S<sub>ℝ</sub> = ∅.</p>
+                `
+            },
+            {
+                id: 3,
+                category: 'degre2',
+                subtopic: 'Résolution d’équation',
+                question: 'Quel est l’ensemble des solutions dans ℝ de l’équation : <strong>x<sup>2</sup> − 5x + 6 = 0</strong> ?',
+                options: [
+                    'S<sub>ℝ</sub> = {2 ; 3}',
+                    'S<sub>ℝ</sub> = {−2 ; −3}',
+                    'S<sub>ℝ</sub> = {−1 ; 6}',
+                    'S<sub>ℝ</sub> = {1 ; 6}'
+                ],
+                correctIndex: 0,
+                correction: `
+                    <p class="mb-1.5">On a <strong>a = 1</strong>, <strong>b = −5</strong>, <strong>c = 6</strong>.</p>
+                    <p class="mb-1.5">Δ = (−5)<sup>2</sup> − 4(1)(6) = 25 − 24 = <strong>1</strong> &gt; 0.</p>
+                    <p class="mb-1.5">Les deux racines sont :</p>
+                    <ul class="list-disc list-inside ml-2 mb-1.5 space-y-1">
+                        <li>x<sub>1</sub> = <span class="frac"><span class="num">5 − √1</span><span class="den">2</span></span> = <span class="frac"><span class="num">4</span><span class="den">2</span></span> = <strong>2</strong></li>
+                        <li>x<sub>2</sub> = <span class="frac"><span class="num">5 + √1</span><span class="den">2</span></span> = <span class="frac"><span class="num">6</span><span class="den">2</span></span> = <strong>3</strong></li>
+                    </ul>
+                    <p class="text-emerald-700 font-semibold">D’où S<sub>ℝ</sub> = {2 ; 3}.</p>
+                `
+            },
+            {
+                id: 4,
+                category: 'degre2',
+                subtopic: 'Somme et produit des racines',
+                question: 'Soient x<sub>1</sub> et x<sub>2</sub> les deux racines de l’équation <strong>3x<sup>2</sup> − 6x − 9 = 0</strong>. Que valent respectivement leur somme <strong>S = x<sub>1</sub> + x<sub>2</sub></strong> et leur produit <strong>P = x<sub>1</sub> · x<sub>2</sub></strong> ?',
+                options: [
+                    'S = 2 et P = −3',
+                    'S = −2 et P = −3',
+                    'S = 6 et P = −9',
+                    'S = 2 et P = 3'
+                ],
+                correctIndex: 0,
+                correction: `
+                    <p class="mb-1.5">L’équation admet deux racines réelles car <strong>a = 3</strong> et <strong>c = −9</strong> sont de signes contraires (donc Δ &gt; 0).</p>
+                    <p class="mb-1.5">D’après les relations entre coefficients et racines :</p>
+                    <ul class="list-disc list-inside ml-2 mb-1.5 space-y-1">
+                        <li><strong>S = −<span class="frac"><span class="num">b</span><span class="den">a</span></span></strong> = −<span class="frac"><span class="num">−6</span><span class="den">3</span></span> = <strong>2</strong></li>
+                        <li><strong>P = <span class="frac"><span class="num">c</span><span class="den">a</span></span></strong> = <span class="frac"><span class="num">−9</span><span class="den">3</span></span> = <strong>−3</strong></li>
+                    </ul>
+                    <p class="text-emerald-700 font-semibold">On obtient donc S = 2 et P = −3.</p>
+                `
+            },
+            {
+                id: 5,
+                category: 'degre2',
+                subtopic: 'Équation paramétrique',
+                question: 'Pour quelle(s) valeur(s) du réel <strong>m</strong> l’équation <strong>x<sup>2</sup> − 2mx + 9 = 0</strong> admet-elle une racine double ?',
+                options: [
+                    'm = −3 ou m = 3',
+                    'm = 3 uniquement',
+                    'm = −9 ou m = 9',
+                    'm = 0'
+                ],
+                correctIndex: 0,
+                correction: `
+                    <p class="mb-1.5">Une équation du second degré admet une racine double si et seulement si son discriminant est nul (<strong>Δ = 0</strong>).</p>
+                    <p class="mb-1.5">Ici, a = 1, b = −2m et c = 9. On peut utiliser Δ ou Δ’ = b’<sup>2</sup> − ac (avec b’ = −m) :</p>
+                    <p class="mb-1.5">Δ’ = (−m)<sup>2</sup> − 1 × 9 = m<sup>2</sup> − 9.</p>
+                    <p class="mb-1.5">Δ’ = 0 ⇔ m<sup>2</sup> − 9 = 0 ⇔ m<sup>2</sup> = 9.</p>
+                    <p class="text-emerald-700 font-semibold">Les valeurs possibles sont donc m = −3 ou m = 3.</p>
+                `
+            },
+
+            // --------------------------------------------------------
+            // 2. POLYNÔMES DU 3ÈME DEGRÉ (5 exercices)
+            // --------------------------------------------------------
+            {
+                id: 6,
+                category: 'poly3',
+                subtopic: 'Racine évidente',
+                question: 'On considère le polynôme <strong>P(x) = x<sup>3</sup> − 2x<sup>2</sup> − x + 2</strong>. Laquelle des valeurs suivantes est une racine évidente de P ?',
+                options: ['x = 1', 'x = 0', 'x = −2', 'x = 3'],
+                correctIndex: 0,
+                correction: `
+                    <p class="mb-1.5">Vérifions en calculant <strong>P(1)</strong> (la somme des coefficients) :</p>
+                    <p class="mb-1.5">P(1) = 1<sup>3</sup> − 2(1)<sup>2</sup> − 1 + 2 = 1 − 2 − 1 + 2 = <strong>0</strong>.</p>
+                    <p class="text-emerald-700 font-semibold">Comme P(1) = 0, le réel 1 est une racine évidente de P (donc P(x) est factorisable par (x − 1)).</p>
+                `
+            },
+            {
+                id: 7,
+                category: 'poly3',
+                subtopic: 'Factorisation / Identification',
+                question: 'Sachant que <strong>P(x) = x<sup>3</sup> − 6x<sup>2</sup> + 11x − 6</strong> admet <strong>1</strong> comme racine, quelle est sa factorisation par (x − 1) ?',
+                options: [
+                    'P(x) = (x − 1)(x<sup>2</sup> − 5x + 6)',
+                    'P(x) = (x − 1)(x<sup>2</sup> + 5x + 6)',
+                    'P(x) = (x − 1)(x<sup>2</sup> − 7x + 6)',
+                    'P(x) = (x + 1)(x<sup>2</sup> − 5x + 6)'
+                ],
+                correctIndex: 0,
+                correction: `
+                    <p class="mb-1.5">Puisque P(1) = 0, il existe un polynôme Q du second degré tel que <strong>P(x) = (x − 1)(ax<sup>2</sup> + bx + c)</strong>.</p>
+                    <p class="mb-1.5">Par identification des termes de plus haut et plus bas degré :</p>
+                    <ul class="list-disc list-inside ml-2 mb-1.5 space-y-1">
+                        <li>Terme en x<sup>3</sup> : <strong>a = 1</strong></li>
+                        <li>Terme constant : −c = −6 ⇒ <strong>c = 6</strong></li>
+                        <li>Terme en x<sup>2</sup> : (b − a) = −6 ⇒ b − 1 = −6 ⇒ <strong>b = −5</strong></li>
+                    </ul>
+                    <p class="text-emerald-700 font-semibold">On obtient donc P(x) = (x − 1)(x<sup>2</sup> − 5x + 6).</p>
+                `
+            },
+            {
+                id: 8,
+                category: 'poly3',
+                subtopic: 'Division euclidienne',
+                question: 'Quel est le quotient de la division euclidienne de <strong>P(x) = x<sup>3</sup> + 2x<sup>2</sup> − 5x − 6</strong> par <strong>(x + 1)</strong> ?',
+                options: [
+                    'x<sup>2</sup> + x − 6',
+                    'x<sup>2</sup> − x − 6',
+                    'x<sup>2</sup> + 3x − 6',
+                    'x<sup>2</sup> + x + 6'
+                ],
+                correctIndex: 0,
+                correction: `
+                    <p class="mb-1.5">Vérifions d’abord que −1 est racine : P(−1) = (−1)<sup>3</sup> + 2(−1)<sup>2</sup> − 5(−1) − 6 = −1 + 2 + 5 − 6 = 0.</p>
+                    <p class="mb-1.5">On pose P(x) = (x + 1)(ax<sup>2</sup> + bx + c) = ax<sup>3</sup> + (a + b)x<sup>2</sup> + (b + c)x + c :</p>
+                    <ul class="list-disc list-inside ml-2 mb-1.5 space-y-1">
+                        <li>a = <strong>1</strong></li>
+                        <li>c = <strong>−6</strong></li>
+                        <li>a + b = 2 ⇒ 1 + b = 2 ⇒ b = <strong>1</strong></li>
+                    </ul>
+                    <p class="text-emerald-700 font-semibold">Le quotient est donc Q(x) = x<sup>2</sup> + x − 6 (et le reste est 0).</p>
+                `
+            },
+            {
+                id: 9,
+                category: 'poly3',
+                subtopic: 'Équation du 3ème degré',
+                question: 'Soit <strong>P(x) = (x − 2)(x<sup>2</sup> − 1)</strong>. Quel est l’ensemble des solutions de l’équation <strong>P(x) = 0</strong> dans ℝ ?',
+                options: [
+                    'S<sub>ℝ</sub> = {−1 ; 1 ; 2}',
+                    'S<sub>ℝ</sub> = {1 ; 2}',
+                    'S<sub>ℝ</sub> = {−2 ; −1 ; 1}',
+                    'S<sub>ℝ</sub> = {−1 ; 2}'
+                ],
+                correctIndex: 0,
+                correction: `
+                    <p class="mb-1.5">Un produit de facteurs est nul si et seulement si l’un au moins de ses facteurs est nul :</p>
+                    <p class="mb-1.5">P(x) = 0 ⇔ <strong>x − 2 = 0</strong> ou <strong>x<sup>2</sup> − 1 = 0</strong>.</p>
+                    <ul class="list-disc list-inside ml-2 mb-1.5 space-y-1">
+                        <li>x − 2 = 0 ⇔ x = <strong>2</strong></li>
+                        <li>x<sup>2</sup> − 1 = 0 ⇔ (x − 1)(x + 1) = 0 ⇔ x = <strong>−1</strong> ou x = <strong>1</strong></li>
+                    </ul>
+                    <p class="text-emerald-700 font-semibold">D’où S<sub>ℝ</sub> = {−1 ; 1 ; 2}.</p>
+                `
+            },
+            {
+                id: 10,
+                category: 'poly3',
+                subtopic: 'Signe et inéquation',
+                question: 'Quel est l’ensemble des solutions dans ℝ de l’inéquation <strong>x(x − 1)(x + 2) &gt; 0</strong> ?',
+                options: [
+                    'S = ]−2 ; 0[ ∪ ]1 ; +∞[',
+                    'S = ]−∞ ; −2[ ∪ ]0 ; 1[',
+                    'S = [−2 ; 0] ∪ [1 ; +∞[',
+                    'S = ]0 ; 1[ ∪ ]2 ; +∞['
+                ],
+                correctIndex: 0,
+                correction: `
+                    <p class="mb-1.5">Les racines du polynôme sont <strong>−2</strong>, <strong>0</strong> et <strong>1</strong>.</p>
+                    <p class="mb-1.5">Dressons l’étude de signe sur chaque intervalle (le coefficient de x<sup>3</sup> est +1 &gt; 0) :</p>
+                    <ul class="list-disc list-inside ml-2 mb-1.5 space-y-1">
+                        <li>Sur ]−∞ ; −2[ : (−)(−)(−) = <strong>−</strong></li>
+                        <li>Sur ]−2 ; 0[ : (−)(−)(+) = <strong>+</strong></li>
+                        <li>Sur ]0 ; 1[ : (+)(−)(+) = <strong>−</strong></li>
+                        <li>Sur ]1 ; +∞[ : (+)(+)(+) = <strong>+</strong></li>
+                    </ul>
+                    <p class="text-emerald-700 font-semibold">On veut P(x) strictement positif, donc S = ]−2 ; 0[ ∪ ]1 ; +∞[.</p>
+                `
+            },
+
+            // --------------------------------------------------------
+            // 3. TRANSLATIONS (5 exercices)
+            // --------------------------------------------------------
+            {
+                id: 11,
+                category: 'translations',
+                subtopic: 'Image d’un point & égalité vectorielle',
+                question: 'Si le point <strong>M’</strong> est l’image du point <strong>M</strong> par la translation de vecteur <span class="vec">AB</span> (notée t<sub><span class="vec">AB</span></sub>), quelle égalité vectorielle est correcte ?',
+                options: [
+                    '<span class="vec">MM’</span> = <span class="vec">AB</span>',
+                    '<span class="vec">M’M</span> = <span class="vec">AB</span>',
+                    '<span class="vec">MA</span> = <span class="vec">M’B</span>',
+                    '<span class="vec">AB</span> = <span class="vec">BM’</span>'
+                ],
+                correctIndex: 0,
+                correction: `
+                    <p class="mb-1.5">Par définition, pour tout vecteur <span class="vec">u</span> et tout point M du plan :</p>
+                    <p class="mb-1.5"><strong>t<sub><span class="vec">u</span></sub>(M) = M’ ⇔ <span class="vec">MM’</span> = <span class="vec">u</span></strong>.</p>
+                    <p class="text-emerald-700 font-semibold">Ici, <span class="vec">u</span> = <span class="vec">AB</span>, donc <span class="vec">MM’</span> = <span class="vec">AB</span> (le quadrilatère ABM’M est un parallélogramme).</p>
+                `
+            },
+            {
+                id: 12,
+                category: 'translations',
+                subtopic: 'Image d’un segment / droite',
+                question: 'Soit t une translation de vecteur <span class="vec">u</span> et (D) une droite du plan. Quelle est l’image de la droite (D) par la translation t ?',
+                options: [
+                    'Une droite (D’) parallèle à (D)',
+                    'Une droite (D’) perpendiculaire à (D)',
+                    'Un segment de même longueur',
+                    'Un point unique sur (D)'
+                ],
+                correctIndex: 0,
+                correction: `
+                    <p class="mb-1.5">Une translation conserve l’alignement et la direction des droites.</p>
+                    <p class="mb-1.5">En effet, si A’ = t(A) et B’ = t(B), alors <span class="vec">A’B’</span> = <span class="vec">AB</span>, donc les droites (AB) et (A’B’) ont la même direction.</p>
+                    <p class="text-emerald-700 font-semibold">Conclusion : L’image d’une droite (D) par une translation est une droite (D’) qui lui est parallèle.</p>
+                `
+            },
+            {
+                id: 13,
+                category: 'translations',
+                subtopic: 'Image d’un cercle',
+                question: 'Soit 𝒞(O, R) le cercle de centre O et de rayon <strong>R = 4 cm</strong>. On applique la translation t<sub><span class="vec">u</span></sub> et on note O’ = t<sub><span class="vec">u</span></sub>(O). Quelle est l’image de 𝒞 par t<sub><span class="vec">u</span></sub> ?',
+                options: [
+                    'Le cercle de centre O’ et de rayon R = 4 cm',
+                    'Le cercle de centre O et de rayon 2R = 8 cm',
+                    'Le cercle de centre O’ et de rayon R = 2 cm',
+                    'Un cercle de centre O’ et de rayon variable selon ||<span class="vec">u</span>||'
+                ],
+                correctIndex: 0,
+                correction: `
+                    <p class="mb-1.5">La translation est une isométrie : elle conserve les distances.</p>
+                    <p class="mb-1.5">Pour tout point M ∈ 𝒞, OM = R. Si M’ = t<sub><span class="vec">u</span></sub>(M) et O’ = t<sub><span class="vec">u</span></sub>(O), alors <strong>O’M’ = OM = R = 4 cm</strong>.</p>
+                    <p class="text-emerald-700 font-semibold">L’image de 𝒞(O, 4) est donc le cercle 𝒞’(O’, 4).</p>
+                `
+            },
+            {
+                id: 14,
+                category: 'translations',
+                subtopic: 'Conservation des distances et angles',
+                question: 'Soit ABC un triangle rectangle en A tel que <strong>AB = 3 cm</strong> et <strong>AC = 4 cm</strong>. On note A’, B’, C’ les images respectives de A, B, C par une translation t. Que peut-on dire du triangle A’B’C’ ?',
+                options: [
+                    'Il est rectangle en A’ et B’C’ = 5 cm',
+                    'Il est équilatéral de côté 5 cm',
+                    'Il est isocèle en B’',
+                    'On ne peut rien conclure sans connaître le vecteur de translation'
+                ],
+                correctIndex: 0,
+                correction: `
+                    <p class="mb-1.5">D’après le théorème de Pythagore dans le triangle ABC rectangle en A :</p>
+                    <p class="mb-1.5">BC<sup>2</sup> = AB<sup>2</sup> + AC<sup>2</sup> = 3<sup>2</sup> + 4<sup>2</sup> = 9 + 16 = 25 ⇒ <strong>BC = 5 cm</strong>.</p>
+                    <p class="mb-1.5">La translation conserve les distances et les mesures des angles géométriques.</p>
+                    <p class="text-emerald-700 font-semibold">Donc le triangle A’B’C’ est rectangle en A’ et B’C’ = BC = 5 cm.</p>
+                `
+            },
+            {
+                id: 15,
+                category: 'translations',
+                subtopic: 'Coordonnées dans un repère',
+                question: 'Dans un repère (O, <span class="vec">i</span>, <span class="vec">j</span>), on donne <strong>A(2 ; −3)</strong> et le vecteur <strong><span class="vec">u</span>(4 ; 1)</strong>. Quelles sont les coordonnées du point <strong>A’</strong> image de A par t<sub><span class="vec">u</span></sub> ?',
+                options: [
+                    'A’(6 ; −2)',
+                    'A’(−2 ; −4)',
+                    'A’(8 ; −3)',
+                    'A’(2 ; −4)'
+                ],
+                correctIndex: 0,
+                correction: `
+                    <p class="mb-1.5">On a A’ = t<sub><span class="vec">u</span></sub>(A) ⇔ <span class="vec">AA’</span> = <span class="vec">u</span>.</p>
+                    <p class="mb-1.5">En passant aux coordonnées :</p>
+                    <ul class="list-disc list-inside ml-2 mb-1.5 space-y-1">
+                        <li>x<sub>A’</sub> = x<sub>A</sub> + x<sub><span class="vec">u</span></sub> = 2 + 4 = <strong>6</strong></li>
+                        <li>y<sub>A’</sub> = y<sub>A</sub> + y<sub><span class="vec">u</span></sub> = −3 + 1 = <strong>−2</strong></li>
+                    </ul>
+                    <p class="text-emerald-700 font-semibold">On obtient donc A’(6 ; −2).</p>
+                `
+            },
+
+            // --------------------------------------------------------
+            // 4. BARYCENTRE (5 exercices)
+            // --------------------------------------------------------
+            {
+                id: 16,
+                category: 'barycentre',
+                subtopic: 'Existence du barycentre',
+                question: 'Le barycentre du système pondéré <strong>{(A, α) ; (B, β)}</strong> existe si et seulement si :',
+                options: [
+                    'α + β ≠ 0',
+                    'α + β = 0',
+                    'α = β',
+                    'α · β &gt; 0'
+                ],
+                correctIndex: 0,
+                correction: `
+                    <p class="mb-1.5">Par définition du barycentre de deux points pondérés (A, α) et (B, β) :</p>
+                    <p class="mb-1.5">Il existe un unique point G vérifiant α<span class="vec">GA</span> + β<span class="vec">GB</span> = <span class="vec">0</span> si et seulement si la somme des coefficients est non nulle.</p>
+                    <p class="text-emerald-700 font-semibold">Condition d’existence : α + β ≠ 0.</p>
+                `
+            },
+            {
+                id: 17,
+                category: 'barycentre',
+                subtopic: 'Relation vectorielle et construction',
+                question: 'Soit <strong>G</strong> le barycentre de <strong>{(A, 1) ; (B, 3)}</strong>. Quelle relation vectorielle permet de construire le point G ?',
+                options: [
+                    '<span class="vec">AG</span> = <span class="frac"><span class="num">3</span><span class="den">4</span></span> <span class="vec">AB</span>',
+                    '<span class="vec">AG</span> = <span class="frac"><span class="num">1</span><span class="den">4</span></span> <span class="vec">AB</span>',
+                    '<span class="vec">AG</span> = <span class="frac"><span class="num">3</span><span class="den">2</span></span> <span class="vec">AB</span>',
+                    '<span class="vec">BG</span> = <span class="frac"><span class="num">3</span><span class="den">4</span></span> <span class="vec">BA</span>'
+                ],
+                correctIndex: 0,
+                correction: `
+                    <p class="mb-1.5">Par définition, G est le barycentre de {(A, 1) ; (B, 3)} signifie :</p>
+                    <p class="mb-1.5">1·<span class="vec">GA</span> + 3·<span class="vec">GB</span> = <span class="vec">0</span>.</p>
+                    <p class="mb-1.5">En utilisant la relation de Chasles (<span class="vec">GB</span> = <span class="vec">GA</span> + <span class="vec">AB</span>) :</p>
+                    <p class="mb-1.5"><span class="vec">GA</span> + 3(<span class="vec">GA</span> + <span class="vec">AB</span>) = <span class="vec">0</span> ⇒ 4<span class="vec">GA</span> = −3<span class="vec">AB</span> ⇒ 4<span class="vec">AG</span> = 3<span class="vec">AB</span>.</p>
+                    <p class="text-emerald-700 font-semibold">D’où <span class="vec">AG</span> = <span class="frac"><span class="num">3</span><span class="den">4</span></span> <span class="vec">AB</span>.</p>
+                `
+            },
+            {
+                id: 18,
+                category: 'barycentre',
+                subtopic: 'Associativité du barycentre',
+                question: 'Soit G le barycentre de <strong>{(A, 2) ; (B, 2) ; (C, 4)}</strong> et soit <strong>I</strong> le milieu du segment [AB]. Alors G est aussi :',
+                options: [
+                    'Le milieu du segment [IC]',
+                    'Le milieu du segment [AC]',
+                    'Le symétrique de C par rapport à I',
+                    'Le barycentre de {(I, 2) ; (C, 4)}'
+                ],
+                correctIndex: 0,
+                correction: `
+                    <p class="mb-1.5">Comme I est le milieu de [AB], I est le barycentre de <strong>{(A, 2) ; (B, 2)}</strong> (poids total : 2 + 2 = 4).</p>
+                    <p class="mb-1.5">D’après le théorème d’associativité du barycentre, on peut remplacer {(A, 2) ; (B, 2)} par {(I, 4)} :</p>
+                    <p class="mb-1.5">G est donc le barycentre de <strong>{(I, 4) ; (C, 4)}</strong>.</p>
+                    <p class="text-emerald-700 font-semibold">Les coefficients étant égaux (4 = 4), G est le milieu du segment [IC].</p>
+                `
+            },
+            {
+                id: 19,
+                category: 'barycentre',
+                subtopic: 'Coordonnées dans un repère',
+                question: 'Dans un repère (O, <span class="vec">i</span>, <span class="vec">j</span>), on donne <strong>A(1 ; 4)</strong> et <strong>B(5 ; 0)</strong>. Quelles sont les coordonnées du barycentre <strong>G</strong> de <strong>{(A, 1) ; (B, 3)}</strong> ?',
+                options: [
+                    'G(4 ; 1)',
+                    'G(3 ; 2)',
+                    'G(2 ; 3)',
+                    'G(4 ; 2)'
+                ],
+                correctIndex: 0,
+                correction: `
+                    <p class="mb-1.5">On applique la formule des coordonnées du barycentre avec α = 1 et β = 3 (α + β = 4) :</p>
+                    <ul class="list-disc list-inside ml-2 mb-1.5 space-y-1">
+                        <li>x<sub>G</sub> = <span class="frac"><span class="num">1 × 1 + 3 × 5</span><span class="den">1 + 3</span></span> = <span class="frac"><span class="num">16</span><span class="den">4</span></span> = <strong>4</strong></li>
+                        <li>y<sub>G</sub> = <span class="frac"><span class="num">1 × 4 + 3 × 0</span><span class="den">1 + 3</span></span> = <span class="frac"><span class="num">4</span><span class="den">4</span></span> = <strong>1</strong></li>
+                    </ul>
+                    <p class="text-emerald-700 font-semibold">On obtient donc G(4 ; 1).</p>
+                `
+            },
+            {
+                id: 20,
+                category: 'barycentre',
+                subtopic: 'Ensemble des points M',
+                question: 'Soit <strong>G</strong> le barycentre de <strong>{(A, 2) ; (B, 1)}</strong>. Quel est l’ensemble des points M du plan vérifiant <strong>||2<span class="vec">MA</span> + <span class="vec">MB</span>|| = 9</strong> ?',
+                options: [
+                    'Le cercle de centre G et de rayon R = 3',
+                    'Le cercle de centre G et de rayon R = 9',
+                    'La médiatrice du segment [AB]',
+                    'La droite (AB)'
+                ],
+                correctIndex: 0,
+                correction: `
+                    <p class="mb-1.5">Puisque G est le barycentre de {(A, 2) ; (B, 1)}, pour tout point M du plan on a :</p>
+                    <p class="mb-1.5"><strong>2<span class="vec">MA</span> + <span class="vec">MB</span> = (2 + 1)<span class="vec">MG</span> = 3<span class="vec">MG</span></strong>.</p>
+                    <p class="mb-1.5">La relation devient donc :</p>
+                    <p class="mb-1.5">||3<span class="vec">MG</span>|| = 9 ⇔ 3 · MG = 9 ⇔ <strong>MG = 3</strong>.</p>
+                    <p class="text-emerald-700 font-semibold">L’ensemble des points M est donc le cercle de centre G et de rayon R = 3.</p>
+                `
+            }
+        ];
+
+        // ============================================================
+        // ÉTAT DE L'APPLICATION
+        // ============================================================
+        let currentCategory = 'all';
+        // Stocke pour chaque exercice : { selected: index|null, checked: bool, isCorrect: bool, showCorrection: bool }
+        let userState = {};
+
+        function initState() {
+            userState = {};
+            exercises.forEach(ex => {
+                userState[ex.id] = {
+                    selected: null,
+                    checked: false,
+                    isCorrect: false,
+                    showCorrection: false
+                };
+            });
+        }
+
+        // ============================================================
+        // RENDU DES ONGLETS DE CATÉGORIES
+        // ============================================================
+        function renderTabs() {
+            const container = document.getElementById('category-tabs');
+            container.innerHTML = categories.map(cat => {
+                const isActive = currentCategory === cat.id;
+                const activeClasses = 'bg-indigo-600 text-white shadow-sm shadow-indigo-200 border-indigo-600';
+                const inactiveClasses = 'bg-slate-50 text-slate-700 hover:bg-slate-100 border-slate-200';
+                return `
+                    <button
+                        onclick="selectCategory('${cat.id}')"
+                        class="px-4 py-2 rounded-xl text-sm font-semibold border whitespace-nowrap transition-all duration-200 flex items-center gap-2 ${isActive ? activeClasses : inactiveClasses}">
+                        <span>${cat.label}</span>
+                        <span class="text-xs px-1.5 py-0.5 rounded-md ${isActive ? 'bg-white/20 text-white' : 'bg-slate-200/80 text-slate-600'}">${cat.count}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(catId) {
+            currentCategory = catId;
+            renderTabs();
+            renderExercises();
+        }
+
+        // ============================================================
+        // RENDU DES EXERCICES
+        // ============================================================
+        function renderExercises() {
+            const container = document.getElementById('exercises-container');
+            const filtered = currentCategory === 'all'
+                ? exercises
+                : exercises.filter(ex => ex.category === currentCategory);
+
+            container.innerHTML = filtered.map(ex => {
+                const st = userState[ex.id];
+                const style = categoryStyles[ex.category];
+                const letters = ['A', 'B', 'C', 'D'];
+
+                // Bordure de la carte selon l'état
+                let cardBorder = 'border-slate-200';
+                if (st.checked && st.isCorrect) cardBorder = 'border-emerald-300 ring-1 ring-emerald-200';
+                if (st.checked && !st.isCorrect) cardBorder = 'border-rose-300 ring-1 ring-rose-200';
+
+                // Générer les 4 options QCM
+                const optionsHtml = ex.options.map((opt, idx) => {
+                    const isSelected = st.selected === idx;
+                    let optClass = 'border-slate-200 bg-white hover:bg-indigo-50/50 hover:border-indigo-300 text-slate-800';
+                    let badgeClass = 'bg-slate-100 text-slate-600';
+
+                    if (st.checked) {
+                        if (idx === ex.correctIndex) {
+                            optClass = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-medium';
+                            badgeClass = 'bg-emerald-500 text-white';
+                        } else if (isSelected && !st.isCorrect) {
+                            optClass = 'border-rose-500 bg-rose-50 text-rose-900';
+                            badgeClass = 'bg-rose-500 text-white';
+                        } else {
+                            optClass = 'border-slate-100 bg-slate-50/60 text-slate-500';
+                        }
+                    } else if (isSelected) {
+                        optClass = 'border-indigo-600 bg-indigo-50 text-indigo-950 font-medium ring-1 ring-indigo-600';
+                        badgeClass = 'bg-indigo-600 text-white';
+                    }
+
+                    return `
+                        <button
+                            type="button"
+                            onclick="selectOption(${ex.id}, ${idx})"
+                            class="w-full text-left p-3.5 rounded-xl border transition-all duration-150 flex items-center gap-3 ${optClass}">
+                            <span class="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 transition-colors ${badgeClass}">
+                                ${letters[idx]}
+                            </span>
+                            <span class="text-sm sm:text-base leading-snug">${opt}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                // Feedback visuel
+                let feedbackHtml = '';
+                if (st.checked) {
+                    if (st.isCorrect) {
+                        feedbackHtml = `
+                            <div class="mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-emerald-600 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Bravo ! Réponse correcte (+1 point).</span>
+                            </div>
+                        `;
+                    } else {
+                        feedbackHtml = `
+                            <div class="mt-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-medium flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-rose-600 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Incorrect. La bonne réponse est <strong>${letters[ex.correctIndex]}</strong>. Consultez la correction détaillée ci-dessous.</span>
+                            </div>
+                        `;
+                    }
+                }
+
+                // Panneau de correction détaillée
+                const correctionHtml = st.showCorrection ? `
+                    <div class="mt-4 p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-sm leading-relaxed correction-panel">
+                        <div class="flex items-center gap-2 text-indigo-700 font-bold text-xs uppercase tracking-wider mb-2.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                            </svg>
+                            Correction détaillée étape par étape
+                        </div>
+                        ${ex.correction}
+                    </div>
+                ` : '';
+
+                return `
+                    <article class="bg-white rounded-2xl border ${cardBorder} shadow-sm p-5 sm:p-6 transition-all duration-200">
+                        <!-- En-tête de la carte exercice -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">
+                                    Ex ${ex.id}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold border ${style.badge}">
+                                    ${style.title}
+                                </span>
+                                <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
+                                    ${ex.subtopic}
+                                </span>
+                            </div>
+                            ${st.checked ? (
+                                st.isCorrect
+                                    ? '<span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">✓ Réussi</span>'
+                                    : '<span class="text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-1 rounded-full">✗ À revoir</span>'
+                            ) : '<span class="text-xs font-medium text-slate-400">Non vérifié</span>'}
+                        </div>
+
+                        <!-- Énoncé -->
+                        <h2 class="text-base sm:text-lg text-slate-900 leading-relaxed mb-5">
+                            ${ex.question}
+                        </h2>
+
+                        <!-- Grille des choix (QCM) -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            ${optionsHtml}
+                        </div>
+
+                        <!-- Message de feedback -->
+                        ${feedbackHtml}
+
+                        <!-- Boutons d'action -->
+                        <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onclick="checkAnswer(${ex.id})"
+                                    ${st.selected === null || st.checked ? 'disabled' : ''}
+                                    class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-2
+                                    ${st.selected !== null && !st.checked
+                                        ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm shadow-indigo-200 cursor-pointer'
+                                        : 'bg-slate-100 text-slate-400 cursor-not-allowed'}">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    Vérifier
+                                </button>
+                            </div>
+
+                            <button
+                                type="button"
+                                onclick="toggleCorrection(${ex.id})"
+                                class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-indigo-200 text-indigo-700 bg-indigo-50/50 hover:bg-indigo-100/70 transition-colors flex items-center gap-1.5">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="${st.showCorrection ? 'M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21' : 'M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z'}" />
+                                </svg>
+                                ${st.showCorrection ? 'Masquer la correction' : 'Voir la correction détaillée'}
+                            </button>
+                        </div>
+
+                        <!-- Panneau de correction -->
+                        ${correctionHtml}
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // ============================================================
+        // INTERACTIONS UTILISATEUR
+        // ============================================================
+        function selectOption(exId, optIndex) {
+            if (userState[exId].checked) return; // Empêche de changer après vérification
+            userState[exId].selected = optIndex;
+            renderExercises();
+        }
+
+        function checkAnswer(exId) {
+            const st = userState[exId];
+            if (st.selected === null || st.checked) return;
+            const ex = exercises.find(item => item.id === exId);
+            st.checked = true;
+            st.isCorrect = (st.selected === ex.correctIndex);
+            updateDashboard();
+            renderExercises();
+        }
+
+        function toggleCorrection(exId) {
+            userState[exId].showCorrection = !userState[exId].showCorrection;
+            renderExercises();
+        }
+
+        function updateDashboard() {
+            let score = 0;
+            let answered = 0;
+            exercises.forEach(ex => {
+                const st = userState[ex.id];
+                if (st.checked) {
+                    answered++;
+                    if (st.isCorrect) score++;
+                }
+            });
+            const percent = Math.round((answered / exercises.length) * 100);
+
+            document.getElementById('score-value').textContent = score;
+            document.getElementById('answered-count').textContent = `${answered} / ${exercises.length} traités`;
+            document.getElementById('progress-percent').textContent = `${percent}%`;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+        }
+
+        // ============================================================
+        // MODALE DE RÉINITIALISATION
+        // ============================================================
+        function openResetModal() {
+            const currentScore = document.getElementById('score-value').textContent;
+            document.getElementById('modal-score-preview').textContent = currentScore;
+            const modal = document.getElementById('reset-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmReset() {
+            initState();
+            updateDashboard();
+            renderExercises();
+            closeResetModal();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialisation au chargement de la page
+        window.addEventListener('DOMContentLoaded', () => {
+            initState();
+            renderTabs();
+            renderExercises();
+            updateDashboard();
+        });
+    </script>
+</body>
+</html>
