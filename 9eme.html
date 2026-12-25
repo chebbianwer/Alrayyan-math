@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50 تمرين تفاعلي في الرياضيات</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        },
+                        tealbrand: {
+                            50: '#f0fdfa',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        /* Ensure math expressions stay properly ordered in RTL */
+        .math {
+            direction: ltr;
+            unicode-bidi: isolate;
+            display: inline-block;
+            font-family: 'Courier New', Courier, monospace, sans-serif;
+            font-weight: 700;
+            background-color: #f1f5f9;
+            padding: 0.1rem 0.4rem;
+            border-radius: 0.375rem;
+            color: #0f172a;
+            font-size: 0.95em;
+        }
+        .math-inline {
+            direction: ltr;
+            unicode-bidi: isolate;
+            display: inline-block;
+            font-weight: 700;
+        }
+        /* Smooth transitions */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Fraction styling */
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 0.15rem;
+            font-size: 0.85em;
+            line-height: 1.1;
+        }
+        .frac > span:first-child {
+            border-bottom: 1.5px solid currentColor;
+            padding: 0 0.2rem;
+        }
+        .frac > span:last-child {
+            padding: 0 0.2rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header & Dashboard -->
+    <header class="bg-gradient-to-l from-indigo-700 via-indigo-600 to-teal-600 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight flex items-center gap-2">
+                        <span>📐</span>
+                        <span>50 تمرين تفاعلي في الرياضيات</span>
+                    </h1>
+                    <p class="text-indigo-100 text-sm sm:text-base mt-1">
+                        تدرب على المعادلات، المجالات، مبرهنتي طاليس وفيتاغورس، والقوى والجذور المربعة
+                    </p>
+                </div>
+
+                <!-- Stats & Reset -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="bg-white/15 backdrop-blur-sm rounded-xl px-4 py-2 text-center border border-white/20">
+                        <div class="text-xs text-indigo-100">التقدم الكلي</div>
+                        <div class="text-lg font-bold" id="stat-progress">0 / 50</div>
+                    </div>
+                    <div class="bg-white/15 backdrop-blur-sm rounded-xl px-4 py-2 text-center border border-white/20">
+                        <div class="text-xs text-indigo-100">الإجابات الصحيحة</div>
+                        <div class="text-lg font-bold text-emerald-300" id="stat-score">0</div>
+                    </div>
+                    <button onclick="openResetModal()" class="bg-rose-500/90 hover:bg-rose-600 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition shadow-sm flex items-center gap-1.5 border border-rose-400/50 cursor-pointer">
+                        <span>🔄</span>
+                        <span>إعادة تعيين الكل</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="mt-4">
+                <div class="flex justify-between text-xs text-indigo-100 mb-1">
+                    <span>نسبة الإنجاز</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="w-full bg-black/20 rounded-full h-2.5 overflow-hidden">
+                    <div id="progress-bar" class="bg-gradient-to-l from-emerald-300 to-teal-300 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Category Filter Tabs -->
+    <nav class="bg-white border-b border-slate-200 sticky top-[156px] md:top-[132px] z-20 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-2 overflow-x-auto py-3 no-scrollbar" id="category-tabs">
+                <!-- Tabs injected by JS -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Category Info Banner -->
+        <div id="category-banner" class="mb-6 bg-indigo-50 border border-indigo-100 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+                <h2 id="current-category-title" class="text-lg font-bold text-indigo-900">جميع التمارين (50)</h2>
+                <p id="current-category-desc" class="text-sm text-indigo-700">تصفح وحل جميع التمارين التفاعلية في مختلف المحاور.</p>
+            </div>
+            <div id="category-stats" class="text-sm font-semibold text-indigo-800 bg-white px-3 py-1.5 rounded-lg border border-indigo-100 self-start sm:self-auto">
+                مكتمل: 0 / 50
+            </div>
+        </div>
+
+        <!-- Exercises Grid -->
+        <div id="exercises-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Exercise cards injected by JS -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center text-sm">
+            <p class="font-semibold text-slate-200">50 تمرين تفاعلي في الرياضيات</p>
+            <p class="mt-1">يتم حفظ تقدمك تلقائياً في متصفحك. بالتوفيق في دراستك!</p>
+        </div>
+    </footer>
+
+    <!-- Custom Reset Confirmation Modal (No native confirm()) -->
+    <div id="reset-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 fade-in">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mx-auto mb-4">
+                ⚠️
+            </div>
+            <h3 class="text-xl font-bold text-center text-slate-900 mb-2">إعادة تعيين جميع الإجابات؟</h3>
+            <p class="text-slate-600 text-center text-sm mb-6">
+                سيؤدي هذا الإجراء إلى مسح جميع إجاباتك المحفوظة وتصفير النتيجة والتقدم. هل أنت متأكد من المتابعة؟
+            </p>
+            <div class="flex items-center justify-center gap-3">
+                <button onclick="confirmResetAll()" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 px-4 rounded-xl transition cursor-pointer">
+                    نعم، أعد التعيين
+                </button>
+                <button onclick="closeResetModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 px-4 rounded-xl transition cursor-pointer">
+                    إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Categories definition
+        const categories = [
+            { id: 'all', name: 'الكل', desc: 'تصفح وحل جميع التمارين التفاعلية (50 تمريناً) في مختلف المحاور.', badgeClass: 'bg-slate-100 text-slate-700' },
+            { id: 'equations', name: 'المعادلات', fullName: 'المعادلات من الدرجة الأولى باستعمال التعميل والمتطابقات الهامة', desc: 'حل معادلات باستعمال التعميل، العامل المشترك، والمتطابقات الهامة.', badgeClass: 'bg-indigo-100 text-indigo-800' },
+            { id: 'intervals', name: 'المجالات', fullName: 'المجالات والحصر', desc: 'التعبير عن المتراجحات بمجالات، التقاطع، والاتحاد في مجموعة الأعداد الحقيقية R.', badgeClass: 'bg-teal-100 text-teal-800' },
+            { id: 'thales', name: 'طاليس', fullName: 'مبرهنة طاليس وعكسها', desc: 'حساب الأطوال وإثبات التوازي باستعمال مبرهنة طاليس المباشرة والعكسية.', badgeClass: 'bg-sky-100 text-sky-800' },
+            { id: 'pythagoras', name: 'فيتاغورس', fullName: 'مبرهنة فيتاغورس وعكسها', desc: 'حساب الوتر أو أحد أضلاع الزاوية القائمة وإثبات تعامد المثلث.', badgeClass: 'bg-amber-100 text-amber-800' },
+            { id: 'powers', name: 'القوى والجذور', fullName: 'القوى في الأعداد الحقيقية مع الجذور المربعة', desc: 'خصائص القوى، الأسس السالبة، وتبسيط التعابير المحتوية على جذور مربعة.', badgeClass: 'bg-purple-100 text-purple-800' }
+        ];
+
+        // 50 Distinct, mathematically accurate exercises (10 per category)
+        const exercises = [
+            // =========================================================================
+            // 1. المعادلات من الدرجة الأولى باستعمال التعميل والمتطابقات الهامة (1 - 10)
+            // =========================================================================
+            {
+                id: 1,
+                category: 'equations',
+                difficulty: 'سهل',
+                question: 'حل المعادلة التالية باستعمال العامل المشترك: <span class="math">x² - 5x = 0</span>',
+                options: [
+                    '<span class="math">x = 0</span> أو <span class="math">x = 5</span>',
+                    '<span class="math">x = 0</span> أو <span class="math">x = -5</span>',
+                    '<span class="math">x = 5</span> فقط',
+                    '<span class="math">x = 1</span> أو <span class="math">x = 5</span>'
+                ],
+                correct: 0,
+                hint: 'اعمل بالعامل المشترك x لتصبح المعادلة على شكل جداء منعدم.',
+                solution: 'نعمل بـ <span class="math-inline">x</span>: <span class="math">x(x - 5) = 0</span><br>إذن إما <span class="math">x = 0</span> أو <span class="math">x - 5 = 0</span> أي <span class="math">x = 5</span>.<br>حلول المعادلة هي: <span class="math">0</span> و <span class="math">5</span>.'
+            },
+            {
+                id: 2,
+                category: 'equations',
+                difficulty: 'سهل',
+                question: 'ما هي حلول المعادلة باستعمال المتطابقة الهامة الثالثة: <span class="math">x² - 9 = 0</span>',
+                options: [
+                    '<span class="math">x = 3</span> فقط',
+                    '<span class="math">x = 3</span> أو <span class="math">x = -3</span>',
+                    '<span class="math">x = 9</span> أو <span class="math">x = -9</span>',
+                    'ليس لها حلول في <span class="math">ℝ</span>'
+                ],
+                correct: 1,
+                hint: 'تذكر المتطابقة الهامة: <span class="math">a² - b² = (a - b)(a + b)</span> حيث <span class="math">9 = 3²</span>.',
+                solution: 'نكتب المعادلة: <span class="math">x² - 3² = 0</span><br>بالتعميل: <span class="math">(x - 3)(x + 3) = 0</span><br>إذن <span class="math">x - 3 = 0</span> (أي <span class="math">x = 3</span>) أو <span class="math">x + 3 = 0</span> (أي <span class="math">x = -3</span>).'
+            },
+            {
+                id: 3,
+                category: 'equations',
+                difficulty: 'متوسط',
+                question: 'حل المعادلة التالية: <span class="math">4x² - 25 = 0</span>',
+                options: [
+                    '<span class="math">x = 5/2</span> فقط',
+                    '<span class="math">x = 2/5</span> أو <span class="math">x = -2/5</span>',
+                    '<span class="math">x = 5/2</span> أو <span class="math">x = -5/2</span>',
+                    '<span class="math">x = 25/4</span>'
+                ],
+                correct: 2,
+                hint: 'لاحظ أن <span class="math">4x² = (2x)²</span> و <span class="math">25 = 5²</span>.',
+                solution: 'نستعمل المتطابقة الهامة: <span class="math">(2x)² - 5² = 0</span><br><span class="math">(2x - 5)(2x + 5) = 0</span><br>إذن <span class="math">2x = 5</span> أي <span class="math">x = 5/2</span>، أو <span class="math">2x = -5</span> أي <span class="math">x = -5/2</span>.'
+            },
+            {
+                id: 4,
+                category: 'equations',
+                difficulty: 'سهل',
+                question: 'باستعمال المتطابقة الهامة الأولى، حل المعادلة: <span class="math">x² + 6x + 9 = 0</span>',
+                options: [
+                    '<span class="math">x = 3</span>',
+                    '<span class="math">x = -3</span>',
+                    '<span class="math">x = 3</span> أو <span class="math">x = -3</span>',
+                    '<span class="math">x = -6</span>'
+                ],
+                correct: 1,
+                hint: 'هذا التعبير يطابق <span class="math">(a + b)² = a² + 2ab + b²</span>.',
+                solution: 'نلاحظ أن: <span class="math">x² + 2(x)(3) + 3² = (x + 3)²</span><br>تصبح المعادلة: <span class="math">(x + 3)² = 0</span><br>إذن <span class="math">x + 3 = 0</span> ومنه <span class="math">x = -3</span>.'
+            },
+            {
+                id: 5,
+                category: 'equations',
+                difficulty: 'متوسط',
+                question: 'حل المعادلة التالية: <span class="math">(x - 2)(x + 3) + (x - 2)(2x - 1) = 0</span>',
+                options: [
+                    '<span class="math">x = 2</span> أو <span class="math">x = -2/3</span>',
+                    '<span class="math">x = -2</span> أو <span class="math">x = 2/3</span>',
+                    '<span class="math">x = 2</span> أو <span class="math">x = 2/3</span>',
+                    '<span class="math">x = 2</span> فقط'
+                ],
+                correct: 0,
+                hint: 'اعمل بالعامل المشترك <span class="math">(x - 2)</span> ثم بسّط ما بين المعقوفين.',
+                solution: 'نعمل بـ <span class="math">(x - 2)</span>:<br><span class="math">(x - 2)[(x + 3) + (2x - 1)] = 0</span><br><span class="math">(x - 2)(3x + 2) = 0</span><br>إذن <span class="math">x = 2</span> أو <span class="math">3x + 2 = 0</span> أي <span class="math">x = -2/3</span>.'
+            },
+            {
+                id: 6,
+                category: 'equations',
+                difficulty: 'متوسط',
+                question: 'أوجد حلول المعادلة: <span class="math">x² - 10x + 25 = 0</span>',
+                options: [
+                    '<span class="math">x = 5</span>',
+                    '<span class="math">x = -5</span>',
+                    '<span class="math">x = 5</span> أو <span class="math">x = -5</span>',
+                    '<span class="math">x = 25</span>'
+                ],
+                correct: 0,
+                hint: 'استعمل المتطابقة الهامة الثانية: <span class="math">(a - b)² = a² - 2ab + b²</span>.',
+                solution: 'لدينا: <span class="math">x² - 2(x)(5) + 5² = (x - 5)²</span><br>المعادلة تكافئ <span class="math">(x - 5)² = 0</span><br>إذن <span class="math">x - 5 = 0</span> ومنه الحل الوحيد هو <span class="math">x = 5</span>.'
+            },
+            {
+                id: 7,
+                category: 'equations',
+                difficulty: 'متقدم',
+                question: 'حل المعادلة: <span class="math">(2x + 1)² - 9 = 0</span>',
+                options: [
+                    '<span class="math">x = 1</span> أو <span class="math">x = -2</span>',
+                    '<span class="math">x = -1</span> أو <span class="math">x = 2</span>',
+                    '<span class="math">x = 1</span> أو <span class="math">x = 2</span>',
+                    '<span class="math">x = 4</span> أو <span class="math">x = -5</span>'
+                ],
+                correct: 0,
+                hint: 'اكتب <span class="math">9</span> على شكل <span class="math">3²</span> ثم استعمل المتطابقة الهامة <span class="math">a² - b²</span>.',
+                solution: '<span class="math">(2x + 1)² - 3² = 0</span><br><span class="math">[(2x + 1) - 3][(2x + 1) + 3] = 0</span><br><span class="math">(2x - 2)(2x + 4) = 0</span><br>إذن <span class="math">2x - 2 = 0</span> (<span class="math">x = 1</span>) أو <span class="math">2x + 4 = 0</span> (<span class="math">x = -2</span>).'
+            },
+            {
+                id: 8,
+                category: 'equations',
+                difficulty: 'متوسط',
+                question: 'ما هي حلول المعادلة: <span class="math">3x(x - 4) = 6(x - 4)</span>',
+                options: [
+                    '<span class="math">x = 4</span> أو <span class="math">x = 2</span>',
+                    '<span class="math">x = 4</span> أو <span class="math">x = -2</span>',
+                    '<span class="math">x = -4</span> أو <span class="math">x = 2</span>',
+                    '<span class="math">x = 2</span> فقط'
+                ],
+                correct: 0,
+                hint: 'انقل جميع الحدود إلى طرف واحد ثم اعمل بـ <span class="math">(x - 4)</span>.',
+                solution: '<span class="math">3x(x - 4) - 6(x - 4) = 0</span><br><span class="math">(x - 4)(3x - 6) = 0</span><br>إذن إما <span class="math">x = 4</span> أو <span class="math">3x = 6</span> أي <span class="math">x = 2</span>.'
+            },
+            {
+                id: 9,
+                category: 'equations',
+                difficulty: 'متقدم',
+                question: 'حل المعادلة: <span class="math">(3x - 2)² - (x + 4)² = 0</span>',
+                options: [
+                    '<span class="math">x = 3</span> أو <span class="math">x = -1/2</span>',
+                    '<span class="math">x = -3</span> أو <span class="math">x = 1/2</span>',
+                    '<span class="math">x = 3</span> أو <span class="math">x = 1/2</span>',
+                    '<span class="math">x = 1</span> أو <span class="math">x = -1/2</span>'
+                ],
+                correct: 0,
+                hint: 'استعمل المتطابقة <span class="math">A² - B² = (A - B)(A + B)</span> مع الانتباه للأقواس والإشارة السالبة.',
+                solution: '<span class="math">[(3x - 2) - (x + 4)][(3x - 2) + (x + 4)] = 0</span><br><span class="math">(3x - 2 - x - 4)(3x - 2 + x + 4) = 0</span><br><span class="math">(2x - 6)(4x + 2) = 0</span><br>إذن <span class="math">x = 3</span> أو <span class="math">x = -2/4 = -1/2</span>.'
+            },
+            {
+                id: 10,
+                category: 'equations',
+                difficulty: 'متقدم',
+                question: 'حل المعادلة: <span class="math">x² - 7 = 0</span> في مجموعة الأعداد الحقيقية <span class="math">ℝ</span>',
+                options: [
+                    '<span class="math">x = √7</span> فقط',
+                    '<span class="math">x = √7</span> أو <span class="math">x = -√7</span>',
+                    '<span class="math">x = 7</span> أو <span class="math">x = -7</span>',
+                    'ليس لها حلول في <span class="math">ℝ</span>'
+                ],
+                correct: 1,
+                hint: 'بما أن 7 عدد موجب، يمكن كتابته على شكل مربع جذره المربع: <span class="math">7 = (√7)²</span>.',
+                solution: '<span class="math">x² - (√7)² = 0</span><br><span class="math">(x - √7)(x + √7) = 0</span><br>إذن الحلول هي: <span class="math">x = √7</span> أو <span class="math">x = -√7</span>.'
+            },
+
+            // =========================================================================
+            // 2. المجالات والحصر (11 - 20)
+            // =========================================================================
+            {
+                id: 11,
+                category: 'intervals',
+                difficulty: 'سهل',
+                question: 'الكتابة على شكل مجال للمتراجحة <span class="math">-2 ≤ x < 5</span> هي:',
+                options: [
+                    '<span class="math">[-2; 5[</span>',
+                    '<span class="math">]-2; 5]</span>',
+                    '<span class="math">[-2; 5]</span>',
+                    '<span class="math">]-2; 5[</span>'
+                ],
+                correct: 0,
+                hint: 'الرمز ≤ يعني المجال مغلق عند العدد، والرمز < يعني المجال مفتوح عند العدد.',
+                solution: 'بما أن <span class="math">x ≥ -2</span> فالمجال مغلق عند <span class="math">-2</span>.<br>وبما أن <span class="math">x < 5</span> فالمجال مفتوح عند <span class="math">5</span>.<br>إذن: <span class="math">x ∈ [-2; 5[</span>.'
+            },
+            {
+                id: 12,
+                category: 'intervals',
+                difficulty: 'سهل',
+                question: 'ما هو المجال الذي يمثل المتراجحة <span class="math">x ≥ 3</span>؟',
+                options: [
+                    '<span class="math">]3; +∞[</span>',
+                    '<span class="math">[3; +∞[</span>',
+                    '<span class="math">]-∞; 3]</span>',
+                    '<span class="math">]-∞; 3[</span>'
+                ],
+                correct: 1,
+                hint: 'الأعداد الأكبر من أو تساوي 3 تمتد نحو زائد ما لا نهاية (+∞).',
+                solution: 'القيم الأكبر من أو تساوي 3 تعني أن 3 ينتمي للمجال (مغلق) وتمتد إلى <span class="math">+∞</span> (دائماً مفتوح).<br>إذن: <span class="math">[3; +∞[</span>.'
+            },
+            {
+                id: 13,
+                category: 'intervals',
+                difficulty: 'سهل',
+                question: 'ما هي المتراجحة الموافقة للانتماء <span class="math">x ∈ ]-∞; -1[</span>؟',
+                options: [
+                    '<span class="math">x ≤ -1</span>',
+                    '<span class="math">x > -1</span>',
+                    '<span class="math">x < -1</span>',
+                    '<span class="math">x ≥ -1</span>'
+                ],
+                correct: 2,
+                hint: 'المجال مفتوح عند -1 وموجه نحو ناقص ما لا نهاية (-∞).',
+                solution: 'جميع الأعداد الحقيقية الأصغر قطعا من <span class="math">-1</span>، أي <span class="math">x < -1</span>.'
+            },
+            {
+                id: 14,
+                category: 'intervals',
+                difficulty: 'متوسط',
+                question: 'ما هو تقاطع المجالين <span class="math">[-3; 4] ∩ [1; 7]</span>؟',
+                options: [
+                    '<span class="math">[-3; 7]</span>',
+                    '<span class="math">[1; 4]</span>',
+                    '<span class="math">]1; 4[</span>',
+                    '<span class="math">∅</span>'
+                ],
+                correct: 1,
+                hint: 'التقاطع ∩ هو الأعداد المشتركة الموجودة في كلا المجالين معاً.',
+                solution: 'الجزء المشترك بين <span class="math">[-3; 4]</span> و <span class="math">[1; 7]</span> يبدأ من أكبر البدايتين (<span class="math">1</span>) وينتهي عند أصغر النهايتين (<span class="math">4</span>).<br>إذن التقاطع هو: <span class="math">[1; 4]</span>.'
+            },
+            {
+                id: 15,
+                category: 'intervals',
+                difficulty: 'متوسط',
+                question: 'ما هو اتحاد المجالين <span class="math">[-2; 3[ ∪ [1; 5]</span>؟',
+                options: [
+                    '<span class="math">[1; 3[</span>',
+                    '<span class="math">[-2; 5]</span>',
+                    '<span class="math">]-2; 5[</span>',
+                    '<span class="math">[-2; 3]</span>'
+                ],
+                correct: 1,
+                hint: 'الاتحاد ∪ يجمع كل الأعداد الموجودة في المجال الأول أو المجال الثاني.',
+                solution: 'المجالان متداخلان، لذلك اتحادهما يمتد من أصغر طرف (<span class="math">-2</span> مغلق) إلى أكبر طرف (<span class="math">5</span> مغلق).<br>إذن الاتحاد هو: <span class="math">[-2; 5]</span>.'
+            },
+            {
+                id: 16,
+                category: 'intervals',
+                difficulty: 'متوسط',
+                question: 'احسب التقاطع التالي: <span class="math">]-∞; 2] ∩ ]0; +∞[</span>',
+                options: [
+                    '<span class="math">[0; 2]</span>',
+                    '<span class="math">]0; 2[</span>',
+                    '<span class="math">]0; 2]</span>',
+                    '<span class="math">]-∞; +∞[</span>'
+                ],
+                correct: 2,
+                hint: 'انتبه لحالة المجال عند الصفر (مفتوح) وعند الاثنين (مغلق).',
+                solution: 'الأعداد التي تحقق <span class="math">x ≤ 2</span> و <span class="math">x > 0</span> في نفس الوقت هي التي تحقق <span class="math">0 < x ≤ 2</span>، أي المجال <span class="math">]0; 2]</span>.'
+            },
+            {
+                id: 17,
+                category: 'intervals',
+                difficulty: 'سهل',
+                question: 'ما هو تقاطع المجالين <span class="math">[-5; -1] ∩ [2; 6]</span>؟',
+                options: [
+                    '<span class="math">[-1; 2]</span>',
+                    '<span class="math">[-5; 6]</span>',
+                    '<span class="math">∅</span> (المجموعة الفارغة)',
+                    '<span class="math">{0}</span>'
+                ],
+                correct: 2,
+                hint: 'هل يوجد أي عدد مشترك بين المجالين؟',
+                solution: 'المجال الأول يحوي أعداداً سالبة فقط (≤ -1) والثاني يحوي أعداداً موجبة فقط (≥ 2). لا توجد عناصر مشتركة، إذن التقاطع هو المجموعة الفارغة <span class="math">∅</span>.'
+            },
+            {
+                id: 18,
+                category: 'intervals',
+                difficulty: 'متقدم',
+                question: 'أي من الأعداد التالية ينتمي إلى المجال <span class="math">[√2; √5]</span>؟',
+                options: [
+                    '<span class="math">1</span>',
+                    '<span class="math">2</span>',
+                    '<span class="math">3</span>',
+                    '<span class="math">1.2</span>'
+                ],
+                correct: 1,
+                hint: 'ربع جميع القيم لمقارنتها بسهولة: <span class="math">√2 ≈ 1.41</span> و <span class="math">√5 ≈ 2.23</span>.',
+                solution: 'بما أن <span class="math">2 < 2² < 5</span> أي <span class="math">2 < 4 < 5</span>، فإن <span class="math">√2 < 2 < √5</span>.<br>إذن العدد <span class="math">2</span> ينتمي إلى المجال <span class="math">[√2; √5]</span>.'
+            },
+            {
+                id: 19,
+                category: 'intervals',
+                difficulty: 'متوسط',
+                question: 'إذا كان <span class="math">2 ≤ x ≤ 5</span>، فما هو حصر العدد <span class="math">2x - 1</span>؟',
+                options: [
+                    '<span class="math">3 ≤ 2x - 1 ≤ 9</span>',
+                    '<span class="math">4 ≤ 2x - 1 ≤ 10</span>',
+                    '<span class="math">1 ≤ 2x - 1 ≤ 4</span>',
+                    '<span class="math">3 ≤ 2x - 1 ≤ 10</span>'
+                ],
+                correct: 0,
+                hint: 'اضرب أولاً أطراف المتراجحة في 2، ثم اطرح 1 من جميع الأطراف.',
+                solution: 'نضرب في 2: <span class="math">4 ≤ 2x ≤ 10</span><br>نطرح 1: <span class="math">4 - 1 ≤ 2x - 1 ≤ 10 - 1</span><br>إذن: <span class="math">3 ≤ 2x - 1 ≤ 9</span>.'
+            },
+            {
+                id: 20,
+                category: 'intervals',
+                difficulty: 'متقدم',
+                question: 'إذا كان <span class="math">-3 < x < 2</span>، فما هو حصر العدد <span class="math">-x + 4</span>؟',
+                options: [
+                    '<span class="math">1 < -x + 4 < 6</span>',
+                    '<span class="math">2 < -x + 4 < 7</span>',
+                    '<span class="math">-7 < -x + 4 < -2</span>',
+                    '<span class="math">2 ≤ -x + 4 ≤ 7</span>'
+                ],
+                correct: 1,
+                hint: 'عند الضرب في -1، ينقلب اتجاه المتراجحة!',
+                solution: 'نضرب في -1: <span class="math">-2 < -x < 3</span><br>نضيف 4: <span class="math">-2 + 4 < -x + 4 < 3 + 4</span><br>إذن: <span class="math">2 < -x + 4 < 7</span>.'
+            },
+
+            // =========================================================================
+            // 3. مبرهنة طاليس وعكسها (21 - 30)
+            // =========================================================================
+            {
+                id: 21,
+                category: 'thales',
+                difficulty: 'سهل',
+                question: 'في المثلث <span class="math">ABC</span>، النقطة <span class="math">M ∈ [AB]</span> و <span class="math">N ∈ [AC]</span> بحيث <span class="math">(MN) // (BC)</span>. حسب مبرهنة طاليس، أي تساوٍ صحيح؟',
+                options: [
+                    '<span class="math">AM/AB = AN/AC = MN/BC</span>',
+                    '<span class="math">AM/MB = AN/AC = MN/BC</span>',
+                    '<span class="math">AB/AM = AN/AC = MN/BC</span>',
+                    '<span class="math">AM/AC = AN/AB = MN/BC</span>'
+                ],
+                correct: 0,
+                hint: 'البسط يجب أن يمثل أضلاع المثلث الصغير <span class="math">AMN</span> والمقام أضلاع المثلث الكبير <span class="math">ABC</span>.',
+                solution: 'حسب مبرهنة طاليس المباشرة في المثلث <span class="math">ABC</span> بما أن <span class="math">(MN) // (BC)</span> فإن:<br><span class="math">AM/AB = AN/AC = MN/BC</span>.'
+            },
+            {
+                id: 22,
+                category: 'thales',
+                difficulty: 'سهل',
+                question: 'في مثلث <span class="math">ABC</span> لدينا <span class="math">(MN) // (BC)</span> حيث <span class="math">AM = 3</span>، <span class="math">AB = 6</span>، و <span class="math">AC = 10</span>. احسب <span class="math">AN</span>:',
+                options: [
+                    '<span class="math">4</span>',
+                    '<span class="math">5</span>',
+                    '<span class="math">6</span>',
+                    '<span class="math">20</span>'
+                ],
+                correct: 1,
+                hint: 'استعمل التناسب <span class="math">AM/AB = AN/AC</span>.',
+                solution: '<span class="math">3/6 = AN/10</span><br>إذن <span class="math">AN = (3 × 10) ÷ 6 = 30 ÷ 6 = 5</span>.'
+            },
+            {
+                id: 23,
+                category: 'thales',
+                difficulty: 'متوسط',
+                question: 'في مثلث <span class="math">ABC</span>، لدينا <span class="math">M ∈ [AB]</span> و <span class="math">N ∈ [AC]</span> و <span class="math">(MN) // (BC)</span>. إذا كان <span class="math">AM = 4</span>، <span class="math">AB = 12</span>، <span class="math">BC = 15</span>، احسب <span class="math">MN</span>:',
+                options: [
+                    '<span class="math">3</span>',
+                    '<span class="math">5</span>',
+                    '<span class="math">6</span>',
+                    '<span class="math">45</span>'
+                ],
+                correct: 1,
+                hint: 'استعمل النسبة <span class="math">AM/AB = MN/BC</span>.',
+                solution: '<span class="math">4/12 = MN/15</span><br>إذن <span class="math">MN = (4 × 15) ÷ 12 = 60 ÷ 12 = 5</span>.'
+            },
+            {
+                id: 24,
+                category: 'thales',
+                difficulty: 'متوسط',
+                question: 'نريد التحقق هل <span class="math">(MN) // (BC)</span> في المثلث <span class="math">ABC</span>. لدينا <span class="math">AM = 2</span>، <span class="math">AB = 5</span>، <span class="math">AN = 4</span>، <span class="math">AC = 10</span>. ما هو الاستنتاج الصحيح؟',
+                options: [
+                    'المستقيمان متوازيان حسب عكس مبرهنة طاليس',
+                    'المستقيمان غير متوازيين',
+                    'المثلث قائم الزاوية',
+                    'المعطيات غير كافية'
+                ],
+                correct: 0,
+                hint: 'احسب وقارن النسبتين <span class="math">AM/AB</span> و <span class="math">AN/AC</span>.',
+                solution: 'لدينا <span class="math">AM/AB = 2/5 = 0.4</span><br>و <span class="math">AN/AC = 4/10 = 0.4</span><br>بما أن النسبتين متساويتان والنقط في نفس الترتيب، فحسب عكس مبرهنة طاليس فإن <span class="math">(MN) // (BC)</span>.'
+            },
+            {
+                id: 25,
+                category: 'thales',
+                difficulty: 'سهل',
+                question: 'في المثلث <span class="math">EFG</span>، لدينا <span class="math">M ∈ [EF]</span> و <span class="math">N ∈ [EG]</span>. إذا كان <span class="math">EM/EF = 3/4</span> و <span class="math">EN/EG = 2/3</span>، فإن المستقيمين <span class="math">(MN)</span> و <span class="math">(FG)</span>:',
+                options: [
+                    'متوازيان',
+                    'غير متوازيين',
+                    'متعامدان',
+                    'منطبقان'
+                ],
+                correct: 1,
+                hint: 'قارن الكسرين <span class="math">3/4</span> و <span class="math">2/3</span>.',
+                solution: '<span class="math">3/4 = 0.75</span> بينما <span class="math">2/3 ≈ 0.66</span>.<br>بما أن <span class="math">EM/EF ≠ EN/EG</span>، فالمستقيمان <span class="math">(MN)</span> و <span class="math">(FG)</span> غير متوازيين.'
+            },
+            {
+                id: 26,
+                category: 'thales',
+                difficulty: 'متوسط',
+                question: 'في شكل فراشة (تقاطع المستقيمين <span class="math">(AB)</span> و <span class="math">(CD)</span> في <span class="math">O</span>)، لدينا <span class="math">(AC) // (BD)</span>. إذا كان <span class="math">OA = 3</span>، <span class="math">OB = 9</span>، <span class="math">AC = 2</span>، احسب <span class="math">BD</span>:',
+                options: [
+                    '<span class="math">4</span>',
+                    '<span class="math">6</span>',
+                    '<span class="math">12</span>',
+                    '<span class="math">13.5</span>'
+                ],
+                correct: 1,
+                hint: 'في شكل الفراشة: <span class="math">OA/OB = OC/OD = AC/BD</span>.',
+                solution: '<span class="math">3/9 = 2/BD</span><br>إذن <span class="math">BD = (9 × 2) ÷ 3 = 18 ÷ 3 = 6</span>.'
+            },
+            {
+                id: 27,
+                category: 'thales',
+                difficulty: 'متقدم',
+                question: 'في مثلث <span class="math">ABC</span> لدينا <span class="math">M ∈ [AB]</span>، <span class="math">N ∈ [AC]</span>، و <span class="math">(MN) // (BC)</span>. إذا كان <span class="math">AM = 5</span>، <span class="math">MB = 10</span>، <span class="math">AN = 4</span>، احسب <span class="math">AC</span>:',
+                options: [
+                    '<span class="math">8</span>',
+                    '<span class="math">12</span>',
+                    '<span class="math">14</span>',
+                    '<span class="math">15</span>'
+                ],
+                correct: 1,
+                hint: 'انتبه! الطول <span class="math">AB = AM + MB</span>.',
+                solution: 'أولاً نحسب <span class="math">AB = 5 + 10 = 15</span>.<br>حسب طاليس: <span class="math">AM/AB = AN/AC</span> أي <span class="math">5/15 = 4/AC</span>.<br>إذن <span class="math">AC = (15 × 4) ÷ 5 = 12</span>.'
+            },
+            {
+                id: 28,
+                category: 'thales',
+                difficulty: 'متقدم',
+                question: 'إذا كان <span class="math">AM = 6</span>، <span class="math">AB = 8</span>، <span class="math">AN = 9</span>، <span class="math">NC = 3</span>، فهل <span class="math">(MN) // (BC)</span>؟ (حيث النقط <span class="math">A, M, B</span> و <span class="math">A, N, C</span> مستقيمية في نفس الترتيب)',
+                options: [
+                    'نعم، متوازيان',
+                    'لا، غير متوازيين',
+                    'نعم، لأن <span class="math">MN = BC</span>',
+                    'لا يمكن التحديد'
+                ],
+                correct: 0,
+                hint: 'احسب <span class="math">AC = AN + NC</span> أولاً ثم قارن <span class="math">AM/AB</span> مع <span class="math">AN/AC</span>.',
+                solution: '<span class="math">AC = 9 + 3 = 12</span>.<br>نحسب النسبتين: <span class="math">AM/AB = 6/8 = 0.75</span> و <span class="math">AN/AC = 9/12 = 0.75</span>.<br>بما أنهما متساويتان، فحسب عكس مبرهنة طاليس <span class="math">(MN) // (BC)</span>.'
+            },
+            {
+                id: 29,
+                category: 'thales',
+                difficulty: 'متوسط',
+                question: 'في المثلث <span class="math">ABC</span>، إذا كانت <span class="math">M</span> منتصف <span class="math">[AB]</span> و <span class="math">N</span> منتصف <span class="math">[AC]</span>، و <span class="math">BC = 14 cm</span>، فما طول <span class="math">MN</span>؟',
+                options: [
+                    '<span class="math">3.5 cm</span>',
+                    '<span class="math">7 cm</span>',
+                    '<span class="math">14 cm</span>',
+                    '<span class="math">28 cm</span>'
+                ],
+                correct: 1,
+                hint: 'النسبة <span class="math">AM/AB = 1/2</span> (مبرهنة مستقيم المنتصفين هي حالة خاصة من طاليس).',
+                solution: 'بما أن <span class="math">M</span> و <span class="math">N</span> منتصفا الضلعين، فإن <span class="math">MN = BC ÷ 2 = 14 ÷ 2 = 7 cm</span>.'
+            },
+            {
+                id: 30,
+                category: 'thales',
+                difficulty: 'متقدم',
+                question: 'شجرة طول ظلها <span class="math">6 m</span>، وفي نفس اللحظة عصا عمودية طولها <span class="math">1.5 m</span> طول ظلها <span class="math">2 m</span>. ما هو ارتفاع الشجرة؟',
+                options: [
+                    '<span class="math">4 m</span>',
+                    '<span class="math">4.5 m</span>',
+                    '<span class="math">5 m</span>',
+                    '<span class="math">8 m</span>'
+                ],
+                correct: 1,
+                hint: 'استعمل مبرهنة طاليس: ارتفاع الشجرة / ارتفاع العصا = ظل الشجرة / ظل العصا.',
+                solution: 'نرمز لارتفاع الشجرة بـ <span class="math">h</span>:<br><span class="math">h / 1.5 = 6 / 2 = 3</span><br>إذن <span class="math">h = 3 × 1.5 = 4.5 m</span>.'
+            },
+
+            // =========================================================================
+            // 4. مبرهنة فيتاغورس وعكسها (31 - 40)
+            // =========================================================================
+            {
+                id: 31,
+                category: 'pythagoras',
+                difficulty: 'سهل',
+                question: 'مثلث <span class="math">ABC</span> قائم الزاوية في <span class="math">A</span> بحيث <span class="math">AB = 3 cm</span> و <span class="math">AC = 4 cm</span>. ما هو طول الوتر <span class="math">BC</span>؟',
+                options: [
+                    '<span class="math">5 cm</span>',
+                    '<span class="math">6 cm</span>',
+                    '<span class="math">7 cm</span>',
+                    '<span class="math">25 cm</span>'
+                ],
+                correct: 0,
+                hint: 'حسب مبرهنة فيتاغورس: <span class="math">BC² = AB² + AC²</span>.',
+                solution: '<span class="math">BC² = 3² + 4² = 9 + 16 = 25</span><br>إذن <span class="math">BC = √25 = 5 cm</span>.'
+            },
+            {
+                id: 32,
+                category: 'pythagoras',
+                difficulty: 'سهل',
+                question: 'مثلث <span class="math">ABC</span> قائم الزاوية في <span class="math">A</span>. إذا كان الوتر <span class="math">BC = 10 cm</span> و <span class="math">AB = 6 cm</span>، فما طول <span class="math">AC</span>؟',
+                options: [
+                    '<span class="math">4 cm</span>',
+                    '<span class="math">8 cm</span>',
+                    '<span class="math">12 cm</span>',
+                    '<span class="math">64 cm</span>'
+                ],
+                correct: 1,
+                hint: 'لحساب ضلع الزاوية القائمة نطرح: <span class="math">AC² = BC² - AB²</span>.',
+                solution: '<span class="math">AC² = 10² - 6² = 100 - 36 = 64</span><br>إذن <span class="math">AC = √64 = 8 cm</span>.'
+            },
+            {
+                id: 33,
+                category: 'pythagoras',
+                difficulty: 'سهل',
+                question: 'هل المثلث الذي أطوال أضلاعه <span class="math">5 cm, 12 cm, 13 cm</span> قائم الزاوية؟',
+                options: [
+                    'نعم، قائم الزاوية',
+                    'لا، ليس قائم الزاوية',
+                    'متساوي الأضلاع',
+                    'لا يمكن المعرفة'
+                ],
+                correct: 0,
+                hint: 'قارن مربع أطول ضلع (<span class="math">13²</span>) مع مجموع مربعي الضلعين الآخرين (<span class="math">5² + 12²</span>).',
+                solution: '<span class="math">13² = 169</span><br><span class="math">5² + 12² = 25 + 144 = 169</span><br>بما أنهما متساويان، فحسب عكس مبرهنة فيتاغورس المثلث قائم الزاوية.'
+            },
+            {
+                id: 34,
+                category: 'pythagoras',
+                difficulty: 'متوسط',
+                question: 'في المثلث <span class="math">EFG</span> أطوال الأضلاع هي <span class="math">EF = 4</span>، <span class="math">FG = 6</span>، <span class="math">EG = 7</span>. هل هذا المثلث قائم الزاوية؟',
+                options: [
+                    'نعم، قائم في E',
+                    'نعم، قائم في F',
+                    'لا، ليس قائم الزاوية',
+                    'نعم، قائم في G'
+                ],
+                correct: 2,
+                hint: 'احسب <span class="math">7²</span> وقارنه مع <span class="math">4² + 6²</span>.',
+                solution: '<span class="math">7² = 49</span><br><span class="math">4² + 6² = 16 + 36 = 52</span><br>بما أن <span class="math">49 ≠ 52</span>، فالمثلث ليس قائم الزاوية.'
+            },
+            {
+                id: 35,
+                category: 'pythagoras',
+                difficulty: 'متوسط',
+                question: 'ما هو طول قطر مربع طول ضلعه <span class="math">5 cm</span>؟',
+                options: [
+                    '<span class="math">5√2 cm</span>',
+                    '<span class="math">10 cm</span>',
+                    '<span class="math">√10 cm</span>',
+                    '<span class="math">25 cm</span>'
+                ],
+                correct: 0,
+                hint: 'قطر المربع يشكل وتراً لمثلث قائم متساوي الساقين ضلعاه 5 و 5.',
+                solution: 'نرمز للقطر بـ <span class="math">d</span>:<br><span class="math">d² = 5² + 5² = 25 + 25 = 50</span><br><span class="math">d = √50 = √(25 × 2) = 5√2 cm</span>.'
+            },
+            {
+                id: 36,
+                category: 'pythagoras',
+                difficulty: 'متوسط',
+                question: 'مستطيل طوله <span class="math">12 cm</span> وعرضه <span class="math">5 cm</span>. احسب طول قطره:',
+                options: [
+                    '<span class="math">13 cm</span>',
+                    '<span class="math">15 cm</span>',
+                    '<span class="math">17 cm</span>',
+                    '<span class="math">√119 cm</span>'
+                ],
+                correct: 0,
+                hint: 'قطر المستطيل هو وتر المثلث القائم الذي ضلعاه هما الطول والعرض.',
+                solution: '<span class="math">d² = 12² + 5² = 144 + 25 = 169</span><br>إذن <span class="math">d = √169 = 13 cm</span>.'
+            },
+            {
+                id: 37,
+                category: 'pythagoras',
+                difficulty: 'متقدم',
+                question: 'مثلث <span class="math">ABC</span> قائم الزاوية في <span class="math">A</span> بحيث <span class="math">AB = √5</span> و <span class="math">AC = 2</span>. احسب طول الوتر <span class="math">BC</span>:',
+                options: [
+                    '<span class="math">3</span>',
+                    '<span class="math">√7</span>',
+                    '<span class="math">9</span>',
+                    '<span class="math">√21</span>'
+                ],
+                correct: 0,
+                hint: 'تذكر أن <span class="math">(√5)² = 5</span>.',
+                solution: '<span class="math">BC² = (√5)² + 2² = 5 + 4 = 9</span><br>إذن <span class="math">BC = √9 = 3</span>.'
+            },
+            {
+                id: 38,
+                category: 'pythagoras',
+                difficulty: 'متقدم',
+                question: 'في المثلث <span class="math">ABC</span> لدينا <span class="math">AB = √3</span>، <span class="math">AC = √6</span>، و <span class="math">BC = 3</span>. ما هي طبيعة المثلث؟',
+                options: [
+                    'قائم الزاوية في A',
+                    'قائم الزاوية في B',
+                    'قائم الزاوية في C',
+                    'ليس قائم الزاوية'
+                ],
+                correct: 0,
+                hint: 'ربع جميع الأطوال الثلاثة ثم قارن.',
+                solution: '<span class="math">BC² = 3² = 9</span><br><span class="math">AB² + AC² = (√3)² + (√6)² = 3 + 6 = 9</span><br>بما أن <span class="math">BC² = AB² + AC²</span> فالمثلث قائم الزاوية في <span class="math">A</span>.'
+            },
+            {
+                id: 39,
+                category: 'pythagoras',
+                difficulty: 'متوسط',
+                question: 'سلم طوله <span class="math">5 m</span> مسند إلى حائط عمودي. تبعد قاعدة السلم عن الحائط بـ <span class="math">3 m</span>. على أي ارتفاع يلامس السلم الحائط؟',
+                options: [
+                    '<span class="math">2 m</span>',
+                    '<span class="math">4 m</span>',
+                    '<span class="math">8 m</span>',
+                    '<span class="math">√34 m</span>'
+                ],
+                correct: 1,
+                hint: 'السلم هو الوتر في المثلث القائم.',
+                solution: 'نرمز للارتفاع بـ <span class="math">h</span>:<br><span class="math">h² = 5² - 3² = 25 - 9 = 16</span><br>إذن <span class="math">h = √16 = 4 m</span>.'
+            },
+            {
+                id: 40,
+                category: 'pythagoras',
+                difficulty: 'متقدم',
+                question: 'مثلث متساوي الأضلاع طول ضلعه <span class="math">4 cm</span>. ما هو طول ارتفاعه؟',
+                options: [
+                    '<span class="math">2 cm</span>',
+                    '<span class="math">2√3 cm</span>',
+                    '<span class="math">4√3 cm</span>',
+                    '<span class="math">√12 cm</span>'
+                ],
+                correct: 1,
+                hint: 'الارتفاع يقسم القاعدة إلى نصفين متساويين (<span class="math">2 cm</span> لكل منهما) ويشكل مثلثاً قائماً وتره <span class="math">4 cm</span>.',
+                solution: '<span class="math">h² = 4² - 2² = 16 - 4 = 12</span><br><span class="math">h = √12 = √(4 × 3) = 2√3 cm</span>.'
+            },
+
+            // =========================================================================
+            // 5. القوى في الأعداد الحقيقية مع الجذور المربعة (41 - 50)
+            // =========================================================================
+            {
+                id: 41,
+                category: 'powers',
+                difficulty: 'سهل',
+                question: 'احسب قيمة القوة التالية: <span class="math">2⁻³</span>',
+                options: [
+                    '<span class="math">-6</span>',
+                    '<span class="math">-8</span>',
+                    '<span class="math">1/8</span>',
+                    '<span class="math">1/6</span>'
+                ],
+                correct: 2,
+                hint: 'الأس السالب يعني مقلوب القوة: <span class="math">a⁻ⁿ = 1 / aⁿ</span>.',
+                solution: '<span class="math">2⁻³ = 1 / 2³ = 1/8</span>.'
+            },
+            {
+                id: 42,
+                category: 'powers',
+                difficulty: 'سهل',
+                question: 'بسّط التعبير التالي: <span class="math">√18</span>',
+                options: [
+                    '<span class="math">3√2</span>',
+                    '<span class="math">2√3</span>',
+                    '<span class="math">9√2</span>',
+                    '<span class="math">6</span>'
+                ],
+                correct: 0,
+                hint: 'اكتب 18 على شكل جداء يحتوي على مربع كامل: <span class="math">18 = 9 × 2</span>.',
+                solution: '<span class="math">√18 = √(9 × 2) = √9 × √2 = 3√2</span>.'
+            },
+            {
+                id: 43,
+                category: 'powers',
+                difficulty: 'سهل',
+                question: 'ما هو ناتج تبسيط: <span class="math">√3 × √12</span>؟',
+                options: [
+                    '<span class="math">6</span>',
+                    '<span class="math">√15</span>',
+                    '<span class="math">36</span>',
+                    '<span class="math">4√3</span>'
+                ],
+                correct: 0,
+                hint: 'استعمل الخاصية: <span class="math">√a × √b = √(a × b)</span>.',
+                solution: '<span class="math">√3 × √12 = √(3 × 12) = √36 = 6</span>.'
+            },
+            {
+                id: 44,
+                category: 'powers',
+                difficulty: 'متوسط',
+                question: 'احسب و بسّط: <span class="math">(√5)⁴</span>',
+                options: [
+                    '<span class="math">5</span>',
+                    '<span class="math">10</span>',
+                    '<span class="math">25</span>',
+                    '<span class="math">125</span>'
+                ],
+                correct: 2,
+                hint: 'يمكنك كتابتها على شكل <span class="math">((√5)²)²</span>.',
+                solution: '<span class="math">(√5)⁴ = ((√5)²)² = 5² = 25</span>.'
+            },
+            {
+                id: 45,
+                category: 'powers',
+                difficulty: 'متوسط',
+                question: 'بسّط التعبير التالي: <span class="math">√20 + √45</span>',
+                options: [
+                    '<span class="math">√65</span>',
+                    '<span class="math">5√5</span>',
+                    '<span class="math">6√5</span>',
+                    '<span class="math">13√5</span>'
+                ],
+                correct: 1,
+                hint: 'لاحظ أن <span class="math">20 = 4 × 5</span> و <span class="math">45 = 9 × 5</span>.',
+                solution: '<span class="math">√20 + √45 = √(4 × 5) + √(9 × 5) = 2√5 + 3√5 = 5√5</span>.'
+            },
+            {
+                id: 46,
+                category: 'powers',
+                difficulty: 'متوسط',
+                question: 'اجعل المقام عدداً جذرياً (انطق المقام) للكسر: <span class="math">2 / √2</span>',
+                options: [
+                    '<span class="math">√2</span>',
+                    '<span class="math">2</span>',
+                    '<span class="math">2√2</span>',
+                    '<span class="math">1</span>'
+                ],
+                correct: 0,
+                hint: 'اضرب البسط والمقام في <span class="math">√2</span>.',
+                solution: '<span class="math">2 / √2 = (2 × √2) / (√2 × √2) = 2√2 / 2 = √2</span>.'
+            },
+            {
+                id: 47,
+                category: 'powers',
+                difficulty: 'متوسط',
+                question: 'احسب قيمة التعبير: <span class="math">(3² × 3⁻⁴) ÷ 3⁻³</span>',
+                options: [
+                    '<span class="math">1/3</span>',
+                    '<span class="math">3</span>',
+                    '<span class="math">9</span>',
+                    '<span class="math">1</span>'
+                ],
+                correct: 1,
+                hint: 'في الضرب نجمع الأسس، وفي القسمة نطرح الأسس لنفس الأساس.',
+                solution: '<span class="math">3^(2 + (-4)) ÷ 3⁻³ = 3⁻² ÷ 3⁻³ = 3^(-2 - (-3)) = 3^(-2 + 3) = 3¹ = 3</span>.'
+            },
+            {
+                id: 48,
+                category: 'powers',
+                difficulty: 'متقدم',
+                question: 'بسّط التعبير: <span class="math">√(16 / 25) × (5/2)⁻²</span>',
+                options: [
+                    '<span class="math">16/125</span>',
+                    '<span class="math">4/5</span>',
+                    '<span class="math">2</span>',
+                    '<span class="math">16/25</span>'
+                ],
+                correct: 0,
+                hint: 'احسب الجذر أولاً، ثم اقلب الكسر للتخلص من الأس السالب.',
+                solution: '<span class="math">√(16/25) = 4/5</span><br><span class="math">(5/2)⁻² = (2/5)² = 4/25</span><br>الجداء: <span class="math">(4/5) × (4/25) = 16/125</span>.'
+            },
+            {
+                id: 49,
+                category: 'powers',
+                difficulty: 'متقدم',
+                question: 'احسب ما يلي باستعمال المتطابقة الهامة: <span class="math">(√7 - √2)(√7 + √2)</span>',
+                options: [
+                    '<span class="math">5</span>',
+                    '<span class="math">9</span>',
+                    '<span class="math">√5</span>',
+                    '<span class="math">√14</span>'
+                ],
+                correct: 0,
+                hint: 'تذكر: <span class="math">(a - b)(a + b) = a² - b²</span>.',
+                solution: '<span class="math">(√7)² - (√2)² = 7 - 2 = 5</span>.'
+            },
+            {
+                id: 50,
+                category: 'powers',
+                difficulty: 'متقدم',
+                question: 'ما هو ناتج تبسيط التعبير: <span class="math">√32 - 3√8 + √50</span>؟',
+                options: [
+                    '<span class="math">3√2</span>',
+                    '<span class="math">5√2</span>',
+                    '<span class="math">-√2</span>',
+                    '<span class="math">√2</span>'
+                ],
+                correct: 0,
+                hint: 'بسّط كل جذر بدلالة <span class="math">√2</span>: <span class="math">32=16×2</span>، <span class="math">8=4×2</span>، <span class="math">50=25×2</span>.',
+                solution: '<span class="math">√32 = 4√2</span><br><span class="math">3√8 = 3 × 2√2 = 6√2</span><br><span class="math">√50 = 5√2</span><br>المجموع: <span class="math">4√2 - 6√2 + 5√2 = (4 - 6 + 5)√2 = 3√2</span>.'
+            }
+        ];
+
+        // App State
+        const STORAGE_KEY = 'math_50_exercises_ar_state_v1';
+        let currentCategory = 'all';
+        let userAnswers = {}; // { exerciseId: selectedOptionIndex }
+
+        // Load state from localStorage
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    userAnswers = JSON.parse(saved);
+                }
+            } catch (e) {
+                console.error('Failed to load state:', e);
+                userAnswers = {};
+            }
+        }
+
+        // Save state to localStorage
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(userAnswers));
+            } catch (e) {
+                console.error('Failed to save state:', e);
+            }
+        }
+
+        // Render category tabs
+        function renderTabs() {
+            const container = document.getElementById('category-tabs');
+            container.innerHTML = '';
+
+            categories.forEach(cat => {
+                const isActive = cat.id === currentCategory;
+                const count = cat.id === 'all' 
+                    ? exercises.length 
+                    : exercises.filter(ex => ex.category === cat.id).length;
+
+                const btn = document.createElement('button');
+                btn.onclick = () => switchCategory(cat.id);
+                btn.className = `px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition flex items-center gap-2 cursor-pointer ${
+                    isActive
+                        ? 'bg-indigo-600 text-white shadow-md shadow-indigo-200'
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`;
+                btn.innerHTML = `
+                    <span>${cat.name}</span>
+                    <span class="text-xs px-1.5 py-0.5 rounded-full ${isActive ? 'bg-white/25 text-white' : 'bg-white text-slate-600'}">${count}</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        // Switch active category
+        function switchCategory(catId) {
+            currentCategory = catId;
+            renderTabs();
+            renderExercises();
+            updateBanner();
+        }
+
+        // Update category info banner
+        function updateBanner() {
+            const cat = categories.find(c => c.id === currentCategory);
+            const filtered = currentCategory === 'all' 
+                ? exercises 
+                : exercises.filter(ex => ex.category === currentCategory);
+            const completedCount = filtered.filter(ex => userAnswers[ex.id] !== undefined).length;
+
+            document.getElementById('current-category-title').textContent = cat.fullName || `جميع التمارين (${filtered.length})`;
+            document.getElementById('current-category-desc').textContent = cat.desc;
+            document.getElementById('category-stats').textContent = `مكتمل: ${completedCount} / ${filtered.length}`;
+        }
+
+        // Update top dashboard stats
+        function updateDashboard() {
+            const total = exercises.length;
+            const answeredIds = Object.keys(userAnswers);
+            const completed = answeredIds.length;
+            let score = 0;
+
+            answeredIds.forEach(id => {
+                const ex = exercises.find(e => e.id === Number(id));
+                if (ex && userAnswers[id] === ex.correct) {
+                    score++;
+                }
+            });
+
+            const percent = Math.round((completed / total) * 100);
+
+            document.getElementById('stat-progress').textContent = `${completed} / ${total}`;
+            document.getElementById('stat-score').textContent = score;
+            document.getElementById('progress-percent').textContent = `${percent}%`;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+        }
+
+        // Get difficulty badge style
+        function getDifficultyBadge(diff) {
+            if (diff === 'سهل') return 'bg-emerald-100 text-emerald-700';
+            if (diff === 'متوسط') return 'bg-amber-100 text-amber-700';
+            return 'bg-rose-100 text-rose-700';
+        }
+
+        // Render exercises grid
+        function renderExercises() {
+            const grid = document.getElementById('exercises-grid');
+            grid.innerHTML = '';
+
+            const filtered = currentCategory === 'all'
+                ? exercises
+                : exercises.filter(ex => ex.category === currentCategory);
+
+            filtered.forEach(ex => {
+                const cat = categories.find(c => c.id === ex.category);
+                const userChoice = userAnswers[ex.id];
+                const isAnswered = userChoice !== undefined;
+                const isCorrect = isAnswered && userChoice === ex.correct;
+
+                const card = document.createElement('div');
+                card.id = `card-${ex.id}`;
+                card.className = `bg-white rounded-2xl border shadow-sm transition-all duration-300 overflow-hidden flex flex-col ${
+                    isAnswered
+                        ? isCorrect ? 'border-emerald-300 ring-1 ring-emerald-200' : 'border-rose-300 ring-1 ring-rose-200'
+                        : 'border-slate-200 hover:shadow-md'
+                }`;
+
+                // Header
+                let html = `
+                    <div class="p-5 flex-grow">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-slate-900 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">
+                                    تمرين ${ex.id}
+                                </span>
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${cat.badgeClass}">
+                                    ${cat.name}
+                                </span>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${getDifficultyBadge(ex.difficulty)}">
+                                ${ex.difficulty}
+                            </span>
+                        </div>
+
+                        <p class="text-slate-800 font-bold text-base sm:text-lg leading-relaxed mb-4">
+                            ${ex.question}
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="options-${ex.id}">
+                `;
+
+                // Options
+                ex.options.forEach((opt, idx) => {
+                    let btnStyle = 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-indigo-50 hover:border-indigo-300 cursor-pointer';
+                    let icon = '';
+
+                    if (isAnswered) {
+                        if (idx === ex.correct) {
+                            btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
+                            icon = '<span class="text-emerald-600 font-bold">✓</span>';
+                        } else if (idx === userChoice && userChoice !== ex.correct) {
+                            btnStyle = 'bg-rose-50 border-rose-500 text-rose-900 font-bold';
+                            icon = '<span class="text-rose-600 font-bold">✗</span>';
+                        } else {
+                            btnStyle = 'bg-slate-50 border-slate-200 text-slate-400 opacity-70';
+                        }
+                    }
+
+                    html += `
+                        <button 
+                            onclick="selectOption(${ex.id}, ${idx})"
+                            ${isAnswered ? 'disabled' : ''}
+                            class="w-full text-right border rounded-xl px-4 py-3 text-sm transition flex items-center justify-between gap-2 ${btnStyle}">
+                            <span class="leading-snug">${opt}</span>
+                            ${icon}
+                        </button>
+                    `;
+                });
+
+                html += `</div>`;
+
+                // Instant Feedback message
+                if (isAnswered) {
+                    html += `
+                        <div class="mt-4 p-3 rounded-xl text-sm font-bold flex items-center justify-between gap-2 fade-in ${
+                            isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+                        }">
+                            <span>${isCorrect ? '🎉 إجابة صحيحة! أحسنت.' : '❌ إجابة غير صحيحة. راجع الحل المفصل بالأسفل.'}</span>
+                            <button onclick="retryExercise(${ex.id})" class="text-xs underline font-bold hover:opacity-80 cursor-pointer whitespace-nowrap">
+                                إعادة المحاولة
+                            </button>
+                        </div>
+                    `;
+                }
+
+                html += `
+                    </div>
+                    <!-- Footer actions: Hint & Solution -->
+                    <div class="bg-slate-50 border-t border-slate-100 px-5 py-3 flex flex-wrap items-center gap-2">
+                        <button onclick="togglePanel('hint-${ex.id}')" class="text-xs sm:text-sm font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                            💡 تلميح
+                        </button>
+                        <button onclick="togglePanel('sol-${ex.id}')" class="text-xs sm:text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                            📝 الحل المفصل
+                        </button>
+                    </div>
+
+                    <!-- Hint Panel -->
+                    <div id="hint-${ex.id}" class="hidden bg-amber-50/70 border-t border-amber-100 px-5 py-3 text-sm text-amber-900 leading-relaxed fade-in">
+                        <strong class="font-bold block mb-1">💡 تلميح:</strong>
+                        ${ex.hint}
+                    </div>
+
+                    <!-- Solution Panel -->
+                    <div id="sol-${ex.id}" class="hidden bg-indigo-50/70 border-t border-indigo-100 px-5 py-3 text-sm text-indigo-950 leading-relaxed fade-in">
+                        <strong class="font-bold block mb-1">📝 خطوات الحل:</strong>
+                        ${ex.solution}
+                    </div>
+                `;
+
+                card.innerHTML = html;
+                grid.appendChild(card);
+            });
+        }
+
+        // Handle option selection
+        function selectOption(exId, optIndex) {
+            if (userAnswers[exId] !== undefined) return; // Already answered
+            userAnswers[exId] = optIndex;
+            saveState();
+            updateDashboard();
+            updateBanner();
+            renderExercises();
+        }
+
+        // Retry a single exercise
+        function retryExercise(exId) {
+            delete userAnswers[exId];
+            saveState();
+            updateDashboard();
+            updateBanner();
+            renderExercises();
+        }
+
+        // Toggle Hint or Solution panel
+        function togglePanel(panelId) {
+            const panel = document.getElementById(panelId);
+            if (panel) {
+                panel.classList.toggle('hidden');
+            }
+        }
+
+        // Reset Modal controls
+        function openResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmResetAll() {
+            userAnswers = {};
+            saveState();
+            closeResetModal();
+            updateDashboard();
+            updateBanner();
+            renderExercises();
+        }
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            renderTabs();
+            updateDashboard();
+            updateBanner();
+            renderExercises();
+        });
+    </script>
+</body>
+</html>
