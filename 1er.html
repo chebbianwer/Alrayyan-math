@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alrayyan - 50 Exercices de Mathématiques</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Fallback et styles personnalisés autonomes */
+        :root {
+            --navy-dark: #0f172a;
+            --navy: #1e293b;
+            --gold: #d97706;
+            --gold-light: #f59e0b;
+            --gold-bg: #fef3c7;
+            --bg-page: #f8fafc;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: #1e293b;
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+        }
+        .header-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+        }
+        .gold-accent {
+            color: #f59e0b;
+        }
+        .btn-gold {
+            background-color: #d97706;
+            color: white;
+            transition: all 0.2s ease;
+        }
+        .btn-gold:hover {
+            background-color: #b45309;
+            transform: translateY(-1px);
+        }
+        .card-exercise {
+            transition: all 0.25s ease;
+            border: 1px solid #e2e8f0;
+        }
+        .card-exercise:hover {
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+        }
+        .card-correct {
+            border-color: #10b981;
+            background-color: #f0fdf4;
+        }
+        .card-incorrect {
+            border-color: #ef4444;
+        }
+        .math-expr {
+            font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+            font-size: 1.15rem;
+            letter-spacing: 0.02em;
+        }
+        .tab-btn {
+            transition: all 0.2s ease;
+        }
+        .tab-active {
+            background-color: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+        }
+        .status-active {
+            background-color: #d97706;
+            color: #ffffff;
+            border-color: #d97706;
+        }
+        .solution-box {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Barre de progression fluide */
+        .progress-fill {
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* Badge de fraction propre */
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 0.15em;
+            font-size: 0.9em;
+            line-height: 1.1;
+        }
+        .frac > span:first-child {
+            border-bottom: 1.5px solid currentColor;
+            padding: 0 0.2em;
+        }
+        .frac > span:last-child {
+            padding: 0 0.2em;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- En-tête académique Alrayyan -->
+    <header class="header-gradient text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                
+                <!-- Logo Vectoriel Alrayyan -->
+                <div class="flex items-center gap-3">
+                    <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="flex-shrink-0 drop-shadow-md">
+                        <!-- Fond géométrique hexagonal / académique -->
+                        <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+                        <!-- Triangle rectangle mathématique doré à l'intérieur -->
+                        <polygon points="18,45 46,45 46,19" fill="rgba(245, 158, 11, 0.18)" stroke="#f59e0b" stroke-width="2.2" stroke-linejoin="round"/>
+                        <!-- Marque d'angle droit -->
+                        <polyline points="40,45 40,39 46,39" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+                        <!-- Symbole A stylisé / Sommet lumineux -->
+                        <line x1="18" y1="45" x2="35" y2="21" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="35" cy="21" r="2.5" fill="#f8fafc"/>
+                        <circle cx="46" cy="19" r="2.5" fill="#f59e0b"/>
+                        <circle cx="18" cy="45" r="2.5" fill="#f59e0b"/>
+                    </svg>
+                    <div>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Alrayyan</span>
+                            <span class="text-xs font-semibold uppercase tracking-widest px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">Académie</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 font-medium">50 Exercices Interactifs de Mathématiques • 3ème / Collège</p>
+                    </div>
+                </div>
+
+                <!-- Tableau de bord du score -->
+                <div class="flex flex-wrap items-center gap-3 sm:gap-5 bg-slate-900/50 border border-slate-700/80 rounded-xl px-4 py-2.5">
+                    <div class="flex flex-col">
+                        <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Progression</span>
+                        <span class="text-sm sm:text-base font-bold text-white" id="score-text">Score : 0 / 50 | Réussis : 0 / 50</span>
+                    </div>
+                    <div class="w-28 sm:w-36 bg-slate-700 rounded-full h-2.5 overflow-hidden">
+                        <div id="progress-bar" class="progress-fill bg-gradient-to-r from-amber-500 to-emerald-400 h-2.5 rounded-full" style="width: 0%"></div>
+                    </div>
+                    <button id="btn-reset" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-red-600 text-slate-200 hover:text-white border border-slate-600 hover:border-red-500 transition-colors cursor-pointer">
+                        Réinitialiser
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Zone principale -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <!-- Bannière d'instructions -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 mb-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+                <h1 class="text-lg sm:text-xl font-bold text-slate-900">Bienvenue sur la plateforme d'entraînement Alrayyan</h1>
+                <p class="text-sm text-slate-600">
+                    Saisissez vos réponses sous forme d'<strong>entier</strong> (ex: <code>3</code>), de <strong>décimal</strong> (ex: <code>0,75</code> ou <code>0.75</code>) ou de <strong>fraction</strong> (ex: <code>3/5</code>). Utilisez le bouton <em>Indice / Solution</em> pour consulter la démarche complète.
+                </p>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl flex-shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span>Arrondi trigonométrie : 0,01 près</span>
+            </div>
+        </div>
+
+        <!-- Filtres par catégorie et par statut -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+            <!-- Onglets Catégories -->
+            <div class="flex flex-wrap gap-2" id="category-tabs">
+                <button data-cat="all" class="tab-btn tab-active px-4 py-2 rounded-xl text-sm font-semibold border border-slate-300 cursor-pointer">
+                    Tout afficher (50)
+                </button>
+                <button data-cat="eq" class="tab-btn bg-white text-slate-700 hover:bg-slate-100 px-4 py-2 rounded-xl text-sm font-semibold border border-slate-300 cursor-pointer">
+                    Équations &amp; Identités (18)
+                </button>
+                <button data-cat="lin" class="tab-btn bg-white text-slate-700 hover:bg-slate-100 px-4 py-2 rounded-xl text-sm font-semibold border border-slate-300 cursor-pointer">
+                    Fonctions linéaires (16)
+                </button>
+                <button data-cat="trig" class="tab-btn bg-white text-slate-700 hover:bg-slate-100 px-4 py-2 rounded-xl text-sm font-semibold border border-slate-300 cursor-pointer">
+                    Trigonométrie (16)
+                </button>
+            </div>
+
+            <!-- Filtres par Statut -->
+            <div class="flex items-center gap-2 bg-slate-200/70 p-1 rounded-xl self-start lg:self-auto" id="status-filters">
+                <button data-status="all" class="status-btn status-active px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer">
+                    Tous
+                </button>
+                <button data-status="todo" class="status-btn text-slate-700 hover:bg-white/60 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer">
+                    Non résolus
+                </button>
+                <button data-status="done" class="status-btn text-slate-700 hover:bg-white/60 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer">
+                    Réussis
+                </button>
+            </div>
+        </div>
+
+        <!-- Message si aucun exercice ne correspond au filtre -->
+        <div id="empty-state" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200">
+            <p class="text-slate-500 font-medium text-base">Aucun exercice ne correspond aux filtres sélectionnés.</p>
+        </div>
+
+        <!-- Grille des 50 exercices -->
+        <div id="exercises-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Généré dynamiquement en JavaScript -->
+        </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="bg-slate-900 text-slate-400 py-6 mt-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-white">Alrayyan</span>
+                <span>&copy; 2026 — Plateforme éducative de mathématiques.</span>
+            </div>
+            <p class="text-xs text-slate-500">Application 100% autonome • Progression sauvegardée dans le navigateur.</p>
+        </div>
+    </footer>
+
+    <!-- Boîte de confirmation modale (remplace confirm/alert) -->
+    <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 border border-slate-200">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Réinitialiser la progression ?</h3>
+            <p class="text-sm text-slate-600 mb-5">Toutes vos réponses et votre score actuel seront effacés.</p>
+            <div class="flex justify-end gap-3">
+                <button id="modal-cancel" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 cursor-pointer">Annuler</button>
+                <button id="modal-confirm" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-red-600 hover:bg-red-700 cursor-pointer">Oui, réinitialiser</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Générateur de schéma SVG pour un triangle rectangle
+         * @param {Object} cfg Configuration du triangle
+         */
+        function makeTriangleSVG(cfg) {
+            // Sommets par défaut : Angle droit en bas à gauche (rx, ry) = (60, 140)
+            // Côté vertical (A-B ou similaire) en haut (60, 40)
+            // Côté horizontal en bas à droite (220, 140)
+            const { vTop, vRightAngle, vRight, lblTop, lblBottom, lblHyp, angleTop, angleRight, highlight } = cfg;
+
+            const arcRight = angleRight ? `
+                <path d="M 192 140 A 28 28 0 0 0 201 122" fill="rgba(217,119,6,0.18)" stroke="#d97706" stroke-width="2"/>
+                <text x="172" y="131" font-size="11" font-weight="bold" fill="#b45309">${angleRight}</text>
+            ` : '';
+
+            const arcTop = angleTop ? `
+                <path d="M 60 66 A 26 26 0 0 0 80 54" fill="rgba(2,132,199,0.18)" stroke="#0284c7" stroke-width="2"/>
+                <text x="66" y="79" font-size="11" font-weight="bold" fill="#0369a1">${angleTop}</text>
+            ` : '';
+
+            return `
+            <div class="my-3 bg-slate-50 border border-slate-200 rounded-xl p-2 flex justify-center">
+                <svg viewBox="0 0 280 175" class="w-full max-w-[260px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Triangle -->
+                    <polygon points="60,35 60,140 220,140" fill="rgba(15,23,42,0.04)" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+                    <!-- Angle droit -->
+                    <polyline points="60,126 74,126 74,140" fill="none" stroke="#ef4444" stroke-width="2"/>
+                    <rect x="60" y="126" width="14" height="14" fill="rgba(239,68,68,0.12)"/>
+                    <!-- Arcs d'angles -->
+                    ${arcTop}
+                    ${arcRight}
+                    <!-- Sommets -->
+                    <text x="53" y="27" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">${vTop}</text>
+                    <text x="45" y="152" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">${vRightAngle}</text>
+                    <text x="234" y="150" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">${vRight}</text>
+                    <!-- Étiquettes des longueurs -->
+                    <text x="50" y="92" font-size="12" font-weight="600" fill="${highlight === 'left' ? '#d97706' : '#334155'}" text-anchor="end">${lblTop}</text>
+                    <text x="140" y="160" font-size="12" font-weight="600" fill="${highlight === 'bottom' ? '#d97706' : '#334155'}" text-anchor="middle">${lblBottom}</text>
+                    <text x="150" y="78" font-size="12" font-weight="600" fill="${highlight === 'hyp' ? '#d97706' : '#334155'}" text-anchor="start">${lblHyp}</text>
+                </svg>
+            </div>`;
+        }
+
+        // Base de données des 50 exercices
+        const EXERCISES = [
+            // =========================================================================
+            // CATÉGORIE 1 : ÉQUATIONS DU 1ER DEGRÉ AVEC IDENTITÉS REMARQUABLES (18)
+            // =========================================================================
+            {
+                id: 1, cat: 'eq', title: 'Identité (a+b)²',
+                prompt: 'Résoudre l’équation : <span class="math-expr font-bold">(x + 3)² − x² = 15</span>',
+                placeholder: 'Ex: 1', answers: ['1'], tolerance: 0.01,
+                solution: '1) Développer : (x² + 6x + 9) − x² = 15<br>2) Simplifier : 6x + 9 = 15<br>3) Isoler x : 6x = 6 ⇒ <strong>x = 1</strong>.'
+            },
+            {
+                id: 2, cat: 'eq', title: 'Identité (a−b)²',
+                prompt: 'Résoudre l’équation : <span class="math-expr font-bold">(2x − 1)² − 4x² = 9</span>',
+                placeholder: 'Ex: -2', answers: ['-2'], tolerance: 0.01,
+                solution: '1) Développer : (4x² − 4x + 1) − 4x² = 9<br>2) Simplifier : −4x + 1 = 9<br>3) Isoler x : −4x = 8 ⇒ <strong>x = −2</strong>.'
+            },
+            {
+                id: 3, cat: 'eq', title: 'Identité (a−b)(a+b)',
+                prompt: 'Résoudre l’équation : <span class="math-expr font-bold">(x − 4)(x + 4) = x² − 2x</span>',
+                placeholder: 'Ex: 8', answers: ['8'], tolerance: 0.01,
+                solution: '1) Développer : x² − 16 = x² − 2x<br>2) Simplifier : −16 = −2x<br>3) Diviser par −2 : <strong>x = 8</strong>.'
+            },
+            {
+                id: 4, cat: 'eq', title: 'Identité (a+b)²',
+                prompt: 'Résoudre l’équation : <span class="math-expr font-bold">(x + 5)² = x² + 35</span>',
+                placeholder: 'Ex: 1', answers: ['1'], tolerance: 0.01,
+                solution: '1) Développer : x² + 10x + 25 = x² + 35<br>2) Simplifier : 10x + 25 = 35<br>3) Isoler x : 10x = 10 ⇒ <strong>x = 1</strong>.'
+            },
+            {
+                id: 5, cat: 'eq', title: 'Identité (a−b)²',
+                prompt: 'Résoudre l’équation : <span class="math-expr font-bold">(x − 2)² = x² − 12</span>',
+                placeholder: 'Ex: 4', answers: ['4'], tolerance: 0.01,
+                solution: '1) Développer : x² − 4x + 4 = x² − 12<br>2) Simplifier : −4x + 4 = −12<br>3) Isoler x : −4x = −16 ⇒ <strong>x = 4</strong>.'
+            },
+            {
+                id: 6, cat: 'eq', title: 'Identité (a+b)²',
+                prompt: 'Résoudre l’équation : <span class="math-expr font-bold">(3x + 2)² − 9x² = 28</span>',
+                placeholder: 'Ex: 2', answers: ['2'], tolerance: 0.01,
+                solution: '1) Développer : (9x² + 12x + 4) − 9x² = 28<br>2) Simplifier : 12x + 4 = 28<br>3) Isoler x : 12x = 24 ⇒ <strong>x = 2</strong>.'
+            },
+            {
+                id: 7, cat: 'eq', title: 'Différence de carrés',
+                prompt: 'Résoudre l’équation : <span class="math-expr font-bold">(x + 2)² − (x − 2)² = 24</span>',
+                placeholder: 'Ex: 3', answers: ['3'], tolerance: 0.01,
+                solution: '1) Développer : (x² + 4x + 4) − (x² − 4x + 4) = 24<br>2) Simplifier : 8x = 24<br>3) Diviser par 8 : <strong>x = 3</strong>.'
+            },
+            {
+                id: 8, cat: 'eq', title: 'Identité (a−b)²',
+                prompt: 'Résoudre l’équation : <span class="math-expr font-bold">(2x − 3)² = 4x² − 3</span>',
+                placeholder: 'Ex: 1', answers: ['1'], tolerance: 0.01,
+                solution: '1) Développer : 4x² − 12x + 9 = 4x² − 3<br>2) Simplifier : −12x + 9 = −3<br>3) Isoler x : −12x = −12 ⇒ <strong>x = 1</strong>.'
+            },
+            {
+                id: 9, cat: 'eq', title: 'Produit remarquable',
+                prompt: 'Résoudre l’équation : <span class="math-expr font-bold">(x + 6)(x − 6) = x² − 4x − 16</span>',
+                placeholder: 'Ex: 5', answers: ['5'], tolerance: 0.01,
+                solution: '1) Développer : x² − 36 = x² − 4x − 16<br>2) Simplifier : −36 = −4x − 16<br>3) Isoler x : 4x = 20 ⇒ <strong>x = 5</strong>.'
+            },
+            {
+                id: 10, cat: 'eq', title: 'Double identité',
+                prompt: 'Résoudre l’équation : <span class="math-expr font-bold">(x + 1)² − (x − 1)² = 12</span>',
+                placeholder: 'Ex: 3', answers: ['3'], tolerance: 0.01,
+                solution: '1) (x² + 2x + 1) − (x² − 2x + 1) = 12<br>2) Simplifier : 4x = 12<br>3) <strong>x = 3</strong>.'
+            },
+            {
+                id: 11, cat: 'eq', title: 'Identité (a+b)²',
+                prompt: 'Résoudre l’équation : <span class="math-expr font-bold">(x + 4)² = (x + 1)² + 27</span>',
+                placeholder: 'Ex: 2', answers: ['2'], tolerance: 0.01,
+                solution: '1) x² + 8x + 16 = (x² + 2x + 1) + 27<br>2) 8x + 16 = 2x + 28<br>3) 6x = 12 ⇒ <strong>x = 2</strong>.'
+            },
+            {
+                id: 12, cat: 'eq', title: 'Identité (a−b)²',
+                prompt: 'Résoudre l’équation : <span class="math-expr font-bold">(x − 5)² = (x − 2)² − 15</span>',
+                placeholder: 'Ex: 6', answers: ['6'], tolerance: 0.01,
+                solution: '1) x² − 10x + 25 = x² − 4x + 4 − 15<br>2) −10x + 25 = −4x − 11<br>3) 36 = 6x ⇒ <strong>x = 6</strong>.'
+            },
+            {
+                id: 13, cat: 'eq', title: 'Identité (a−b)(a+b)',
+                prompt: 'Résoudre l’équation : <span class="math-expr font-bold">(2x + 3)(2x − 3) = 4x² − 3x + 6</span>',
+                placeholder: 'Ex: 5', answers: ['5'], tolerance: 0.01,
+                solution: '1) 4x² − 9 = 4x² − 3x + 6<br>2) −9 = −3x + 6<br>3) 3x = 15 ⇒ <strong>x = 5</strong>.'
+            },
+            {
+                id: 14, cat: 'eq', title: 'Identité (a+b)²',
+                prompt: 'Résoudre l’équation : <span class="math-expr font-bold">(x + 7)² − x² = 21</span>',
+                placeholder: 'Ex: -2', answers: ['-2'], tolerance: 0.01,
+                solution: '1) x² + 14x + 49 − x² = 21<br>2) 14x + 49 = 21<br>3) 14x = −28 ⇒ <strong>x = −2</strong>.'
+            },
+            {
+                id: 15, cat: 'eq', title: 'Identité (a−b)²',
+                prompt: 'Résoudre l’équation : <span class="math-expr font-bold">(3x − 1)² − 9x² = 13</span>',
+                placeholder: 'Ex: -2', answers: ['-2'], tolerance: 0.01,
+                solution: '1) 9x² − 6x + 1 − 9x² = 13<br>2) −6x + 1 = 13<br>3) −6x = 12 ⇒ <strong>x = −2</strong>.'
+            },
+            {
+                id: 16, cat: 'eq', title: 'Différence de carrés',
+                prompt: 'Résoudre l’équation : <span class="math-expr font-bold">(x + 3)² − (x − 1)² = 16</span>',
+                placeholder: 'Ex: 1', answers: ['1'], tolerance: 0.01,
+                solution: '1) (x² + 6x + 9) − (x² − 2x + 1) = 16<br>2) 8x + 8 = 16<br>3) 8x = 8 ⇒ <strong>x = 1</strong>.'
+            },
+            {
+                id: 17, cat: 'eq', title: 'Identité mixte',
+                prompt: 'Résoudre l’équation : <span class="math-expr font-bold">(x + 2)(x − 2) − (x − 3)² = 5</span>',
+                placeholder: 'Ex: 3', answers: ['3'], tolerance: 0.01,
+                solution: '1) (x² − 4) − (x² − 6x + 9) = 5<br>2) 6x − 13 = 5<br>3) 6x = 18 ⇒ <strong>x = 3</strong>.'
+            },
+            {
+                id: 18, cat: 'eq', title: 'Identité mixte',
+                prompt: 'Résoudre l’équation : <span class="math-expr font-bold">(2x + 1)² − (2x − 1)² = 32</span>',
+                placeholder: 'Ex: 4', answers: ['4'], tolerance: 0.01,
+                solution: '1) (4x² + 4x + 1) − (4x² − 4x + 1) = 32<br>2) 8x = 32<br>3) <strong>x = 4</strong>.'
+            },
+
+            // =========================================================================
+            // CATÉGORIE 2 : FONCTIONS LINÉAIRES (16)
+            // =========================================================================
+            {
+                id: 19, cat: 'lin', title: 'Calcul d’image',
+                prompt: 'Soit <span class="math-expr font-bold">f(x) = 3x</span>. Calculer l’image de 4, soit <span class="math-expr font-bold">f(4)</span>.',
+                placeholder: 'Ex: 12', answers: ['12'], tolerance: 0.01,
+                solution: 'On remplace x par 4 : f(4) = 3 × 4 = <strong>12</strong>.'
+            },
+            {
+                id: 20, cat: 'lin', title: 'Calcul d’image négative',
+                prompt: 'Soit <span class="math-expr font-bold">g(x) = −2x</span>. Calculer <span class="math-expr font-bold">g(−5)</span>.',
+                placeholder: 'Ex: 10', answers: ['10'], tolerance: 0.01,
+                solution: 'g(−5) = (−2) × (−5) = <strong>10</strong>.'
+            },
+            {
+                id: 21, cat: 'lin', title: 'Calcul d’antécédent',
+                prompt: 'Soit <span class="math-expr font-bold">f(x) = 5x</span>. Quel est l’antécédent de <strong>35</strong> ?',
+                placeholder: 'Ex: 7', answers: ['7'], tolerance: 0.01,
+                solution: 'On résout f(x) = 35 ⇒ 5x = 35 ⇒ x = 35 / 5 = <strong>7</strong>.'
+            },
+            {
+                id: 22, cat: 'lin', title: 'Calcul d’antécédent',
+                prompt: 'Soit <span class="math-expr font-bold">h(x) = −4x</span>. Quel est l’antécédent de <strong>24</strong> ?',
+                placeholder: 'Ex: -6', answers: ['-6'], tolerance: 0.01,
+                solution: 'On résout −4x = 24 ⇒ x = 24 / (−4) = <strong>−6</strong>.'
+            },
+            {
+                id: 23, cat: 'lin', title: 'Coefficient directeur',
+                prompt: 'Soit <em>f</em> une fonction linéaire telle que <span class="math-expr font-bold">f(3) = 12</span>. Trouver son coefficient <strong>a</strong>.',
+                placeholder: 'Ex: 4', answers: ['4'], tolerance: 0.01,
+                solution: 'a = f(x) / x = f(3) / 3 = 12 / 3 = <strong>4</strong>.'
+            },
+            {
+                id: 24, cat: 'lin', title: 'Coefficient directeur',
+                prompt: 'Soit <em>g</em> une fonction linéaire telle que <span class="math-expr font-bold">g(−2) = 10</span>. Trouver son coefficient <strong>a</strong>.',
+                placeholder: 'Ex: -5', answers: ['-5'], tolerance: 0.01,
+                solution: 'a = g(−2) / (−2) = 10 / (−2) = <strong>−5</strong>.'
+            },
+            {
+                id: 25, cat: 'lin', title: 'Image fractionnaire',
+                prompt: 'Soit <span class="math-expr font-bold">f(x) = <span class="frac"><span>3</span><span>4</span></span>x</span>. Calculer <span class="math-expr font-bold">f(8)</span>.',
+                placeholder: 'Ex: 6', answers: ['6'], tolerance: 0.01,
+                solution: 'f(8) = (3 × 8) / 4 = 24 / 4 = <strong>6</strong>.'
+            },
+            {
+                id: 26, cat: 'lin', title: 'Antécédent décimal',
+                prompt: 'Soit <span class="math-expr font-bold">f(x) = 2x</span>. Quel est l’antécédent de <strong>9</strong> ?',
+                placeholder: 'Ex: 4,5', answers: ['4.5', '9/2'], tolerance: 0.01,
+                solution: '2x = 9 ⇒ x = 9 / 2 = <strong>4,5</strong>.'
+            },
+            {
+                id: 27, cat: 'lin', title: 'Coefficient décimal',
+                prompt: 'La droite représentative de <em>f</em> passe par le point <strong>A(5 ; 7,5)</strong>. Trouver le coefficient <strong>a</strong>.',
+                placeholder: 'Ex: 1,5', answers: ['1.5', '3/2'], tolerance: 0.01,
+                solution: 'a = y<sub>A</sub> / x<sub>A</sub> = 7,5 / 5 = <strong>1,5</strong> (ou 3/2).'
+            },
+            {
+                id: 28, cat: 'lin', title: 'Point sur la droite',
+                prompt: 'Le point <strong>B(x ; −18)</strong> appartient à la droite de <span class="math-expr font-bold">f(x) = 3x</span>. Calculer son abscisse <strong>x</strong>.',
+                placeholder: 'Ex: -6', answers: ['-6'], tolerance: 0.01,
+                solution: 'On résout f(x) = −18 ⇒ 3x = −18 ⇒ x = <strong>−6</strong>.'
+            },
+            {
+                id: 29, cat: 'lin', title: 'Point sur la droite',
+                prompt: 'Le point <strong>C(6 ; y)</strong> appartient à la droite de <span class="math-expr font-bold">f(x) = −0,5x</span>. Calculer son ordonnée <strong>y</strong>.',
+                placeholder: 'Ex: -3', answers: ['-3'], tolerance: 0.01,
+                solution: 'y = f(6) = −0,5 × 6 = <strong>−3</strong>.'
+            },
+            {
+                id: 30, cat: 'lin', title: 'Proportionnalité (Prix)',
+                prompt: 'Le prix d’un tissu est modélisé par <span class="math-expr font-bold">P(x) = 12x</span> (en DT). Quel est le prix de <strong>3,5 m</strong> ?',
+                placeholder: 'Ex: 42', answers: ['42'], tolerance: 0.01,
+                solution: 'P(3,5) = 12 × 3,5 = <strong>42</strong> DT.'
+            },
+            {
+                id: 31, cat: 'lin', title: 'Proportionnalité (Vitesse)',
+                prompt: 'Une voiture roule à vitesse constante : <span class="math-expr font-bold">d(t) = 80t</span> (km). Quelle distance parcourt-elle en <strong>2,5 h</strong> ?',
+                placeholder: 'Ex: 200', answers: ['200'], tolerance: 0.01,
+                solution: 'd(2,5) = 80 × 2,5 = <strong>200</strong> km.'
+            },
+            {
+                id: 32, cat: 'lin', title: 'Détermination de f(1)',
+                prompt: 'Soit <em>f</em> linéaire telle que <span class="math-expr font-bold">f(4) = 18</span>. Calculer <span class="math-expr font-bold">f(1)</span> (son coefficient).',
+                placeholder: 'Ex: 4,5', answers: ['4.5', '9/2'], tolerance: 0.01,
+                solution: 'f(1) = a = f(4) / 4 = 18 / 4 = <strong>4,5</strong>.'
+            },
+            {
+                id: 33, cat: 'lin', title: 'Augmentation (Pourcentage)',
+                prompt: 'Une hausse de <strong>20 %</strong> est modélisée par <span class="math-expr font-bold">f(x) = 1,2x</span>. Calculer le nouveau prix d’un article de <strong>50 DT</strong>.',
+                placeholder: 'Ex: 60', answers: ['60'], tolerance: 0.01,
+                solution: 'f(50) = 1,2 × 50 = <strong>60</strong> DT.'
+            },
+            {
+                id: 34, cat: 'lin', title: 'Remise (Pourcentage)',
+                prompt: 'Une réduction de <strong>15 %</strong> est modélisée par <span class="math-expr font-bold">g(x) = 0,85x</span>. Calculer le prix soldé d’un article de <strong>80 DT</strong>.',
+                placeholder: 'Ex: 68', answers: ['68'], tolerance: 0.01,
+                solution: 'g(80) = 0,85 × 80 = <strong>68</strong> DT.'
+            },
+
+            // =========================================================================
+            // CATÉGORIE 3 : TRIGONOMÉTRIE DANS LE TRIANGLE RECTANGLE (16)
+            // =========================================================================
+            {
+                id: 35, cat: 'trig', title: 'Calcul de sin(C)',
+                prompt: 'Dans le triangle ABC rectangle en B, calculer <span class="math-expr font-bold">sin(Ĉ)</span>.',
+                svg: { vTop: 'A', vRightAngle: 'B', vRight: 'C', lblTop: '3 cm', lblBottom: '4 cm', lblHyp: '5 cm', angleRight: 'Ĉ', highlight: 'hyp' },
+                placeholder: 'Ex: 3/5 ou 0,6', answers: ['0.6', '3/5'], tolerance: 0.01,
+                solution: 'sin(Ĉ) = côté opposé / hypoténuse = AB / AC = 3 / 5 = <strong>0,6</strong>.'
+            },
+            {
+                id: 36, cat: 'trig', title: 'Calcul de cos(C)',
+                prompt: 'Dans le triangle ABC rectangle en B, calculer <span class="math-expr font-bold">cos(Ĉ)</span>.',
+                svg: { vTop: 'A', vRightAngle: 'B', vRight: 'C', lblTop: '3 cm', lblBottom: '4 cm', lblHyp: '5 cm', angleRight: 'Ĉ', highlight: 'bottom' },
+                placeholder: 'Ex: 4/5 ou 0,8', answers: ['0.8', '4/5'], tolerance: 0.01,
+                solution: 'cos(Ĉ) = côté adjacent / hypoténuse = BC / AC = 4 / 5 = <strong>0,8</strong>.'
+            },
+            {
+                id: 37, cat: 'trig', title: 'Calcul de tan(C)',
+                prompt: 'Dans le triangle ABC rectangle en B, calculer <span class="math-expr font-bold">tan(Ĉ)</span>.',
+                svg: { vTop: 'A', vRightAngle: 'B', vRight: 'C', lblTop: '3 cm', lblBottom: '4 cm', lblHyp: '5 cm', angleRight: 'Ĉ', highlight: 'left' },
+                placeholder: 'Ex: 3/4 ou 0,75', answers: ['0.75', '3/4'], tolerance: 0.01,
+                solution: 'tan(Ĉ) = côté opposé / côté adjacent = AB / BC = 3 / 4 = <strong>0,75</strong>.'
+            },
+            {
+                id: 38, cat: 'trig', title: 'Calcul de sin(A)',
+                prompt: 'Dans le triangle ABC rectangle en B, calculer <span class="math-expr font-bold">sin(Â)</span>.',
+                svg: { vTop: 'A', vRightAngle: 'B', vRight: 'C', lblTop: '6 cm', lblBottom: '8 cm', lblHyp: '10 cm', angleTop: 'Â', highlight: 'bottom' },
+                placeholder: 'Ex: 0,8 ou 4/5', answers: ['0.8', '4/5'], tolerance: 0.01,
+                solution: 'sin(Â) = opposé / hypoténuse = BC / AC = 8 / 10 = 4/5 = <strong>0,8</strong>.'
+            },
+            {
+                id: 39, cat: 'trig', title: 'Calcul de cos(A)',
+                prompt: 'Dans le triangle DEF rectangle en E, calculer <span class="math-expr font-bold">cos(D̂)</span>.',
+                svg: { vTop: 'D', vRightAngle: 'E', vRight: 'F', lblTop: '5 cm', lblBottom: '12 cm', lblHyp: '13 cm', angleTop: 'D̂', highlight: 'left' },
+                placeholder: 'Ex: 5/13 ou 0,38', answers: ['5/13', '0.38', '0.385'], tolerance: 0.01,
+                solution: 'cos(D̂) = adjacent / hypoténuse = DE / DF = <strong>5/13</strong> ≈ 0,38.'
+            },
+            {
+                id: 40, cat: 'trig', title: 'Calcul de tan(F)',
+                prompt: 'Dans le triangle DEF rectangle en E, calculer <span class="math-expr font-bold">tan(F̂)</span> (arrondi à 0,01).',
+                svg: { vTop: 'D', vRightAngle: 'E', vRight: 'F', lblTop: '5 cm', lblBottom: '12 cm', lblHyp: '13 cm', angleRight: 'F̂', highlight: 'left' },
+                placeholder: 'Ex: 5/12 ou 0,42', answers: ['5/12', '0.42', '0.417'], tolerance: 0.01,
+                solution: 'tan(F̂) = opposé / adjacent = DE / EF = <strong>5/12</strong> ≈ 0,42.'
+            },
+            {
+                id: 41, cat: 'trig', title: 'Longueur avec sin(30°)',
+                prompt: 'Sachant que <span class="math-expr font-bold">sin(30°) = 0,5</span>, calculer la longueur <strong>AB</strong>.',
+                svg: { vTop: 'A', vRightAngle: 'B', vRight: 'C', lblTop: 'AB = ?', lblBottom: '', lblHyp: '10 cm', angleRight: '30°', highlight: 'left' },
+                placeholder: 'Ex: 5', answers: ['5'], tolerance: 0.01,
+                solution: 'sin(30°) = AB / AC ⇒ AB = 10 × sin(30°) = 10 × 0,5 = <strong>5 cm</strong>.'
+            },
+            {
+                id: 42, cat: 'trig', title: 'Longueur avec cos(60°)',
+                prompt: 'Sachant que <span class="math-expr font-bold">cos(60°) = 0,5</span>, calculer la longueur <strong>BC</strong>.',
+                svg: { vTop: 'A', vRightAngle: 'B', vRight: 'C', lblTop: '', lblBottom: 'BC = ?', lblHyp: '14 cm', angleRight: '60°', highlight: 'bottom' },
+                placeholder: 'Ex: 7', answers: ['7'], tolerance: 0.01,
+                solution: 'cos(60°) = BC / AC ⇒ BC = 14 × cos(60°) = 14 × 0,5 = <strong>7 cm</strong>.'
+            },
+            {
+                id: 43, cat: 'trig', title: 'Longueur avec tan(45°)',
+                prompt: 'Sachant que <span class="math-expr font-bold">tan(45°) = 1</span>, calculer la longueur <strong>MN</strong>.',
+                svg: { vTop: 'M', vRightAngle: 'N', vRight: 'P', lblTop: 'MN = ?', lblBottom: '9 cm', lblHyp: '', angleRight: '45°', highlight: 'left' },
+                placeholder: 'Ex: 9', answers: ['9'], tolerance: 0.01,
+                solution: 'tan(45°) = MN / NP ⇒ MN = 9 × 1 = <strong>9 cm</strong>.'
+            },
+            {
+                id: 44, cat: 'trig', title: 'Hypoténuse avec sin(30°)',
+                prompt: 'Sachant que <span class="math-expr font-bold">sin(30°) = 0,5</span>, calculer l’hypoténuse <strong>AC</strong>.',
+                svg: { vTop: 'A', vRightAngle: 'B', vRight: 'C', lblTop: '6 cm', lblBottom: '', lblHyp: 'AC = ?', angleRight: '30°', highlight: 'hyp' },
+                placeholder: 'Ex: 12', answers: ['12'], tolerance: 0.01,
+                solution: 'sin(30°) = AB / AC ⇒ AC = 6 / 0,5 = <strong>12 cm</strong>.'
+            },
+            {
+                id: 45, cat: 'trig', title: 'Hypoténuse avec cos(60°)',
+                prompt: 'Sachant que <span class="math-expr font-bold">cos(60°) = 0,5</span>, calculer l’hypoténuse <strong>IK</strong>.',
+                svg: { vTop: 'I', vRightAngle: 'J', vRight: 'K', lblTop: '', lblBottom: '8 cm', lblHyp: 'IK = ?', angleRight: '60°', highlight: 'hyp' },
+                placeholder: 'Ex: 16', answers: ['16'], tolerance: 0.01,
+                solution: 'cos(60°) = JK / IK ⇒ IK = 8 / 0,5 = <strong>16 cm</strong>.'
+            },
+            {
+                id: 46, cat: 'trig', title: 'Calcul de sin(C)',
+                prompt: 'Dans le triangle ABC rectangle en B, calculer <span class="math-expr font-bold">sin(Ĉ)</span> (arrondi à 0,01).',
+                svg: { vTop: 'A', vRightAngle: 'B', vRight: 'C', lblTop: '7 cm', lblBottom: '24 cm', lblHyp: '25 cm', angleRight: 'Ĉ', highlight: 'left' },
+                placeholder: 'Ex: 7/25 ou 0,28', answers: ['0.28', '7/25'], tolerance: 0.01,
+                solution: 'sin(Ĉ) = AB / AC = 7 / 25 = <strong>0,28</strong>.'
+            },
+            {
+                id: 47, cat: 'trig', title: 'Calcul de cos(C)',
+                prompt: 'Dans le triangle ABC rectangle en B, calculer <span class="math-expr font-bold">cos(Ĉ)</span> (arrondi à 0,01).',
+                svg: { vTop: 'A', vRightAngle: 'B', vRight: 'C', lblTop: '7 cm', lblBottom: '24 cm', lblHyp: '25 cm', angleRight: 'Ĉ', highlight: 'bottom' },
+                placeholder: 'Ex: 24/25 ou 0,96', answers: ['0.96', '24/25'], tolerance: 0.01,
+                solution: 'cos(Ĉ) = BC / AC = 24 / 25 = <strong>0,96</strong>.'
+            },
+            {
+                id: 48, cat: 'trig', title: 'Calcul de tan(A)',
+                prompt: 'Dans le triangle ABC rectangle en B, calculer <span class="math-expr font-bold">tan(Â)</span> (arrondi à 0,01).',
+                svg: { vTop: 'A', vRightAngle: 'B', vRight: 'C', lblTop: '6 cm', lblBottom: '8 cm', lblHyp: '10 cm', angleTop: 'Â', highlight: 'bottom' },
+                placeholder: 'Ex: 4/3 ou 1,33', answers: ['4/3', '8/6', '1.33'], tolerance: 0.01,
+                solution: 'tan(Â) = BC / AB = 8 / 6 = 4/3 ≈ <strong>1,33</strong>.'
+            },
+            {
+                id: 49, cat: 'trig', title: 'Mesure d’angle (sin)',
+                prompt: 'Si <span class="math-expr font-bold">sin(Ĉ) = 0,5</span>, quelle est la mesure de l’angle <strong>Ĉ</strong> en degrés ?',
+                svg: { vTop: 'A', vRightAngle: 'B', vRight: 'C', lblTop: '4 cm', lblBottom: '', lblHyp: '8 cm', angleRight: 'Ĉ = ?', highlight: 'hyp' },
+                placeholder: 'Ex: 30', answers: ['30'], tolerance: 0.1,
+                solution: 'sin(Ĉ) = 4 / 8 = 0,5. Or sin(30°) = 0,5 donc <strong>Ĉ = 30°</strong>.'
+            },
+            {
+                id: 50, cat: 'trig', title: 'Mesure d’angle (tan)',
+                prompt: 'Si <span class="math-expr font-bold">tan(Ĉ) = 1</span>, quelle est la mesure de l’angle <strong>Ĉ</strong> en degrés ?',
+                svg: { vTop: 'A', vRightAngle: 'B', vRight: 'C', lblTop: '5 cm', lblBottom: '5 cm', lblHyp: '', angleRight: 'Ĉ = ?', highlight: 'bottom' },
+                placeholder: 'Ex: 45', answers: ['45'], tolerance: 0.1,
+                solution: 'tan(Ĉ) = 5 / 5 = 1. Or tan(45°) = 1 donc <strong>Ĉ = 45°</strong>.'
+            }
+        ];
+
+        // État global de l'application
+        let state = {
+            category: 'all',
+            status: 'all',
+            results: JSON.parse(localStorage.getItem('alrayyan_math50_results') || '{}') // { id: { value: '...', correct: true/false } }
+        };
+
+        /**
+         * Convertit une saisie utilisateur (entier, décimal avec virgule/point, fraction a/b) en nombre
+         */
+        function parseMathInput(raw) {
+            if (!raw || typeof raw !== 'string') return NaN;
+            let clean = raw.trim().replace(/\s+/g, '').replace(',', '.');
+            if (clean.includes('/')) {
+                const parts = clean.split('/');
+                if (parts.length !== 2) return NaN;
+                const num = parseFloat(parts[0]);
+                const den = parseFloat(parts[1]);
+                if (isNaN(num) || isNaN(den) || den === 0) return NaN;
+                return num / den;
+            }
+            return parseFloat(clean);
+        }
+
+        /**
+         * Vérifie la réponse d'un exercice
+         */
+        function checkAnswer(exId) {
+            const ex = EXERCISES.find(e => e.id === exId);
+            const inputEl = document.getElementById(`input-${exId}`);
+            const feedbackEl = document.getElementById(`feedback-${exId}`);
+            const cardEl = document.getElementById(`card-${exId}`);
+            if (!ex || !inputEl || !feedbackEl || !cardEl) return;
+
+            const userRaw = inputEl.value.trim();
+            if (!userRaw) {
+                feedbackEl.innerHTML = `<span class="text-amber-600 font-semibold">Veuillez saisir une réponse avant de vérifier.</span>`;
+                feedbackEl.classList.remove('hidden');
+                return;
+            }
+
+            const userNum = parseMathInput(userRaw);
+            let isCorrect = false;
+
+            if (!isNaN(userNum)) {
+                for (const ans of ex.answers) {
+                    const ansNum = parseMathInput(ans);
+                    if (!isNaN(ansNum) && Math.abs(userNum - ansNum) <= (ex.tolerance || 0.01)) {
+                        isCorrect = true;
+                        break;
+                    }
+                }
+            }
+
+            // Sauvegarder l'état
+            state.results[exId] = { value: userRaw, correct: isCorrect };
+            localStorage.setItem('alrayyan_math50_results', JSON.stringify(state.results));
+
+            // Mise à jour visuelle immédiate
+            cardEl.classList.remove('card-correct', 'card-incorrect');
+            feedbackEl.classList.remove('hidden');
+
+            if (isCorrect) {
+                cardEl.classList.add('card-correct');
+                feedbackEl.innerHTML = `<span class="inline-flex items-center gap-1.5 text-emerald-700 font-bold">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                    Bravo ! Réponse correcte.
+                </span>`;
+            } else {
+                cardEl.classList.add('card-incorrect');
+                feedbackEl.innerHTML = `<span class="inline-flex items-center gap-1.5 text-red-600 font-bold">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    Incorrect. Essayez encore ou consultez la solution !
+                </span>`;
+            }
+
+            updateScore();
+        }
+
+        /**
+         * Affiche ou masque la solution détaillée
+         */
+        function toggleSolution(exId) {
+            const solEl = document.getElementById(`solution-${exId}`);
+            if (!solEl) return;
+            solEl.classList.toggle('hidden');
+        }
+
+        /**
+         * Met à jour le compteur de score et la barre de progression
+         */
+        function updateScore() {
+            const total = EXERCISES.length;
+            let correctCount = 0;
+            Object.values(state.results).forEach(r => {
+                if (r && r.correct) correctCount++;
+            });
+            const pct = Math.round((correctCount / total) * 100);
+            document.getElementById('score-text').textContent = `Score : ${correctCount} / ${total} | Réussis : ${correctCount} / ${total}`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        /**
+         * Rendu des cartes d'exercices selon les filtres actifs
+         */
+        function renderExercises() {
+            const grid = document.getElementById('exercises-grid');
+            const emptyState = document.getElementById('empty-state');
+
+            const filtered = EXERCISES.filter(ex => {
+                const matchCat = state.category === 'all' || ex.cat === state.category;
+                const res = state.results[ex.id];
+                const isDone = res && res.correct;
+                const matchStatus = state.status === 'all' ||
+                    (state.status === 'done' && isDone) ||
+                    (state.status === 'todo' && !isDone);
+                return matchCat && matchStatus;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            const catLabels = {
+                eq: { text: 'Équations & Identités', cls: 'bg-indigo-100 text-indigo-800 border-indigo-200' },
+                lin: { text: 'Fonctions linéaires', cls: 'bg-sky-100 text-sky-800 border-sky-200' },
+                trig: { text: 'Trigonométrie', cls: 'bg-amber-100 text-amber-800 border-amber-200' }
+            };
+
+            grid.innerHTML = filtered.map(ex => {
+                const badge = catLabels[ex.cat];
+                const saved = state.results[ex.id];
+                const cardCls = saved ? (saved.correct ? 'card-correct' : 'card-incorrect') : 'bg-white';
+                const savedVal = saved ? saved.value.replace(/"/g, '&quot;') : '';
+                const svgHTML = ex.svg ? makeTriangleSVG(ex.svg) : '';
+
+                let feedbackHTML = '';
+                if (saved) {
+                    feedbackHTML = saved.correct
+                        ? `<span class="inline-flex items-center gap-1.5 text-emerald-700 font-bold"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg> Bravo ! Réponse correcte.</span>`
+                        : `<span class="inline-flex items-center gap-1.5 text-red-600 font-bold"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg> Incorrect. Essayez encore ou consultez la solution !</span>`;
+                }
+
+                return `
+                <article id="card-${ex.id}" class="card-exercise ${cardCls} rounded-2xl p-5 flex flex-col justify-between bg-white shadow-sm">
+                    <div>
+                        <!-- En-tête de la carte -->
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-lg bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center flex-shrink-0">#${ex.id}</span>
+                                <span class="text-sm font-bold text-slate-800">${ex.title}</span>
+                            </div>
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full border ${badge.cls}">${badge.text}</span>
+                        </div>
+
+                        <!-- Énoncé -->
+                        <p class="text-slate-700 text-sm sm:text-base mb-2 leading-relaxed">${ex.prompt}</p>
+
+                        <!-- Schéma SVG dynamique pour la trigonométrie -->
+                        ${svgHTML}
+                    </div>
+
+                    <!-- Zone d'interaction -->
+                    <div class="mt-3 pt-3 border-t border-slate-100">
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input
+                                id="input-${ex.id}"
+                                type="text"
+                                value="${savedVal}"
+                                placeholder="${ex.placeholder}"
+                                onkeydown="if(event.key==='Enter') checkAnswer(${ex.id})"
+                                class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 bg-white"
+                            />
+                            <button
+                                type="button"
+                                onclick="checkAnswer(${ex.id})"
+                                class="btn-gold px-4 py-2 rounded-xl text-sm font-bold cursor-pointer shadow-sm"
+                            >
+                                Vérifier
+                            </button>
+                            <button
+                                type="button"
+                                onclick="toggleSolution(${ex.id})"
+                                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 cursor-pointer transition-colors"
+                            >
+                                Indice / Solution
+                            </button>
+                        </div>
+
+                        <!-- Feedback immédiat -->
+                        <div id="feedback-${ex.id}" class="mt-2.5 text-xs sm:text-sm ${saved ? '' : 'hidden'}">
+                            ${feedbackHTML}
+                        </div>
+
+                        <!-- Solution détaillée -->
+                        <div id="solution-${ex.id}" class="hidden solution-box mt-3 p-3.5 rounded-xl bg-slate-900 text-slate-100 text-xs sm:text-sm leading-relaxed border border-slate-700">
+                            <div class="font-bold text-amber-400 mb-1 uppercase tracking-wider text-[11px]">Démarche détaillée</div>
+                            <div>${ex.solution}</div>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        // Gestion des événements des onglets catégories
+        document.querySelectorAll('#category-tabs button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#category-tabs button').forEach(b => {
+                    b.classList.remove('tab-active');
+                    b.classList.add('bg-white', 'text-slate-700');
+                });
+                btn.classList.add('tab-active');
+                btn.classList.remove('bg-white', 'text-slate-700');
+                state.category = btn.dataset.cat;
+                renderExercises();
+            });
+        });
+
+        // Gestion des événements des filtres de statut
+        document.querySelectorAll('#status-filters button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#status-filters button').forEach(b => {
+                    b.classList.remove('status-active');
+                    b.classList.add('text-slate-700');
+                });
+                btn.classList.add('status-active');
+                btn.classList.remove('text-slate-700');
+                state.status = btn.dataset.status;
+                renderExercises();
+            });
+        });
+
+        // Modale de réinitialisation
+        const resetModal = document.getElementById('reset-modal');
+        document.getElementById('btn-reset').addEventListener('click', () => {
+            resetModal.classList.remove('hidden');
+        });
+        document.getElementById('modal-cancel').addEventListener('click', () => {
+            resetModal.classList.add('hidden');
+        });
+        document.getElementById('modal-confirm').addEventListener('click', () => {
+            state.results = {};
+            localStorage.removeItem('alrayyan_math50_results');
+            resetModal.classList.add('hidden');
+            updateScore();
+            renderExercises();
+        });
+
+        // Initialisation au chargement
+        window.onload = function() {
+            updateScore();
+            renderExercises();
+        };
+    </script>
+</body>
+</html>
