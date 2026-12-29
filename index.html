@@ -1,374 +1,562 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Al Rayyan | الريان - بوابة التمارين التفاعلية في الرياضيات</title>
-    <!-- تحميل Tailwind CSS -->
+    <title>Al Rayyan Mathématiques | الريان للرياضيات — Cours & Séries</title>
+    <!-- Chargement de Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- تحميل خط Cairo من Google Fonts -->
+    <!-- Polices Inter & Cairo depuis Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Configuration Tailwind pour le mode sombre via classe -->
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
-                        cairo: ['Cairo', 'sans-serif'],
+                        sans: ['Inter', 'Cairo', 'sans-serif'],
+                        arabic: ['Cairo', 'Inter', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
 
+    <!-- Styles personnalisés : fond tableau de mathématiques vibrant, lueurs radiales et animations -->
     <style>
         body {
-            font-family: 'Cairo', sans-serif;
-            background-color: #f8fafc;
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
         }
-        /* خلفية شبكية خفيفة للواجهة العلوية */
-        .hero-pattern {
+
+        /* Fond sombre vibrant façon tableau de mathématiques (#090d16) */
+        html.dark body {
+            background-color: #090d16;
             background-image:
-                radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-                linear-gradient(135deg, #090e26 0%, #172554 50%, #1e1b4b 100%);
-            background-size: 28px 28px, 100% 100%;
+                radial-gradient(circle at 12% 18%, rgba(6, 182, 212, 0.16) 0%, transparent 38%),
+                radial-gradient(circle at 88% 12%, rgba(139, 92, 246, 0.16) 0%, transparent 38%),
+                radial-gradient(circle at 50% 88%, rgba(245, 158, 11, 0.11) 0%, transparent 42%),
+                linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
         }
-        /* تأثير الرفع والإضاءة الخفيفة عند التمرير على البطاقات */
-        .level-card {
-            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+
+        /* Fond clair lumineux */
+        html:not(.dark) body {
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(circle at 10% 15%, rgba(6, 182, 212, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 90% 10%, rgba(139, 92, 246, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.12) 0%, transparent 40%),
+                linear-gradient(rgba(14, 165, 233, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 92, 246, 0.07) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
         }
-        .level-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 20px 35px -12px rgba(15, 23, 42, 0.14);
+
+        /* Animation fluide pour l'accordéon des menus déroulants */
+        .dropdown-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+            opacity: 0;
         }
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(14px); }
-            to { opacity: 1; transform: translateY(0); }
+
+        .class-card.active .dropdown-content {
+            max-height: 220px;
+            opacity: 1;
         }
-        .animate-fade-in-up {
-            animation: fadeInUp 0.45s ease-out forwards;
+
+        .class-card.active .arrow-icon {
+            transform: rotate(180deg);
         }
-        @keyframes pulseDot {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.4); opacity: 0.65; }
+
+        /* Effet flottant doux pour le logo */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
         }
-        .pulse-dot {
-            animation: pulseDot 1.8s infinite ease-in-out;
+        .animate-float {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+
+        /* Carte avec légère élévation au survol */
+        .class-card {
+            transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+        .class-card:hover {
+            transform: translateY(-4px);
         }
     </style>
 </head>
-<body class="text-slate-800 min-h-screen flex flex-col">
+<body class="text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-white">
 
-    <!-- الواجهة العلوية (Hero Header) -->
-    <header class="hero-pattern text-white relative overflow-hidden border-b border-amber-400/30 shadow-2xl">
-        <!-- دوائر إضاءة زخرفية -->
-        <div class="absolute -top-24 -right-24 w-72 h-72 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-emerald-400/10 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="max-w-6xl mx-auto px-4 py-10 sm:py-14 relative z-10 text-center">
+    <!-- En-tête (Header) marquant avec le logo officiel Al Rayyan -->
+    <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-700/50 bg-white/80 dark:bg-[#090d16]/85 backdrop-blur-xl shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
             
-            <!-- شارة الشعار الرئيسية -->
-            <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-2 mb-6 shadow-lg">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-amber-400 to-yellow-200 text-slate-950 flex items-center justify-center font-black text-xl shadow-md select-none">
-                    R
-                </div>
-                <div class="flex items-center gap-2 text-lg sm:text-xl font-black">
-                    <span class="text-amber-300 tracking-wide" dir="ltr">Al Rayyan</span>
-                    <span class="text-indigo-300 font-light">|</span>
-                    <span class="text-white">الريان</span>
-                </div>
-            </div>
-
-            <!-- العنوان الرئيسي -->
-            <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight mb-3">
-                بوابة التمارين التفاعلية في الرياضيات
-            </h1>
-
-            <!-- العنوان الفرعي -->
-            <p class="text-indigo-100 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-                الأستاذ أنور — تمارين وتحديات تفاعلية حسب المستوى الدراسي
-            </p>
-
-            <!-- شارة حساب التواصل الاجتماعي -->
-            <div class="mt-4 flex justify-center">
-                <span dir="ltr" class="inline-flex items-center gap-1.5 bg-slate-900/60 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full shadow-inner">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
+            <!-- Logo officiel Al Rayyan (SVG haute qualité) -->
+            <a href="index.html" class="flex items-center gap-3.5 sm:gap-4 group focus:outline-none">
+                <div class="animate-float shrink-0 relative">
+                    <!-- Halo lumineux derrière le logo -->
+                    <div class="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-cyan-500 via-violet-500 to-amber-400 opacity-50 blur-md group-hover:opacity-80 transition duration-300"></div>
+                    
+                    <!-- REMPLACEZ CE SVG PAR VOTRE IMAGE SI VOUS LE SOUHAITEZ :
+                         <img src="logo.png" alt="Logo Al Rayyan" class="relative w-16 h-16 rounded-2xl object-cover border-2 border-cyan-400/70 shadow-xl">
+                    -->
+                    <svg class="relative w-16 h-16 rounded-2xl shadow-xl" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Al Rayyan Mathématiques">
+                        <defs>
+                            <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0f172a"/>
+                                <stop offset="50%" stop-color="#1e1b4b"/>
+                                <stop offset="100%" stop-color="#0c192c"/>
+                            </linearGradient>
+                            <linearGradient id="hexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#22d3ee"/>
+                                <stop offset="50%" stop-color="#6366f1"/>
+                                <stop offset="100%" stop-color="#c084fc"/>
+                            </linearGradient>
+                            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fde68a"/>
+                                <stop offset="50%" stop-color="#f59e0b"/>
+                                <stop offset="100%" stop-color="#ea580c"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Fond arrondi -->
+                        <rect width="120" height="120" rx="24" fill="url(#bgGrad)"/>
+                        <!-- Hexagone géométrique dégradé -->
+                        <polygon points="60,10 104,35 104,85 60,110 16,85 16,35" fill="none" stroke="url(#hexGrad)" stroke-width="5" stroke-linejoin="round"/>
+                        <!-- Losange intérieur fin -->
+                        <polygon points="60,22 92,60 60,98 28,60" fill="rgba(56, 189, 248, 0.08)" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 3"/>
+                        <!-- Courbe mathématique / onde stylisée -->
+                        <path d="M24 72 Q 42 36, 60 60 T 96 46" fill="none" stroke="url(#hexGrad)" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+                        <!-- Symbole Pi (π) doré central -->
+                        <text x="60" y="77" font-family="Georgia, 'Times New Roman', serif" font-size="48" font-weight="bold" fill="url(#goldGrad)" text-anchor="middle" style="filter: drop-shadow(0 2px 6px rgba(245,158,11,0.5));">π</text>
+                        <!-- Étoile / sommet ambre -->
+                        <circle cx="60" cy="10" r="3.5" fill="#fbbf24"/>
+                        <circle cx="104" cy="85" r="3" fill="#22d3ee"/>
+                        <circle cx="16" cy="85" r="3" fill="#c084fc"/>
                     </svg>
-                    <span>alrayyanmathematics</span>
-                </span>
-            </div>
+                </div>
 
-            <!-- شريط المميزات السريعة -->
-            <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 text-xs sm:text-sm font-bold">
-                <div class="flex items-center gap-2 bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 px-4 py-2 rounded-xl">
-                    <span>⚡</span>
-                    <span>تصحيح فوري</span>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-black tracking-tight bg-gradient-to-r from-cyan-400 via-indigo-400 to-amber-300 bg-clip-text text-transparent leading-tight">
+                        Al Rayyan Mathématiques
+                    </h1>
+                    <p class="text-sm sm:text-base font-bold font-arabic text-slate-700 dark:text-slate-200 flex flex-wrap items-center gap-x-2">
+                        <span class="text-cyan-600 dark:text-cyan-400">الريان للرياضيات</span>
+                        <span class="text-slate-400">|</span>
+                        <span class="text-violet-600 dark:text-violet-400 text-xs sm:text-sm font-semibold">@alrayyanmathematics</span>
+                    </p>
                 </div>
-                <div class="flex items-center gap-2 bg-sky-500/15 border border-sky-400/30 text-sky-200 px-4 py-2 rounded-xl">
-                    <span>💡</span>
-                    <span>شرح مفصل</span>
-                </div>
-                <div class="flex items-center gap-2 bg-amber-500/15 border border-amber-400/30 text-amber-200 px-4 py-2 rounded-xl">
-                    <span>🏆</span>
-                    <span>ألعاب وتحديات</span>
-                </div>
-            </div>
+            </a>
+
+            <!-- Bouton Basculer Mode Sombre / Clair -->
+            <button id="themeToggle" type="button" aria-label="Basculer le thème" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-200/80 dark:bg-slate-800/90 hover:bg-slate-300 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600/70 text-sm font-semibold transition-all active:scale-95 shadow-sm">
+                <span id="themeIcon" class="text-lg">☀️</span>
+                <span id="themeLabel">Mode Clair</span>
+            </button>
         </div>
     </header>
 
-    <!-- المحتوى الرئيسي -->
-    <main class="max-w-6xl w-full mx-auto px-4 py-8 sm:py-10 flex-grow">
-
-        <!-- شريط البحث والتصفية -->
-        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 sm:p-4 mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            
-            <!-- أزرار تصفية المرحلة الدراسية -->
-            <div class="flex items-center gap-2 flex-wrap" id="stage-filters">
-                <button onclick="setStageFilter('all')" data-stage="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-indigo-600 text-white shadow-sm">
-                    الكل (6 مستويات)
-                </button>
-                <button onclick="setStageFilter('college')" data-stage="college" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
-                    المرحلة الإعدادية (7، 8، 9)
-                </button>
-                <button onclick="setStageFilter('lycee')" data-stage="lycee" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
-                    المرحلة الثانوية (1، 2، 3)
-                </button>
+    <!-- Contenu Principal -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        
+        <!-- Bannière d'accueil -->
+        <div class="text-center max-w-3xl mx-auto mb-9">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-500/15 via-violet-500/15 to-amber-500/15 border border-cyan-400/30 text-cyan-600 dark:text-cyan-300 mb-4">
+                <span>✨</span> Plateforme éducative interactive — Tunisie
             </div>
-
-            <!-- حقل البحث السريع -->
-            <div class="relative w-full md:w-72">
-                <input
-                    id="search-input"
-                    type="text"
-                    oninput="handleSearch(this.value)"
-                    placeholder="ابحث عن مستوى أو درس (مثلاً: طالس، الكسور)..."
-                    class="w-full bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:bg-white rounded-xl py-2 pr-10 pl-3 text-sm outline-none transition"
-                >
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-                </svg>
-            </div>
-        </section>
-
-        <!-- شبكة بطاقات المستويات الدراسية الستة -->
-        <section id="levels-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- يتم توليد البطاقات ديناميكياً عبر JavaScript -->
-        </section>
-
-        <!-- رسالة في حال عدم وجود نتائج بحث -->
-        <div id="empty-state" class="hidden text-center py-14 bg-white rounded-2xl border border-dashed border-slate-300 mt-4">
-            <div class="text-4xl mb-2">🔍</div>
-            <h3 class="text-lg font-bold text-slate-700">لا توجد مستويات مطابقة للبحث</h3>
-            <p class="text-sm text-slate-500 mt-1">جرّب البحث بكلمة أخرى أو اضغط على "الكل".</p>
+            <h2 class="text-3xl sm:text-4xl font-black tracking-tight mb-3">
+                Tous vos <span class="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">Cours</span> & 
+                <span class="bg-gradient-to-r from-violet-400 to-amber-400 bg-clip-text text-transparent">Séries d'Exercices</span>
+            </h2>
+            <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+                Sélectionnez votre niveau scolaire ci-dessous pour ouvrir le menu déroulant et accéder rapidement aux résumés de cours et séries d'exercices.
+            </p>
         </div>
+
+        <!-- Barre de recherche instantanée & Filtres colorés -->
+        <div class="bg-white/90 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200 dark:border-slate-700/70 rounded-2xl p-4 sm:p-5 shadow-xl shadow-slate-900/5 dark:shadow-black/40 mb-10">
+            <div class="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
+                
+                <!-- Champ de recherche -->
+                <div class="relative flex-1">
+                    <svg class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+                    </svg>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Rechercher une classe (ex: 7ème, Bac, الأولى, التاسعة...)" 
+                        class="w-full pl-12 pr-4 py-3.5 rounded-xl bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 text-sm sm:text-base font-medium transition-all"
+                    >
+                </div>
+
+                <!-- Boutons de filtre colorés -->
+                <div class="flex flex-wrap items-center gap-2.5" role="group" aria-label="Filtrer par cycle">
+                    <button type="button" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-gradient-to-r from-cyan-500 via-indigo-500 to-violet-500 text-white shadow-lg shadow-indigo-500/25">
+                        Tout (الكل) <span class="ml-1 text-xs bg-white/20 px-1.5 py-0.5 rounded-md">7</span>
+                    </button>
+                    <button type="button" data-filter="college" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/20">
+                        Collège / الأساسي <span class="ml-1 text-xs bg-cyan-500/20 px-1.5 py-0.5 rounded-md">3</span>
+                    </button>
+                    <button type="button" data-filter="lycee" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/30 hover:bg-violet-500/20">
+                        Lycée / الثانوي <span class="ml-1 text-xs bg-violet-500/20 px-1.5 py-0.5 rounded-md">4</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message si aucun résultat -->
+        <div id="noResults" class="hidden text-center py-14 px-4 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/60 dark:bg-slate-900/50">
+            <div class="text-5xl mb-3">🔍</div>
+            <h3 class="text-xl font-bold mb-1">Aucune classe trouvée</h3>
+            <p class="text-slate-500 dark:text-slate-400 text-sm">Essayez un autre mot-clé comme "7ème", "Bac" ou "الأولى".</p>
+        </div>
+
+        <!-- ==================== SECTION : COLLÈGE ==================== -->
+        <section id="section-college" class="mb-12" data-cycle="college">
+            <div class="flex items-center justify-between border-b border-cyan-500/30 pb-3 mb-6">
+                <h2 class="text-lg sm:text-xl font-extrabold uppercase tracking-wider flex items-center gap-2.5 bg-gradient-to-r from-cyan-400 via-emerald-400 to-teal-400 bg-clip-text text-transparent">
+                    <span class="text-xl">📐</span> Collège — التعليم الأساسي
+                </h2>
+                <span class="text-xs font-bold px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30">
+                    3 niveaux
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- 1. 7ème Année — Cyan / Bleu ciel -->
+                <div class="class-card bg-white dark:bg-slate-900/80 backdrop-blur-sm border-2 border-cyan-500/35 hover:border-cyan-400 rounded-2xl overflow-hidden shadow-lg shadow-cyan-500/10 hover:shadow-cyan-500/25" data-cycle="college" data-search="7eme 7ème septieme septième college collège السابعة أساسي">
+                    <div class="h-1.5 w-full bg-gradient-to-r from-cyan-400 to-sky-500"></div>
+                    <button type="button" onclick="toggleMenu(this)" class="w-full p-5 flex items-center justify-between text-left hover:bg-cyan-500/5 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <span class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400 to-sky-600 text-white flex items-center justify-center text-xl font-black shadow-md shadow-cyan-500/30">7</span>
+                            <div>
+                                <div class="text-lg font-extrabold text-slate-900 dark:text-white">7ème Année</div>
+                                <div class="text-sm font-bold font-arabic text-cyan-600 dark:text-cyan-400">السابعة أساسي</div>
+                            </div>
+                        </div>
+                        <svg class="arrow-icon w-5 h-5 text-cyan-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="dropdown-content bg-slate-50/90 dark:bg-slate-950/60 border-t border-cyan-500/20 px-4 py-3 space-y-2.5">
+                        <a href="7emecours.html" class="flex items-center justify-between px-4 py-3 rounded-xl bg-cyan-500/15 hover:bg-cyan-500 text-cyan-700 dark:text-cyan-300 hover:text-white font-bold text-sm transition-all border border-cyan-500/30 shadow-sm">
+                            <span>📘 Résumé de cours</span>
+                            <span class="opacity-80">→</span>
+                        </a>
+                        <a href="7emeseries.html" class="flex items-center justify-between px-4 py-3 rounded-xl bg-sky-500/15 hover:bg-sky-500 text-sky-700 dark:text-sky-300 hover:text-white font-bold text-sm transition-all border border-sky-500/30 shadow-sm">
+                            <span>📝 Séries d'exercices</span>
+                            <span class="opacity-80">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 2. 8ème Année — Émeraude / Vert menthe -->
+                <div class="class-card bg-white dark:bg-slate-900/80 backdrop-blur-sm border-2 border-emerald-500/35 hover:border-emerald-400 rounded-2xl overflow-hidden shadow-lg shadow-emerald-500/10 hover:shadow-emerald-500/25" data-cycle="college" data-search="8eme 8ème huitieme huitième college collège الثامنة أساسي">
+                    <div class="h-1.5 w-full bg-gradient-to-r from-emerald-400 to-green-500"></div>
+                    <button type="button" onclick="toggleMenu(this)" class="w-full p-5 flex items-center justify-between text-left hover:bg-emerald-500/5 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <span class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-400 to-green-600 text-white flex items-center justify-center text-xl font-black shadow-md shadow-emerald-500/30">8</span>
+                            <div>
+                                <div class="text-lg font-extrabold text-slate-900 dark:text-white">8ème Année</div>
+                                <div class="text-sm font-bold font-arabic text-emerald-600 dark:text-emerald-400">الثامنة أساسي</div>
+                            </div>
+                        </div>
+                        <svg class="arrow-icon w-5 h-5 text-emerald-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="dropdown-content bg-slate-50/90 dark:bg-slate-950/60 border-t border-emerald-500/20 px-4 py-3 space-y-2.5">
+                        <a href="8emecours.html" class="flex items-center justify-between px-4 py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-700 dark:text-emerald-300 hover:text-white font-bold text-sm transition-all border border-emerald-500/30 shadow-sm">
+                            <span>📘 Résumé de cours</span>
+                            <span class="opacity-80">→</span>
+                        </a>
+                        <a href="8emeseries.html" class="flex items-center justify-between px-4 py-3 rounded-xl bg-green-500/15 hover:bg-green-500 text-green-700 dark:text-green-300 hover:text-white font-bold text-sm transition-all border border-green-500/30 shadow-sm">
+                            <span>📝 Séries d'exercices</span>
+                            <span class="opacity-80">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3. 9ème Année — Turquoise / Teal -->
+                <div class="class-card bg-white dark:bg-slate-900/80 backdrop-blur-sm border-2 border-teal-500/35 hover:border-teal-400 rounded-2xl overflow-hidden shadow-lg shadow-teal-500/10 hover:shadow-teal-500/25" data-cycle="college" data-search="9eme 9ème neuvieme neuvième college collège التاسعة أساسي">
+                    <div class="h-1.5 w-full bg-gradient-to-r from-teal-400 to-cyan-500"></div>
+                    <button type="button" onclick="toggleMenu(this)" class="w-full p-5 flex items-center justify-between text-left hover:bg-teal-500/5 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <span class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-400 to-cyan-600 text-white flex items-center justify-center text-xl font-black shadow-md shadow-teal-500/30">9</span>
+                            <div>
+                                <div class="text-lg font-extrabold text-slate-900 dark:text-white">9ème Année</div>
+                                <div class="text-sm font-bold font-arabic text-teal-600 dark:text-teal-400">التاسعة أساسي</div>
+                            </div>
+                        </div>
+                        <svg class="arrow-icon w-5 h-5 text-teal-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="dropdown-content bg-slate-50/90 dark:bg-slate-950/60 border-t border-teal-500/20 px-4 py-3 space-y-2.5">
+                        <a href="9emecours.html" class="flex items-center justify-between px-4 py-3 rounded-xl bg-teal-500/15 hover:bg-teal-500 text-teal-700 dark:text-teal-300 hover:text-white font-bold text-sm transition-all border border-teal-500/30 shadow-sm">
+                            <span>📘 Résumé de cours</span>
+                            <span class="opacity-80">→</span>
+                        </a>
+                        <a href="9emeseries.html" class="flex items-center justify-between px-4 py-3 rounded-xl bg-cyan-500/15 hover:bg-cyan-500 text-cyan-700 dark:text-cyan-300 hover:text-white font-bold text-sm transition-all border border-cyan-500/30 shadow-sm">
+                            <span>📝 Séries d'exercices</span>
+                            <span class="opacity-80">→</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== SECTION : LYCÉE ==================== -->
+        <section id="section-lycee" data-cycle="lycee">
+            <div class="flex items-center justify-between border-b border-violet-500/30 pb-3 mb-6">
+                <h2 class="text-lg sm:text-xl font-extrabold uppercase tracking-wider flex items-center gap-2.5 bg-gradient-to-r from-indigo-400 via-fuchsia-400 to-amber-400 bg-clip-text text-transparent">
+                    <span class="text-xl">🎓</span> Lycée — التعليم الثانوي
+                </h2>
+                <span class="text-xs font-bold px-3 py-1 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/30">
+                    4 niveaux
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- 4. 1ère Année — Indigo / Bleu électrique -->
+                <div class="class-card bg-white dark:bg-slate-900/80 backdrop-blur-sm border-2 border-indigo-500/35 hover:border-indigo-400 rounded-2xl overflow-hidden shadow-lg shadow-indigo-500/10 hover:shadow-indigo-500/25" data-cycle="lycee" data-search="1er 1ère premiere première lycee lycée الأولى ثانوي">
+                    <div class="h-1.5 w-full bg-gradient-to-r from-indigo-500 to-blue-500"></div>
+                    <button type="button" onclick="toggleMenu(this)" class="w-full p-5 flex items-center justify-between text-left hover:bg-indigo-500/5 transition-colors">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 text-white flex items-center justify-center text-xl font-black shadow-md shadow-indigo-500/30">1</span>
+                            <div>
+                                <div class="text-lg font-extrabold text-slate-900 dark:text-white">1ère Année</div>
+                                <div class="text-sm font-bold font-arabic text-indigo-600 dark:text-indigo-400">الأولى ثانوي</div>
+                            </div>
+                        </div>
+                        <svg class="arrow-icon w-5 h-5 text-indigo-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="dropdown-content bg-slate-50/90 dark:bg-slate-950/60 border-t border-indigo-500/20 px-4 py-3 space-y-2.5">
+                        <a href="1ercours.html" class="flex items-center justify-between px-4 py-3 rounded-xl bg-indigo-500/15 hover:bg-indigo-500 text-indigo-700 dark:text-indigo-300 hover:text-white font-bold text-sm transition-all border border-indigo-500/30 shadow-sm">
+                            <span>📘 Résumé de cours</span>
+                            <span class="opacity-80">→</span>
+                        </a>
+                        <a href="1erseries.html" class="flex items-center justify-between px-4 py-3 rounded-xl bg-blue-500/15 hover:bg-blue-500 text-blue-700 dark:text-blue-300 hover:text-white font-bold text-sm transition-all border border-blue-500/30 shadow-sm">
+                            <span>📝 Séries d'exercices</span>
+                            <span class="opacity-80">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 5. 2ème Année — Violet / Pourpre -->
+                <div class="class-card bg-white dark:bg-slate-900/80 backdrop-blur-sm border-2 border-violet-500/35 hover:border-violet-400 rounded-2xl overflow-hidden shadow-lg shadow-violet-500/10 hover:shadow-violet-500/25" data-cycle="lycee" data-search="2eme 2ème deuxieme deuxième lycee lycée الثانية ثانوي">
+                    <div class="h-1.5 w-full bg-gradient-to-r from-violet-500 to-purple-500"></div>
+                    <button type="button" onclick="toggleMenu(this)" class="w-full p-5 flex items-center justify-between text-left hover:bg-violet-500/5 transition-colors">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 text-white flex items-center justify-center text-xl font-black shadow-md shadow-violet-500/30">2</span>
+                            <div>
+                                <div class="text-lg font-extrabold text-slate-900 dark:text-white">2ème Année</div>
+                                <div class="text-sm font-bold font-arabic text-violet-600 dark:text-violet-400">الثانية ثانوي</div>
+                            </div>
+                        </div>
+                        <svg class="arrow-icon w-5 h-5 text-violet-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="dropdown-content bg-slate-50/90 dark:bg-slate-950/60 border-t border-violet-500/20 px-4 py-3 space-y-2.5">
+                        <a href="2emecours.html" class="flex items-center justify-between px-4 py-3 rounded-xl bg-violet-500/15 hover:bg-violet-500 text-violet-700 dark:text-violet-300 hover:text-white font-bold text-sm transition-all border border-violet-500/30 shadow-sm">
+                            <span>📘 Résumé de cours</span>
+                            <span class="opacity-80">→</span>
+                        </a>
+                        <a href="2emeseries.html" class="flex items-center justify-between px-4 py-3 rounded-xl bg-purple-500/15 hover:bg-purple-500 text-purple-700 dark:text-purple-300 hover:text-white font-bold text-sm transition-all border border-purple-500/30 shadow-sm">
+                            <span>📝 Séries d'exercices</span>
+                            <span class="opacity-80">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 6. 3ème Année — Rose / Fuchsia -->
+                <div class="class-card bg-white dark:bg-slate-900/80 backdrop-blur-sm border-2 border-fuchsia-500/35 hover:border-fuchsia-400 rounded-2xl overflow-hidden shadow-lg shadow-fuchsia-500/10 hover:shadow-fuchsia-500/25" data-cycle="lycee" data-search="3eme 3ème troisieme troisième lycee lycée الثالثة ثانوي">
+                    <div class="h-1.5 w-full bg-gradient-to-r from-fuchsia-500 to-rose-500"></div>
+                    <button type="button" onclick="toggleMenu(this)" class="w-full p-5 flex items-center justify-between text-left hover:bg-fuchsia-500/5 transition-colors">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-12 h-12 rounded-xl bg-gradient-to-br from-fuchsia-500 to-rose-600 text-white flex items-center justify-center text-xl font-black shadow-md shadow-fuchsia-500/30">3</span>
+                            <div>
+                                <div class="text-lg font-extrabold text-slate-900 dark:text-white">3ème Année</div>
+                                <div class="text-sm font-bold font-arabic text-fuchsia-600 dark:text-fuchsia-400">الثالثة ثانوي</div>
+                            </div>
+                        </div>
+                        <svg class="arrow-icon w-5 h-5 text-fuchsia-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="dropdown-content bg-slate-50/90 dark:bg-slate-950/60 border-t border-fuchsia-500/20 px-4 py-3 space-y-2.5">
+                        <a href="3emecours.html" class="flex items-center justify-between px-4 py-3 rounded-xl bg-fuchsia-500/15 hover:bg-fuchsia-500 text-fuchsia-700 dark:text-fuchsia-300 hover:text-white font-bold text-sm transition-all border border-fuchsia-500/30 shadow-sm">
+                            <span>📘 Résumé de cours</span>
+                            <span class="opacity-80">→</span>
+                        </a>
+                        <a href="3emeseries.html" class="flex items-center justify-between px-4 py-3 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-700 dark:text-rose-300 hover:text-white font-bold text-sm transition-all border border-rose-500/30 shadow-sm">
+                            <span>📝 Séries d'exercices</span>
+                            <span class="opacity-80">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 7. Baccalauréat — Ambre / Or (mise en avant spéciale) -->
+                <div class="class-card relative bg-white dark:bg-slate-900/90 backdrop-blur-sm border-2 border-amber-400/70 hover:border-amber-300 rounded-2xl overflow-hidden shadow-xl shadow-amber-500/15 hover:shadow-amber-500/35 ring-1 ring-amber-400/30" data-cycle="lycee" data-search="bac baccalaureat baccalauréat lycee lycée البكالوريا">
+                    <div class="h-1.5 w-full bg-gradient-to-r from-amber-300 via-amber-500 to-orange-500"></div>
+                    <button type="button" onclick="toggleMenu(this)" class="w-full p-5 flex items-center justify-between text-left hover:bg-amber-500/10 transition-colors">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-300 via-amber-500 to-orange-600 text-slate-950 flex items-center justify-center text-sm font-black shadow-md shadow-amber-500/40">BAC</span>
+                            <div>
+                                <div class="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+                                    Baccalauréat <span class="text-amber-400 text-sm">★</span>
+                                </div>
+                                <div class="text-sm font-bold font-arabic text-amber-600 dark:text-amber-400">البكالوريا</div>
+                            </div>
+                        </div>
+                        <svg class="arrow-icon w-5 h-5 text-amber-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="dropdown-content bg-slate-50/90 dark:bg-slate-950/70 border-t border-amber-500/30 px-4 py-3 space-y-2.5">
+                        <a href="baccours.html" class="flex items-center justify-between px-4 py-3 rounded-xl bg-amber-500/20 hover:bg-amber-500 text-amber-800 dark:text-amber-300 hover:text-slate-950 font-bold text-sm transition-all border border-amber-500/40 shadow-sm">
+                            <span>📘 Résumé de cours</span>
+                            <span class="opacity-80">→</span>
+                        </a>
+                        <a href="bacseries.html" class="flex items-center justify-between px-4 py-3 rounded-xl bg-orange-500/20 hover:bg-orange-500 text-orange-800 dark:text-orange-300 hover:text-white font-bold text-sm transition-all border border-orange-500/40 shadow-sm">
+                            <span>📝 Séries d'exercices</span>
+                            <span class="opacity-80">→</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
     </main>
 
-    <!-- التذييل -->
-    <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-12">
-        <div class="max-w-6xl mx-auto px-4 py-6 text-center">
-            <p class="font-extrabold text-amber-300 text-sm sm:text-base mb-1">
-                © 2026 Al Rayyan | الريان — الأستاذ أنور
-            </p>
-            <p class="text-slate-400 text-xs sm:text-sm">
-                التمارين اليومية هي مفتاح التميّز والإتقان في الرياضيات — واصل التدريب بثقة!
-            </p>
-        </div>
+    <!-- Pied de page (Footer) -->
+    <footer class="border-t border-slate-200 dark:border-slate-800/80 bg-white/70 dark:bg-[#090d16]/85 backdrop-blur-md py-6 px-4 text-center text-sm text-slate-600 dark:text-slate-400">
+        <p class="font-medium">
+            © 2026 <strong class="bg-gradient-to-r from-cyan-400 to-amber-300 bg-clip-text text-transparent font-bold">Al Rayyan Mathématiques</strong> — Prof. Anwer |
+            <a href="#" class="text-violet-600 dark:text-violet-400 hover:underline font-semibold">@alrayyanmathematics</a>
+        </p>
     </footer>
 
+    <!-- Script JavaScript vanilla pour toute l'interactivité -->
     <script>
-        // بيانات المستويات الدراسية الستة
-        const LEVELS = [
-            {
-                id: '7eme',
-                stage: 'college',
-                stageLabel: 'المرحلة الإعدادية',
-                number: '7',
-                title: 'السابعة أساسي',
-                subtitle: '7ème année de base',
-                href: '7eme.html',
-                tags: 'الأعداد الصحيحة، الكسور، الهندسة...',
-                active: false,
-                gradient: 'from-sky-500 to-blue-600',
-                accentBorder: 'hover:border-sky-400',
-                accentText: 'text-sky-700',
-                btnBg: 'bg-sky-50 group-hover:bg-sky-600 text-sky-700 group-hover:text-white'
-            },
-            {
-                id: '8eme',
-                stage: 'college',
-                stageLabel: 'المرحلة الإعدادية',
-                number: '8',
-                title: 'الثامنة أساسي',
-                subtitle: '8ème année de base',
-                href: '8eme.html',
-                tags: 'العمليات على الكسور، تقايس المثلثات...',
-                active: true,
-                gradient: 'from-emerald-500 to-teal-600',
-                accentBorder: 'hover:border-emerald-400',
-                accentText: 'text-emerald-700',
-                btnBg: 'bg-emerald-50 group-hover:bg-emerald-600 text-emerald-700 group-hover:text-white'
-            },
-            {
-                id: '9eme',
-                stage: 'college',
-                stageLabel: 'المرحلة الإعدادية',
-                number: '9',
-                title: 'التاسعة أساسي',
-                subtitle: '9ème année de base',
-                href: '9eme.html',
-                tags: 'طالس، فيتاغورس، الجداءات المعتبرة، الجذور...',
-                active: true,
-                gradient: 'from-indigo-500 to-violet-600',
-                accentBorder: 'hover:border-indigo-400',
-                accentText: 'text-indigo-700',
-                btnBg: 'bg-indigo-50 group-hover:bg-indigo-600 text-indigo-700 group-hover:text-white'
-            },
-            {
-                id: '1ere',
-                stage: 'lycee',
-                stageLabel: 'المرحلة الثانوية',
-                number: '1',
-                title: 'الأولى ثانوي',
-                subtitle: '1ère année secondaire',
-                href: '1ere.html',
-                tags: 'الأعداد الحقيقية، المجالات، الهندسة...',
-                active: false,
-                gradient: 'from-amber-500 to-orange-600',
-                accentBorder: 'hover:border-amber-400',
-                accentText: 'text-amber-700',
-                btnBg: 'bg-amber-50 group-hover:bg-amber-600 text-amber-800 group-hover:text-white'
-            },
-            {
-                id: '2eme',
-                stage: 'lycee',
-                stageLabel: 'المرحلة الثانوية',
-                number: '2',
-                title: 'الثانية ثانوي',
-                subtitle: '2ème année secondaire',
-                href: '2eme.html',
-                tags: 'الدوال، المعادلات، الأشعة...',
-                active: false,
-                gradient: 'from-rose-500 to-pink-600',
-                accentBorder: 'hover:border-rose-400',
-                accentText: 'text-rose-700',
-                btnBg: 'bg-rose-50 group-hover:bg-rose-600 text-rose-700 group-hover:text-white'
-            },
-            {
-                id: '3eme',
-                stage: 'lycee',
-                stageLabel: 'المرحلة الثانوية',
-                number: '3',
-                title: 'الثالثة ثانوي',
-                subtitle: '3ème année secondaire',
-                href: '3eme.html',
-                tags: 'التحليل، الجبر، الاحتمالات...',
-                active: false,
-                gradient: 'from-cyan-600 to-blue-700',
-                accentBorder: 'hover:border-cyan-400',
-                accentText: 'text-cyan-700',
-                btnBg: 'bg-cyan-50 group-hover:bg-cyan-600 text-cyan-700 group-hover:text-white'
-            }
-        ];
+        /**
+         * Ouvre/ferme le menu déroulant (accordéon) d'une classe
+         * et ferme les autres cartes ouvertes pour garder l'interface nette.
+         */
+        function toggleMenu(button) {
+            const card = button.closest('.class-card');
+            const isActive = card.classList.contains('active');
 
-        let currentStage = 'all';
-        let searchQuery = '';
-
-        // تصفية وعرض البطاقات
-        function renderLevels() {
-            const grid = document.getElementById('levels-grid');
-            const emptyState = document.getElementById('empty-state');
-            const q = searchQuery.trim().toLowerCase();
-
-            const filtered = LEVELS.filter(level => {
-                const matchStage = currentStage === 'all' || level.stage === currentStage;
-                const matchSearch = !q
-                    || level.title.toLowerCase().includes(q)
-                    || level.subtitle.toLowerCase().includes(q)
-                    || level.tags.toLowerCase().includes(q)
-                    || level.number.includes(q);
-                return matchStage && matchSearch;
+            document.querySelectorAll('.class-card').forEach(c => {
+                c.classList.remove('active');
             });
 
-            if (filtered.length === 0) {
-                grid.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                return;
+            if (!isActive) {
+                card.classList.add('active');
             }
-
-            emptyState.classList.add('hidden');
-            grid.innerHTML = filtered.map((lvl, index) => `
-                <a href="${lvl.href}"
-                   style="animation-delay: ${index * 60}ms"
-                   class="level-card group bg-white rounded-2xl border border-slate-200 ${lvl.accentBorder} p-6 flex flex-col justify-between shadow-sm animate-fade-in-up cursor-pointer relative overflow-hidden">
-                    
-                    <div>
-                        <!-- أعلى البطاقة: أيقونة الرقم + شارة الحالة -->
-                        <div class="flex items-start justify-between gap-3 mb-5">
-                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${lvl.gradient} text-white flex items-center justify-center font-black text-2xl shadow-md shrink-0">
-                                ${lvl.number}
-                            </div>
-
-                            ${lvl.active ? `
-                                <span class="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold px-2.5 py-1 rounded-full">
-                                    <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
-                                    <span>متوفر الآن</span>
-                                </span>
-                            ` : `
-                                <span class="inline-flex items-center bg-slate-100 text-slate-500 text-[11px] font-semibold px-2.5 py-1 rounded-full">
-                                    ${lvl.stageLabel}
-                                </span>
-                            `}
-                        </div>
-
-                        <!-- العنوان العربي والفرنسي -->
-                        <h2 class="text-xl font-black text-slate-800 group-hover:text-indigo-900 transition">
-                            ${lvl.title}
-                        </h2>
-                        <p dir="ltr" class="text-right text-xs font-bold ${lvl.accentText} mt-0.5 tracking-wide">
-                            ${lvl.subtitle}
-                        </p>
-
-                        <!-- وصف المحاور -->
-                        <p class="text-sm text-slate-500 mt-3 leading-relaxed">
-                            ${lvl.tags}
-                        </p>
-                    </div>
-
-                    <!-- زر الدخول للتمارين -->
-                    <div class="mt-6 pt-4 border-t border-slate-100">
-                        <div class="w-full py-2.5 px-4 rounded-xl font-bold text-sm flex items-center justify-between transition-all duration-200 ${lvl.btnBg}">
-                            <span>الدخول للتمارين</span>
-                            <span class="transform transition-transform duration-200 group-hover:-translate-x-1">←</span>
-                        </div>
-                    </div>
-                </a>
-            `).join('');
         }
 
-        // تغيير تصفية المرحلة
-        function setStageFilter(stage) {
-            currentStage = stage;
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                const isActive = btn.dataset.stage === stage;
-                btn.className = isActive
-                    ? 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-indigo-600 text-white shadow-sm'
-                    : 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200';
+        // Gestion du mode Sombre / Clair (par défaut Sombre)
+        const htmlEl = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeLabel = document.getElementById('themeLabel');
+
+        function updateThemeButton() {
+            const isDark = htmlEl.classList.contains('dark');
+            themeIcon.textContent = isDark ? '☀️' : '🌙';
+            themeLabel.textContent = isDark ? 'Mode Clair' : 'Mode Sombre';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            updateThemeButton();
+        });
+
+        // Filtrage instantané (Recherche + Boutons Tout / Collège / Lycée)
+        const searchInput = document.getElementById('searchInput');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.class-card');
+        const sectionCollege = document.getElementById('section-college');
+        const sectionLycee = document.getElementById('section-lycee');
+        const noResults = document.getElementById('noResults');
+
+        let currentFilter = 'all';
+
+        function applyFilters() {
+            const query = searchInput.value.trim().toLowerCase();
+            let visibleCollege = 0;
+            let visibleLycee = 0;
+
+            cards.forEach(card => {
+                const cycle = card.getAttribute('data-cycle');
+                const searchData = card.getAttribute('data-search').toLowerCase();
+
+                const matchesFilter = (currentFilter === 'all' || currentFilter === cycle);
+                const matchesSearch = (query === '' || searchData.includes(query));
+
+                if (matchesFilter && matchesSearch) {
+                    card.classList.remove('hidden');
+                    if (cycle === 'college') visibleCollege++;
+                    if (cycle === 'lycee') visibleLycee++;
+                } else {
+                    card.classList.add('hidden');
+                    card.classList.remove('active');
+                }
             });
-            renderLevels();
+
+            sectionCollege.classList.toggle('hidden', visibleCollege === 0);
+            sectionLycee.classList.toggle('hidden', visibleLycee === 0);
+            noResults.classList.toggle('hidden', (visibleCollege + visibleLycee) > 0);
         }
 
-        // التعامل مع البحث
-        function handleSearch(val) {
-            searchQuery = val;
-            renderLevels();
-        }
+        searchInput.addEventListener('input', applyFilters);
 
-        window.onload = function() {
-            renderLevels();
-        };
+        // Mise à jour des styles actifs des boutons de filtre
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentFilter = btn.getAttribute('data-filter');
+
+                filterButtons.forEach(b => {
+                    const type = b.getAttribute('data-filter');
+                    b.className = 'filter-btn px-4 py-2.5 rounded-xl text-sm font-bold transition-all ';
+                    if (type === currentFilter) {
+                        if (type === 'all') {
+                            b.className += 'bg-gradient-to-r from-cyan-500 via-indigo-500 to-violet-500 text-white shadow-lg shadow-indigo-500/25';
+                        } else if (type === 'college') {
+                            b.className += 'bg-gradient-to-r from-cyan-500 to-emerald-500 text-white shadow-lg shadow-cyan-500/25';
+                        } else {
+                            b.className += 'bg-gradient-to-r from-violet-500 to-amber-500 text-white shadow-lg shadow-violet-500/25';
+                        }
+                    } else {
+                        if (type === 'all') {
+                            b.className += 'bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:bg-slate-300/70';
+                        } else if (type === 'college') {
+                            b.className += 'bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/20';
+                        } else {
+                            b.className += 'bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/30 hover:bg-violet-500/20';
+                        }
+                    }
+                });
+
+                applyFilters();
+            });
+        });
+
+        updateThemeButton();
     </script>
 </body>
 </html>
