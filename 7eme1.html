@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سلسلة الـ 50 تحدياً - الريان للرياضيات (السابعة أساسي)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --bg-grad: radial-gradient(circle at top right, #e0e7ff 0%, #f1f5f9 45%, #ecfdf5 100%);
+      --card: #ffffff;
+      --card-muted: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #6ee7b7;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fca5a5;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --warn-border: #fcd34d;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 20px;
+      --svg-ink: #1e293b;
+      --svg-axis: #dc2626;
+      --svg-accent: #4f46e5;
+      --svg-fill: rgba(79, 70, 229, 0.12);
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --bg-grad: radial-gradient(circle at top right, #1e1b4b 0%, #0b1120 50%, #064e3b 100%);
+      --card: #131c31;
+      --card-muted: #1b2640;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #263452;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: #1e1b4b;
+      --success: #10b981;
+      --success-soft: #064e3b;
+      --success-border: #059669;
+      --danger: #f87171;
+      --danger-soft: #450a0a;
+      --danger-border: #dc2626;
+      --warn: #fbbf24;
+      --warn-soft: #451a03;
+      --warn-border: #b45309;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      --svg-ink: #e2e8f0;
+      --svg-axis: #f87171;
+      --svg-accent: #818cf8;
+      --svg-fill: rgba(129, 140, 248, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg-grad);
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    /* Confetti canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #4f46e5, #059669);
+      color: #fff;
+      font-weight: 900;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-weight: 900; font-size: 17px; line-height: 1.2; }
+    .brand-sub { font-size: 11.5px; font-weight: 700; color: var(--primary); }
+
+    .hud-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--card-muted);
+    }
+    .pill-xp { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+    .pill-streak { background: #fff7ed; border-color: #fdba74; color: #c2410c; }
+    body.dark .pill-streak { background: #431407; border-color: #9a3412; color: #fdba74; }
+    .pill-lives { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+    .pill-progress { background: var(--success-soft); border-color: var(--success-border); color: var(--success); }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:hover { background: var(--card-muted); transform: translateY(-1px); }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-success:hover { filter: brightness(1.06); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .btn-warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+    .btn-icon { width: 38px; height: 38px; padding: 0; font-size: 17px; }
+
+    /* Main Container */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    .progress-bar-wrap {
+      height: 8px;
+      background: var(--border);
+      width: 100%;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(to left, #10b981, #4f46e5);
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .hero h1 { font-size: clamp(22px, 3vw, 30px); font-weight: 900; margin: 6px 0; }
+    .hero p { color: var(--text-muted); font-size: 14.5px; max-width: 700px; }
+
+    .mode-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Filter Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 9px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    /* Exercise Grid */
+    .ex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 12px;
+    }
+    .ex-tile {
+      text-align: right;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      font-family: inherit;
+      color: var(--text);
+    }
+    .ex-tile:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .ex-tile.done { background: var(--success-soft); border-color: var(--success-border); }
+    .ex-tile.wrong { background: var(--danger-soft); border-color: var(--danger-border); }
+    .ex-tile-top { display: flex; justify-content: space-between; align-items: center; font-weight: 900; font-size: 15px; }
+    .ex-tile-cat { font-size: 11.5px; color: var(--text-muted); font-weight: 700; margin-top: 4px; }
+
+    /* Player Workspace */
+    .workspace-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .prompt-text {
+      font-size: clamp(17px, 2.3vw, 21px);
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .equation-box {
+      background: var(--card-muted);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      text-align: center;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 900;
+      color: var(--primary);
+      margin: 0 auto 16px;
+      max-width: 520px;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      align-items: center;
+    }
+
+    /* Decimal Alignment Table */
+    .align-box {
+      background: var(--card-muted);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+    }
+    .align-table {
+      margin: 0 auto;
+      border-collapse: separate;
+      border-spacing: 8px 4px;
+      font-size: 28px;
+      font-weight: 900;
+    }
+    .align-comma { color: var(--primary); }
+    .align-line td { border-bottom: 4px solid var(--text); padding: 2px; }
+    .keypad-display {
+      min-height: 50px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--primary);
+      background: var(--card);
+      color: var(--primary);
+      font-size: 24px;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      direction: ltr;
+    }
+    .key-btn {
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 900;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-muted);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+    .key-btn:active { transform: scale(0.94); }
+    .key-btn.key-del { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .key-btn.key-comma { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+
+    /* MCQ Choices */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .choice-btn {
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 900;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .choice-btn:hover { border-color: var(--primary); background: var(--primary-soft); transform: translateY(-1px); }
+
+    /* Prime Ladder */
+    .ladder-table {
+      margin: 0 auto;
+      max-width: 240px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      direction: ltr;
+    }
+    .ladder-row { display: grid; grid-template-columns: 1fr 1fr; }
+    .ladder-row > div { padding: 8px 14px; font-size: 20px; font-weight: 900; }
+    .ladder-left { text-align: right; }
+    .ladder-right { text-align: left; color: var(--success); border-left: 3px solid var(--text); }
+    .primes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      direction: ltr;
+    }
+    .prime-btn {
+      font-family: inherit;
+      font-size: 22px;
+      font-weight: 900;
+      padding: 14px;
+      border-radius: 14px;
+      border: 2px solid var(--success-border);
+      background: var(--success-soft);
+      color: var(--success);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .prime-btn:hover:not(:disabled) { background: var(--success); color: #fff; }
+    .prime-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* SVG Diagram box */
+    .svg-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 8px auto 16px;
+      padding: 12px;
+      background: var(--card-muted);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      max-width: 440px;
+    }
+    .svg-wrap svg { width: 100%; max-width: 340px; height: auto; display: block; }
+
+    /* Feedback / Help Banners */
+    .banner {
+      padding: 14px 16px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 14.5px;
+      margin-top: 14px;
+      border: 2px solid transparent;
+    }
+    .banner-ok { background: var(--success-soft); border-color: var(--success-border); color: var(--success); }
+    .banner-err { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+    .banner-warn { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+    .banner-info { background: var(--primary-soft); border-color: var(--primary); color: var(--text); }
+
+    /* Badges */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .badge-card {
+      padding: 14px 10px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--card-muted);
+      text-align: center;
+      opacity: 0.5;
+      filter: grayscale(1);
+      transition: all 0.2s ease;
+    }
+    .badge-card.unlocked {
+      opacity: 1;
+      filter: none;
+      background: var(--warn-soft);
+      border-color: var(--warn-border);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .reminder-card {
+      border: 1px solid var(--border);
+      background: var(--card-muted);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .reminder-card h3 { font-size: 16px; font-weight: 900; color: var(--primary); margin-bottom: 6px; }
+    .reminder-card ul { padding-right: 20px; font-size: 14px; }
+
+    /* Certificate */
+    #certCard {
+      border: 5px double var(--primary);
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+      background: var(--card);
+    }
+    .cert-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+    .cert-stat {
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--card-muted);
+      border: 1px solid var(--border);
+    }
+    .cert-stat strong { display: block; font-size: 24px; font-weight: 900; color: var(--primary); }
+    .name-input {
+      font-family: inherit;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 900;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--primary);
+      background: var(--card);
+      color: var(--text);
+      margin: 8px auto;
+      display: block;
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes popIn { 0% { transform: scale(0.92); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes shakeX { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+    .anim-pop { animation: popIn 0.25s ease; }
+    .anim-shake { animation: shakeX 0.35s ease; }
+
+    @media print {
+      .no-print, header, main, .modal-backdrop:not(#certModal) { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      #certModal {
+        display: block !important;
+        position: static !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+      #certModal .modal { box-shadow: none !important; border: none !important; max-width: 100% !important; max-height: none !important; }
+      #certCard { border: 5px double #4338ca !important; background: #fff !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Sticky Header -->
+  <header class="no-print">
+    <div class="header-inner">
+      <div class="brand" onclick="goHome()">
+        <div class="brand-logo">ر</div>
+        <div>
+          <div class="brand-title">الريان للرياضيات</div>
+          <div class="brand-sub"><span class="math-ltr">@alrayyanmathematics</span> • الأستاذ أنور • السابعة أساسي</div>
+        </div>
+      </div>
+
+      <div class="hud-group">
+        <div class="pill pill-xp" title="نقاط الخبرة">⚡ <span id="hudXp">0</span> XP</div>
+        <div class="pill pill-streak" title="سلسلة الإجابات الصحيحة">🔥 <span id="hudStreak">0</span></div>
+        <div class="pill pill-lives hidden" id="hudLivesWrap" title="القلوب المتبقية"><span id="hudLives">❤️❤️❤️</span></div>
+        <div class="pill pill-progress">✅ <span id="hudProgress">0 / 50</span></div>
+        <div class="pill hidden math-ltr" id="hudTimerWrap">⏱ <span id="hudTimer">00:00</span></div>
+        <button type="button" class="btn btn-warn" onclick="openModal('remindersModal')">تذكير القواعد 📚</button>
+        <button type="button" class="btn btn-icon" id="muteBtn" onclick="toggleMute()" title="كتم/تشغيل الصوت">🔊</button>
+        <button type="button" class="btn btn-icon" id="themeBtn" onclick="toggleTheme()" title="الوضع الليلي/النهاري">🌙</button>
+      </div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressBarFill"></div>
+    </div>
+  </header>
+
+  <main class="no-print">
+    <!-- HOME VIEW -->
+    <section id="homeView">
+      <div class="card">
+        <div class="hero">
+          <div>
+            <span class="pill" style="background:var(--primary-soft); color:var(--primary); border-color:var(--primary);">🎓 السنة السابعة أساسي — البرنامج التونسي</span>
+            <h1>سلسلة الـ 50 تحدياً في الرياضيات</h1>
+            <p>
+              منصة تفاعلية شاملة تضم 50 تمريناً متدرّجاً مع رسوم هندسية واضحة، سلم قسمة أولية، جدول محاذاة الفاصلة، تذكير بالقواعد، أوسمة تحفيزية، وشهادة تقدير قابلة للطباعة.
+            </p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px; min-width:210px;">
+            <button type="button" class="btn btn-primary" onclick="openModal('badgesModal')">🏆 الأوسمة (<span id="badgeCountTop">0/5</span>)</button>
+            <button type="button" class="btn btn-success" onclick="openCertificate()">🏅 شهادة التقدير</button>
+            <button type="button" class="btn btn-danger" onclick="openModal('resetModal')">↺ إعادة البدء</button>
+          </div>
+        </div>
+
+        <div class="mode-row">
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn" id="modePracticeBtn" onclick="setMode('practice')">🌱 وضع التدريب (بدون مؤقت أو قلوب)</button>
+            <button type="button" class="btn" id="modeChallengeBtn" onclick="setMode('challenge')">🔥 وضع التحدي (3 قلوب + مضاعف XP)</button>
+          </div>
+          <label style="display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; cursor:pointer;">
+            <input type="checkbox" id="timerToggle" onchange="state.timerEnabled=this.checked; saveState();" />
+            تفعيل المؤقت في وضع التحدي
+          </label>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="tabs" id="filterTabs"></div>
+
+      <!-- 50 Exercises Grid -->
+      <div class="ex-grid" id="exercisesGrid"></div>
+    </section>
+
+    <!-- PLAYER VIEW -->
+    <section id="playerView" class="hidden">
+      <div class="workspace-head">
+        <button type="button" class="btn" onclick="goHome()">→ لوحة الـ 50 تحدياً</button>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <span class="pill" id="playerNumPill">تمرين 1 / 50</span>
+          <span class="pill" style="background:var(--primary-soft); color:var(--primary);" id="playerCatPill"></span>
+          <button type="button" class="btn btn-warn" onclick="openReminderForCurrent()">تذكير القاعدة 📖</button>
+        </div>
+      </div>
+
+      <div class="card anim-pop" id="workspaceCard"></div>
+
+      <div id="feedbackBanner" class="hidden"></div>
+      <div id="hintBanner" class="hidden"></div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-top:16px;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-warn" onclick="showHint()">تلميح 💡</button>
+          <button type="button" class="btn" onclick="showSolution()">عرض الحل 📝</button>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn" id="prevBtn" onclick="navigate(-1)">السابق</button>
+          <button type="button" class="btn btn-primary" id="nextBtn" onclick="navigate(1)">التالي ←</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- REMINDERS MODAL -->
+  <div class="modal-backdrop no-print" id="remindersModal" onclick="if(event.target===this) closeModal('remindersModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>📚 تذكير القواعد الأساسية (السابعة أساسي)</h2>
+        <button type="button" class="btn btn-icon" onclick="closeModal('remindersModal')">✕</button>
+      </div>
+      <div class="reminder-card" id="rem-decimals">
+        <h3>1) جمع الأعداد العشرية الموجبة</h3>
+        <ul>
+          <li>نكتب الأعداد عمودياً مع <strong>محاذاة الفاصلات</strong> تحت بعضها البعض (الآحاد تحت الآحاد، الأعشار تحت الأعشار، الأجزاء من المائة تحت الأجزاء من المائة).</li>
+          <li>يمكن إضافة أصفار غير ضرورية على يمين الجزء العشري للموازنة (مثال: <span class="math-ltr">5,4 = 5,40</span>).</li>
+          <li>نجمع من اليمين إلى اليسار مع مراعاة الاحتفاظ.</li>
+        </ul>
+      </div>
+      <div class="reminder-card" id="rem-factors">
+        <h3>2) تفكيك الأعداد الصحيحة الطبيعية إلى عوامل أولية</h3>
+        <ul>
+          <li>الأعداد الأولية الأولى: <span class="math-ltr">2 ، 3 ، 5 ، 7 ، 11 ، 13</span>.</li>
+          <li><strong>قابلية القسمة على 2:</strong> رقم الآحاد زوجي (0، 2، 4، 6، 8).</li>
+          <li><strong>قابلية القسمة على 3:</strong> مجموع أرقامه يقبل القسمة على 3.</li>
+          <li><strong>قابلية القسمة على 5:</strong> رقم الآحاد 0 أو 5.</li>
+          <li>نكتب الناتج في صيغة جذاء قوى لعوامل أولية (مثال: <span class="math-ltr">36 = 2² × 3²</span>).</li>
+        </ul>
+      </div>
+      <div class="reminder-card" id="rem-symmetry">
+        <h3>3) التناظر المحوري (Symétrie axiale)</h3>
+        <ul>
+          <li>نقول إن <span class="math-ltr">M'</span> مناظرة <span class="math-ltr">M</span> بالنسبة للمستقيم <span class="math-ltr">(Δ)</span> إذا كان <span class="math-ltr">(Δ)</span> هو <strong>الموسط العمودي</strong> للقطعة <span class="math-ltr">[MM']</span>.</li>
+          <li>كل نقطة من المحور <span class="math-ltr">(Δ)</span> هي مناظرة نفسها.</li>
+          <li>التناظر المحوري <strong>يحافظ على</strong>: البعد (الأطوال)، أقيسة الزوايا، الاستقامية، التوازي، التعامد، والمساحات.</li>
+        </ul>
+      </div>
+      <div class="reminder-card" id="rem-triangles">
+        <h3>4) مجموع أقيسة زوايا المثلث</h3>
+        <ul>
+          <li>مجموع أقيسة زوايا كل مثلث يساوي <strong>180°</strong>.</li>
+          <li><strong>المثلث القائم:</strong> إحدى زواياه 90° ومجموع الزاويتين الأخريين 90°.</li>
+          <li><strong>المثلث المتساوي الساقين:</strong> زاويتا القاعدة متقايستان.</li>
+          <li><strong>المثلث المتساوي الأضلاع:</strong> كل زاوية من زواياه تقيس <strong>60°</strong>.</li>
+        </ul>
+      </div>
+      <div class="reminder-card" id="rem-angles">
+        <h3>5) الزاويتان المتتامتان والمتكاملتان</h3>
+        <ul>
+          <li><strong>الزاويتان المتتامتان (Complémentaires):</strong> مجموع قيسيهما يساوي <strong>90°</strong>.</li>
+          <li><strong>الزاويتان المتكاملتان (Supplémentaires):</strong> مجموع قيسيهما يساوي <strong>180°</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- BADGES MODAL -->
+  <div class="modal-backdrop no-print" id="badgesModal" onclick="if(event.target===this) closeModal('badgesModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>🏆 الأوسمة والإنجازات</h2>
+        <button type="button" class="btn btn-icon" onclick="closeModal('badgesModal')">✕</button>
+      </div>
+      <div class="badges-grid" id="badgesGrid"></div>
+    </div>
+  </div>
+
+  <!-- RESET CONFIRM MODAL -->
+  <div class="modal-backdrop no-print" id="resetModal" onclick="if(event.target===this) closeModal('resetModal')">
+    <div class="modal" style="max-width:420px; text-align:center;">
+      <div style="font-size:44px;">⚠️</div>
+      <h2 style="margin:8px 0;">تأكيد إعادة البدء</h2>
+      <p style="color:var(--text-muted); margin-bottom:18px;">سيتم مسح جميع النقاط والإجابات والأوسمة المحفوظة.</p>
+      <div style="display:flex; justify-content:center; gap:10px;">
+        <button type="button" class="btn btn-danger" onclick="resetAll()">نعم، إعادة البدء</button>
+        <button type="button" class="btn" onclick="closeModal('resetModal')">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATE MODAL -->
+  <div class="modal-backdrop" id="certModal" onclick="if(event.target===this) closeModal('certModal')">
+    <div class="modal" style="max-width:700px;">
+      <div id="certCard">
+        <div style="font-size:46px;">🏅</div>
+        <h2 style="font-size:28px; font-weight:900; color:var(--primary); margin:4px 0;">شهادة تقدير وتفوّق</h2>
+        <p style="color:var(--text-muted); font-weight:700;">تُمنح هذه الشهادة عن جدارة للتلميذ(ة):</p>
+        <input id="certNameInput" class="name-input" type="text" placeholder="اكتب اسمك هنا..." oninput="state.studentName=this.value; saveState();" />
+        <p style="font-size:14px; font-weight:700; margin-top:6px;">
+          لإنجازه/ها تمارين <strong>سلسلة الـ 50 تحدياً</strong> لمستوى السنة السابعة أساسي
+        </p>
+        <div class="cert-stats">
+          <div class="cert-stat"><strong id="certDone">0 / 50</strong><span>التمارين المنجزة</span></div>
+          <div class="cert-stat"><strong id="certXp">0</strong><span>مجموع XP</span></div>
+          <div class="cert-stat"><strong id="certDate">-</strong><span>التاريخ</span></div>
+        </div>
+        <div style="margin-top:14px; font-weight:900; font-size:15px;">
+          الريان للرياضيات • الأستاذ أنور
+          <div class="math-ltr" style="font-size:12px; color:var(--primary);">@alrayyanmathematics</div>
+        </div>
+      </div>
+      <div class="no-print" style="display:flex; justify-content:center; gap:10px; margin-top:16px;">
+        <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ طباعة الشهادة</button>
+        <button type="button" class="btn" onclick="closeModal('certModal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. INLINE SVG HELPERS
+    // =========================================================================
+    function svgSymmetryAxis(type, labelA, labelB, extra) {
+      if (type === 'point-grid') {
+        return `<svg viewBox="0 0 320 180" aria-label="تناظر محوري على شبكة">
+          <defs>
+            <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="320" height="180" fill="url(#g)"/>
+          <line x1="160" y1="10" x2="160" y2="170" stroke="var(--svg-axis)" stroke-width="3" stroke-dasharray="6,4"/>
+          <text x="166" y="24" fill="var(--svg-axis)" font-size="14" font-weight="900">(Δ)</text>
+          <circle cx="100" cy="80" r="6" fill="var(--svg-accent)"/>
+          <text x="82" y="72" fill="var(--svg-accent)" font-size="14" font-weight="900">${labelA}</text>
+          <circle cx="220" cy="80" r="6" fill="#059669"/>
+          <text x="228" y="72" fill="#059669" font-size="14" font-weight="900">${labelB}</text>
+          <line x1="100" y1="80" x2="220" y2="80" stroke="var(--svg-ink)" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <rect x="152" y="72" width="8" height="8" fill="none" stroke="var(--svg-ink)" stroke-width="1.5"/>
+          <text x="160" y="155" text-anchor="middle" fill="var(--svg-ink)" font-size="13" font-weight="700">${extra || ''}</text>
+        </svg>`;
+      }
+      if (type === 'segment') {
+        return `<svg viewBox="0 0 320 180" aria-label="قطعة ومناظرتها">
+          <line x1="160" y1="12" x2="160" y2="168" stroke="var(--svg-axis)" stroke-width="3" stroke-dasharray="6,4"/>
+          <text x="166" y="26" fill="var(--svg-axis)" font-size="14" font-weight="900">(Δ)</text>
+          <line x1="70" y1="45" x2="115" y2="135" stroke="var(--svg-accent)" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="70" cy="45" r="4" fill="var(--svg-accent)"/><circle cx="115" cy="135" r="4" fill="var(--svg-accent)"/>
+          <text x="48" y="48" fill="var(--svg-accent)" font-size="14" font-weight="900">A</text>
+          <text x="95" y="146" fill="var(--svg-accent)" font-size="14" font-weight="900">B</text>
+          <text x="68" y="98" fill="var(--svg-ink)" font-size="12" font-weight="800">${labelA}</text>
+          <line x1="250" y1="45" x2="205" y2="135" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="250" cy="45" r="4" fill="#059669"/><circle cx="205" cy="135" r="4" fill="#059669"/>
+          <text x="256" y="48" fill="#059669" font-size="14" font-weight="900">A'</text>
+          <text x="212" y="146" fill="#059669" font-size="14" font-weight="900">B'</text>
+          <text x="234" y="98" fill="#059669" font-size="13" font-weight="900">${labelB}</text>
+        </svg>`;
+      }
+      if (type === 'circle') {
+        return `<svg viewBox="0 0 320 170" aria-label="دائرة ومناظرتها">
+          <line x1="160" y1="10" x2="160" y2="160" stroke="var(--svg-axis)" stroke-width="3" stroke-dasharray="6,4"/>
+          <text x="166" y="24" fill="var(--svg-axis)" font-size="14" font-weight="900">(Δ)</text>
+          <circle cx="85" cy="88" r="44" fill="var(--svg-fill)" stroke="var(--svg-accent)" stroke-width="3"/>
+          <circle cx="85" cy="88" r="3.5" fill="var(--svg-accent)"/>
+          <line x1="85" y1="88" x2="129" y2="88" stroke="var(--svg-ink)" stroke-width="2"/>
+          <text x="98" y="80" fill="var(--svg-ink)" font-size="12" font-weight="900">${labelA}</text>
+          <circle cx="235" cy="88" r="44" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="3"/>
+          <circle cx="235" cy="88" r="3.5" fill="#059669"/>
+          <line x1="235" y1="88" x2="191" y2="88" stroke="var(--svg-ink)" stroke-width="2"/>
+          <text x="206" y="80" fill="#059669" font-size="13" font-weight="900">${labelB}</text>
+        </svg>`;
+      }
+      // shapes (equilateral / square / rectangle)
+      return `<svg viewBox="0 0 300 150" aria-label="محاور التناظر">
+        ${type === 'eq-tri' ? `
+          <polygon points="150,18 75,132 225,132" fill="var(--svg-fill)" stroke="var(--svg-accent)" stroke-width="3"/>
+          <line x1="150" y1="8" x2="150" y2="142" stroke="var(--svg-axis)" stroke-width="2" stroke-dasharray="5,3"/>
+          <line x1="65" y1="138" x2="200" y2="62" stroke="var(--svg-axis)" stroke-width="2" stroke-dasharray="5,3"/>
+          <line x1="235" y1="138" x2="100" y2="62" stroke="var(--svg-axis)" stroke-width="2" stroke-dasharray="5,3"/>
+        ` : type === 'square' ? `
+          <rect x="95" y="20" width="110" height="110" fill="var(--svg-fill)" stroke="var(--svg-accent)" stroke-width="3"/>
+          <line x1="150" y1="10" x2="150" y2="140" stroke="var(--svg-axis)" stroke-width="2" stroke-dasharray="5,3"/>
+          <line x1="80" y1="75" x2="220" y2="75" stroke="var(--svg-axis)" stroke-width="2" stroke-dasharray="5,3"/>
+        ` : `
+          <rect x="65" y="32" width="170" height="86" fill="var(--svg-fill)" stroke="var(--svg-accent)" stroke-width="3"/>
+          <line x1="150" y1="16" x2="150" y2="134" stroke="var(--svg-axis)" stroke-width="2" stroke-dasharray="5,3"/>
+          <line x1="50" y1="75" x2="250" y2="75" stroke="var(--svg-axis)" stroke-width="2" stroke-dasharray="5,3"/>
+        `}
+      </svg>`;
+    }
+
+    function svgTriangle(a, b, c, rightAngle = false) {
+      return `<svg viewBox="0 0 320 190" aria-label="مثلث">
+        <polygon points="${rightAngle ? '60,30 60,155 255,155' : '160,25 50,155 270,155'}"
+          fill="var(--svg-fill)" stroke="var(--svg-accent)" stroke-width="3.2" stroke-linejoin="round"/>
+        ${rightAngle ? `<rect x="60" y="137" width="18" height="18" fill="none" stroke="var(--svg-axis)" stroke-width="2.5"/>` : ''}
+        <text x="${rightAngle ? '72' : '160'}" y="${rightAngle ? '52' : '56'}" text-anchor="middle" fill="var(--svg-ink)" font-size="16" font-weight="900">${a}</text>
+        <text x="${rightAngle ? '88' : '82'}" y="144" text-anchor="middle" fill="var(--svg-ink)" font-size="16" font-weight="900">${b}</text>
+        <text x="${rightAngle ? '220' : '236'}" y="144" text-anchor="middle" fill="var(--svg-axis)" font-size="16" font-weight="900">${c}</text>
+      </svg>`;
+    }
+
+    function svgAnglePair(kind, label1, label2) {
+      if (kind === 'comp') {
+        return `<svg viewBox="0 0 280 180" aria-label="زاويتان متتامتان">
+          <line x1="70" y1="145" x2="225" y2="145" stroke="var(--svg-ink)" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="70" y1="145" x2="70" y2="25" stroke="var(--svg-ink)" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="70" y1="145" x2="185" y2="55" stroke="var(--svg-axis)" stroke-width="3" stroke-linecap="round"/>
+          <rect x="70" y="129" width="16" height="16" fill="none" stroke="var(--svg-accent)" stroke-width="2"/>
+          <text x="122" y="132" fill="var(--svg-ink)" font-size="16" font-weight="900">${label1}</text>
+          <text x="86" y="88" fill="var(--svg-axis)" font-size="16" font-weight="900">${label2}</text>
+          <text x="165" y="170" text-anchor="middle" fill="var(--svg-accent)" font-size="12" font-weight="800">زاويتان متتامتان (90°)</text>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 320 165" aria-label="زاويتان متكاملتان">
+        <line x1="30" y1="125" x2="290" y2="125" stroke="var(--svg-ink)" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="160" y1="125" x2="225" y2="35" stroke="var(--svg-axis)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="160" cy="125" r="4" fill="var(--svg-accent)"/>
+        <path d="M 192 125 A 32 32 0 0 0 179 99" fill="none" stroke="var(--svg-accent)" stroke-width="2.5"/>
+        <path d="M 128 125 A 32 32 0 0 1 179 99" fill="none" stroke="#059669" stroke-width="2.5"/>
+        <text x="198" y="114" fill="var(--svg-ink)" font-size="16" font-weight="900">${label1}</text>
+        <text x="108" y="106" fill="var(--svg-axis)" font-size="16" font-weight="900">${label2}</text>
+        <text x="160" y="152" text-anchor="middle" fill="var(--svg-accent)" font-size="12" font-weight="800">زاويتان متكاملتان (180°)</text>
+      </svg>`;
+    }
+
+    // =========================================================================
+    // 2. COMPLETE 50 EXERCISES DATASET (10 per category)
+    // =========================================================================
+    const CATEGORIES = [
+      { id: 'all', label: 'الكل (50)' },
+      { id: 'decimals', label: 'جمع العشرية (10)' },
+      { id: 'factors', label: 'التفكيك الأولي (10)' },
+      { id: 'symmetry', label: 'التناظر المحوري (10)' },
+      { id: 'triangles', label: 'زوايا المثلث (10)' },
+      { id: 'angles', label: 'المتتامتان والمتكاملتان (10)' }
+    ];
+
+    const EXERCISES = [
+      // === Category 1: جمع الأعداد العشرية الموجبة (1–10) ===
+      { id:1, cat:'decimals', catLabel:'جمع العشرية', type:'keypad', a:'12.40', b:'5.36', eq:'12,4 + 5,36 = ?', ans:17.76, ansStr:'17,76', prompt:'احسب المجموع التالي مع محاذاة الفاصلة:', hint:'نكتب 12,4 في صورة 12,40 ثم نجمع.', exp:'12,40 + 5,36 = 17,76.' },
+      { id:2, cat:'decimals', catLabel:'جمع العشرية', type:'keypad', a:'0.75', b:'1.25', eq:'0,75 + 1,25 = ?', ans:2, ansStr:'2', prompt:'أوجد المجموع ذهنياً أو بلوحة الأرقام:', hint:'لاحظ أن 0,75 + 0,25 = 1.', exp:'0,75 + 1,25 = 2,00 = 2.' },
+      { id:3, cat:'decimals', catLabel:'جمع العشرية', type:'keypad', a:'14.08', b:'3.90', eq:'14,08 + 3,9 = ?', ans:17.98, ansStr:'17,98', prompt:'احسب مجموع العددين:', hint:'وازن المنازل: 3,9 = 3,90.', exp:'14,08 + 3,90 = 17,98.' },
+      { id:4, cat:'decimals', catLabel:'جمع العشرية', type:'keypad', a:'7.00', b:'4.65', eq:'7 + 4,65 = ?', ans:11.65, ansStr:'11,65', prompt:'احسب مجموع العدد الصحيح والعشري:', hint:'نكتب 7 في صورة 7,00.', exp:'7,00 + 4,65 = 11,65.' },
+      { id:5, cat:'decimals', catLabel:'جمع العشرية', type:'keypad', a:'25.45', b:'15.55', eq:'25,45 + 15,55 = ?', ans:41, ansStr:'41', prompt:'احسب المجموع مع الاحتفاظ:', hint:'0,45 + 0,55 = 1.', exp:'25 + 15 + 1 = 41.' },
+      { id:6, cat:'decimals', catLabel:'جمع العشرية', type:'mcq', eq:'8,125 + 1,875 = ?', opts:['10','9,99','10,1','9,875'], ansStr:'10', prompt:'اختر المجموع الصحيح:', hint:'0,125 + 0,875 = 1,000.', exp:'8 + 1 + 1 = 10.' },
+      { id:7, cat:'decimals', catLabel:'جمع العشرية', type:'keypad', a:'100.50', b:'24.75', eq:'100,5 + 24,75 = ?', ans:125.25, ansStr:'125,25', prompt:'احسب المجموع:', hint:'0,50 + 0,75 = 1,25.', exp:'100 + 24 + 1,25 = 125,25.' },
+      { id:8, cat:'decimals', catLabel:'جمع العشرية', type:'mcq', eq:'6,4 + 0,09 + 3,51 = ?', opts:['10','9,99','10,09','9,60'], ansStr:'10', prompt:'احسب بتجميع الحدود:', hint:'اجمع أولاً 0,09 + 3,51 = 3,60.', exp:'6,40 + 3,60 = 10.' },
+      { id:9, cat:'decimals', catLabel:'جمع العشرية', type:'keypad', a:'42.70', b:'8.35', eq:'42,7 + 8,35 = ?', ans:51.05, ansStr:'51,05', prompt:'احسب المجموع بدقة:', hint:'0,70 + 0,35 = 1,05.', exp:'42 + 8 + 1,05 = 51,05.' },
+      { id:10, cat:'decimals', catLabel:'جمع العشرية', type:'keypad', a:'19.99', b:'0.01', eq:'19,99 + 0,01 = ?', ans:20, ansStr:'20', prompt:'احسب المجموع الأخير في الأعداد العشرية:', hint:'0,99 + 0,01 = 1.', exp:'19,99 + 0,01 = 20,00 = 20.' },
+
+      // === Category 2: التفكيك إلى عوامل أولية (11–20) ===
+      { id:11, cat:'factors', catLabel:'التفكيك الأولي', type:'ladder', num:12, opts:['2² × 3','2 × 3²','4 × 3','2³ × 3'], ansStr:'2² × 3', prompt:'فكّك العدد 12 إلى جذاء عوامل أولية:', hint:'12 ÷ 2 = 6، 6 ÷ 2 = 3، 3 ÷ 3 = 1.', exp:'12 = 2 × 2 × 3 = 2² × 3.' },
+      { id:12, cat:'factors', catLabel:'التفكيك الأولي', type:'ladder', num:18, opts:['2 × 3²','2² × 3','2 × 9','3³'], ansStr:'2 × 3²', prompt:'فكّك العدد 18 إلى جذاء عوامل أولية:', hint:'18 ÷ 2 = 9، ثم اقسم على 3 مرتين.', exp:'18 = 2 × 3 × 3 = 2 × 3².' },
+      { id:13, cat:'factors', catLabel:'التفكيك الأولي', type:'ladder', num:24, opts:['2³ × 3','2² × 3²','8 × 3','2 × 3³'], ansStr:'2³ × 3', prompt:'فكّك العدد 24 إلى جذاء عوامل أولية:', hint:'24 = 8 × 3 = 2³ × 3.', exp:'24 = 2 × 2 × 2 × 3 = 2³ × 3.' },
+      { id:14, cat:'factors', catLabel:'التفكيك الأولي', type:'ladder', num:30, opts:['2 × 3 × 5','2² × 3 × 5','6 × 5','2 × 15'], ansStr:'2 × 3 × 5', prompt:'فكّك العدد 30 إلى جذاء عوامل أولية:', hint:'30 ÷ 2 = 15، 15 ÷ 3 = 5، 5 ÷ 5 = 1.', exp:'30 = 2 × 3 × 5.' },
+      { id:15, cat:'factors', catLabel:'التفكيك الأولي', type:'ladder', num:36, opts:['2² × 3²','2³ × 3','4 × 9','2 × 3³'], ansStr:'2² × 3²', prompt:'فكّك العدد 36 إلى جذاء عوامل أولية:', hint:'36 = 4 × 9.', exp:'36 = 2² × 3².' },
+      { id:16, cat:'factors', catLabel:'التفكيك الأولي', type:'ladder', num:45, opts:['3² × 5','3 × 5²','9 × 5','2 × 3² × 5'], ansStr:'3² × 5', prompt:'فكّك العدد 45 إلى جذاء عوامل أولية:', hint:'45 لا يقبل القسمة على 2، ابدأ بـ 3.', exp:'45 = 3 × 3 × 5 = 3² × 5.' },
+      { id:17, cat:'factors', catLabel:'التفكيك الأولي', type:'ladder', num:50, opts:['2 × 5²','2² × 5','2 × 25','5³'], ansStr:'2 × 5²', prompt:'فكّك العدد 50 إلى جذاء عوامل أولية:', hint:'50 ÷ 2 = 25، و 25 = 5².', exp:'50 = 2 × 5².' },
+      { id:18, cat:'factors', catLabel:'التفكيك الأولي', type:'ladder', num:60, opts:['2² × 3 × 5','2³ × 3 × 5','4 × 15','2 × 3² × 5'], ansStr:'2² × 3 × 5', prompt:'فكّك العدد 60 إلى جذاء عوامل أولية:', hint:'60 = 4 × 15 = 2² × 3 × 5.', exp:'60 = 2² × 3 × 5.' },
+      { id:19, cat:'factors', catLabel:'التفكيك الأولي', type:'ladder', num:72, opts:['2³ × 3²','2² × 3³','8 × 9','2⁴ × 3'], ansStr:'2³ × 3²', prompt:'فكّك العدد 72 إلى جذاء عوامل أولية:', hint:'72 = 8 × 9.', exp:'72 = 2³ × 3².' },
+      { id:20, cat:'factors', catLabel:'التفكيك الأولي', type:'ladder', num:84, opts:['2² × 3 × 7','2 × 3² × 7','4 × 21','2³ × 7'], ansStr:'2² × 3 × 7', prompt:'فكّك العدد 84 إلى جذاء عوامل أولية:', hint:'84 = 4 × 21.', exp:'84 = 2² × 3 × 7.' },
+
+      // === Category 3: التناظر المحوري (21–30) ===
+      { id:21, cat:'symmetry', catLabel:'التناظر المحوري', type:'mcq', svg:()=>svgSymmetryAxis('segment','5 cm','?'), opts:['5 cm','10 cm','2,5 cm','لا يمكن معرفته'], ansStr:'5 cm', prompt:'إذا كان AB = 5 cm و [A\'B\'] مناظرة [AB] بالنسبة لـ (Δ)، فما طول A\'B\'؟', hint:'التناظر المحوري يحافظ على البعد (الأطوال).', exp:'بما أن التناظر المحوري يحافظ على البعد فإن A\'B\' = AB = 5 cm.' },
+      { id:22, cat:'symmetry', catLabel:'التناظر المحوري', type:'mcq', svg:()=>svgSymmetryAxis('point-grid','M','M\'','المستقيم (Δ) عمودي في المنتصف'), opts:['65°','115°','25°','90°'], ansStr:'65°', prompt:'إذا كان قيس زاوية يساوي 65°، فما قيس مناظرتها بالتناظر المحوري؟', hint:'التناظر المحوري يحافظ على أقيسة الزوايا.', exp:'مناظرة الزاوية التي تقيس 65° تقيس أيضاً 65°.' },
+      { id:23, cat:'symmetry', catLabel:'التناظر المحوري', type:'mcq', svg:()=>svgSymmetryAxis('point-grid','M','M\'','ما هو (Δ) بالنسبة للقطعة [MM\']؟'), opts:['الموسط العمودي','الوتر','القطر','مماس'], ansStr:'الموسط العمودي', prompt:'إذا كانت M\' مناظرة M بالنسبة للمستقيم (Δ)، فإن (Δ) هو:', hint:'يكون (Δ) عمودياً على [MM\'] في منتصفها.', exp:'المستقيم (Δ) هو الموسط العمودي للقطعة [MM\'].' },
+      { id:24, cat:'symmetry', catLabel:'التناظر المحوري', type:'mcq', svg:()=>svgSymmetryAxis('point-grid','A∈(Δ)','A\'=?'), opts:['النقطة A نفسها','نقطة خارج المحور','لا توجد مناظرة','المنتصف'], ansStr:'النقطة A نفسها', prompt:'إذا كانت النقطة A تنتمي إلى محور التناظر (Δ)، فما هي مناظرتها؟', hint:'كل نقطة على المحور ثابتة بالتناظر المحوري.', exp:'مناظرة كل نقطة من المحور (Δ) هي النقطة نفسها.' },
+      { id:25, cat:'symmetry', catLabel:'التناظر المحوري', type:'mcq', svg:()=>svgSymmetryAxis('circle','R=4 cm','R\'=?'), opts:['4 cm','8 cm','2 cm','16 cm'], ansStr:'4 cm', prompt:'دائرة شعاعها 4 cm. ما شعاع مناظرتها بالتناظر المحوري؟', hint:'التناظر يحافظ على البعد.', exp:'مناظرة الدائرة هي دائرة لها نفس الشعاع 4 cm.' },
+      { id:26, cat:'symmetry', catLabel:'التناظر المحوري', type:'mcq', svg:()=>svgSymmetryAxis('point-grid','M (3 مربعات يسار)','M\' (?)'), opts:['3 مربعات يمين المحور','3 مربعات يسار المحور','على المحور','6 مربعات يمين المحور'], ansStr:'3 مربعات يمين المحور', prompt:'تبعد النقطة M بـ 3 مربعات يسار المحور (Δ). أين تقع مناظرتها M\'؟', hint:'المسافة بين M والمحور تساوي المسافة بين M\' والمحور.', exp:'تقع M\' على نفس السطر الأفقي بـ 3 مربعات يمين المحور.' },
+      { id:27, cat:'symmetry', catLabel:'التناظر المحوري', type:'mcq', svg:()=>svgSymmetryAxis('segment','محيط = 18 cm','?'), opts:['18 cm','9 cm','36 cm','12 cm'], ansStr:'18 cm', prompt:'مضلع محيطه 18 cm. ما محيط مناظره بالتناظر المحوري؟', hint:'التناظر يحافظ على أطوال جميع الأضلاع.', exp:'محيط المناظر يساوي 18 cm.' },
+      { id:28, cat:'symmetry', catLabel:'التناظر المحوري', type:'mcq', svg:()=>svgSymmetryAxis('eq-tri','',''), opts:['3 محاور','2 محاور','1 محور','4 محاور'], ansStr:'3 محاور', prompt:'كم عدد محاور التناظر في المثلث المتساوي الأضلاع؟', hint:'كل ارتفاع/موسط يمثل محور تناظر.', exp:'للمثلث المتساوي الأضلاع 3 محاور تناظر.' },
+      { id:29, cat:'symmetry', catLabel:'التناظر المحوري', type:'mcq', svg:()=>svgSymmetryAxis('square','',''), opts:['4 محاور','2 محاور','3 محاور','1 محور'], ansStr:'4 محاور', prompt:'كم عدد محاور التناظر في المربع؟', hint:'احسب موسطي الأضلاع + القطرين.', exp:'للمربع 4 محاور تناظر.' },
+      { id:30, cat:'symmetry', catLabel:'التناظر المحوري', type:'mcq', svg:()=>svgSymmetryAxis('rect','',''), opts:['2 محاور','4 محاور','1 محور','3 محاور'], ansStr:'2 محاور', prompt:'كم عدد محاور التناظر في المستطيل (غير المربع)؟', hint:'القطران ليسا محوري تناظر في المستطيل العادي.', exp:'للمستطيل محورا تناظر فقط (2 محاور).' },
+
+      // === Category 4: زوايا المثلث (31–40) ===
+      { id:31, cat:'triangles', catLabel:'زوايا المثلث', type:'mcq', svg:()=>svgTriangle('50°','60°','?'), opts:['70°','60°','80°','50°'], ansStr:'70°', prompt:'احسب قيس الزاوية المجهولة في المثلث:', hint:'180° − (50° + 60°).', exp:'180° − 110° = 70°.' },
+      { id:32, cat:'triangles', catLabel:'زوايا المثلث', type:'mcq', svg:()=>svgTriangle('35°','90°','?',true), opts:['55°','65°','45°','50°'], ansStr:'55°', prompt:'مثلث قائم إحدى زاويتيه الحادتين 35°. ما قيس الأخرى؟', hint:'في المثلث القائم، مجموع الزاويتين الحادتين 90°.', exp:'90° − 35° = 55°.' },
+      { id:33, cat:'triangles', catLabel:'زوايا المثلث', type:'mcq', svg:()=>svgTriangle('40°','?','?'), opts:['70°','60°','80°','50°'], ansStr:'70°', prompt:'مثلث متساوي الساقين زاوية رأسه 40°. ما قيس كل زاوية من زاويتي القاعدة؟', hint:'(180° − 40°) ÷ 2.', exp:'140° ÷ 2 = 70°.' },
+      { id:34, cat:'triangles', catLabel:'زوايا المثلث', type:'mcq', svg:()=>svgTriangle('?','50°','50°'), opts:['80°','70°','60°','100°'], ansStr:'80°', prompt:'مثلث متساوي الساقين، قيس كل زاوية قاعدة 50°. ما قيس زاوية الرأس؟', hint:'180° − (50° + 50°).', exp:'180° − 100° = 80°.' },
+      { id:35, cat:'triangles', catLabel:'زوايا المثلث', type:'mcq', svg:()=>svgTriangle('60°','60°','?'), opts:['60°','90°','45°','50°'], ansStr:'60°', prompt:'ما قيس كل زاوية في مثلث متساوي الأضلاع؟', hint:'180° ÷ 3.', exp:'كل زاوية في المثلث المتساوي الأضلاع تقيس 60°.' },
+      { id:36, cat:'triangles', catLabel:'زوايا المثلث', type:'mcq', svg:()=>svgTriangle('110°','25°','?'), opts:['45°','55°','35°','40°'], ansStr:'45°', prompt:'مثلث منفرج الزاوية زاويتاه 110° و 25°. احسب الزاوية الثالثة:', hint:'180° − (110° + 25°).', exp:'180° − 135° = 45°.' },
+      { id:37, cat:'triangles', catLabel:'زوايا المثلث', type:'mcq', svg:()=>svgTriangle('?','90°','?',true), opts:['45°','60°','30°','50°'], ansStr:'45°', prompt:'مثلث قائم ومتساوي الساقين. ما قيس كل زاوية حادة فيه؟', hint:'90° ÷ 2.', exp:'كل زاوية حادة تقيس 45°.' },
+      { id:38, cat:'triangles', catLabel:'زوايا المثلث', type:'mcq', svg:()=>svgTriangle('80°','45°','?'), opts:['55°','65°','45°','60°'], ansStr:'55°', prompt:'احسب قيس الزاوية المجهولة:', hint:'180° − (80° + 45°).', exp:'180° − 125° = 55°.' },
+      { id:39, cat:'triangles', catLabel:'زوايا المثلث', type:'mcq', svg:()=>svgTriangle('62°','90°','?',true), opts:['28°','38°','32°','18°'], ansStr:'28°', prompt:'مثلث قائم إحدى زاويتيه 62°. ما قيس الزاوية الحادة الأخرى؟', hint:'90° − 62°.', exp:'90° − 62° = 28°.' },
+      { id:40, cat:'triangles', catLabel:'زوايا المثلث', type:'mcq', svg:()=>svgTriangle('?','30°','30°'), opts:['120°','110°','130°','100°'], ansStr:'120°', prompt:'مثلث زاويتاه 30° و 30°. ما قيس الزاوية الثالثة؟', hint:'180° − 60°.', exp:'180° − (30° + 30°) = 120°.' },
+
+      // === Category 5: الزاويتان المتتامتان والمتكاملتان (41–50) ===
+      { id:41, cat:'angles', catLabel:'المتتامتان والمتكاملتان', type:'mcq', svg:()=>svgAnglePair('comp','30°','?'), opts:['60°','150°','70°','50°'], ansStr:'60°', prompt:'ما هي متممة الزاوية التي تقيس 30°؟', hint:'الزاويتان المتتامتان مجموعهما 90°.', exp:'90° − 30° = 60°.' },
+      { id:42, cat:'angles', catLabel:'المتتامتان والمتكاملتان', type:'mcq', svg:()=>svgAnglePair('comp','45°','?'), opts:['45°','135°','55°','90°'], ansStr:'45°', prompt:'ما هي متممة الزاوية التي تقيس 45°؟', hint:'90° − 45°.', exp:'90° − 45° = 45°.' },
+      { id:43, cat:'angles', catLabel:'المتتامتان والمتكاملتان', type:'mcq', svg:()=>svgAnglePair('comp','18°','?'), opts:['72°','82°','62°','162°'], ansStr:'72°', prompt:'ما هي متممة الزاوية التي تقيس 18°؟', hint:'90° − 18°.', exp:'90° − 18° = 72°.' },
+      { id:44, cat:'angles', catLabel:'المتتامتان والمتكاملتان', type:'mcq', svg:()=>svgAnglePair('supp','120°','?'), opts:['60°','50°','70°','80°'], ansStr:'60°', prompt:'ما هي مكملة الزاوية التي تقيس 120°؟', hint:'الزاويتان المتكاملتان مجموعهما 180°.', exp:'180° − 120° = 60°.' },
+      { id:45, cat:'angles', catLabel:'المتتامتان والمتكاملتان', type:'mcq', svg:()=>svgAnglePair('supp','75°','?'), opts:['105°','115°','15°','95°'], ansStr:'105°', prompt:'ما هي مكملة الزاوية التي تقيس 75°؟', hint:'180° − 75°.', exp:'180° − 75° = 105°.' },
+      { id:46, cat:'angles', catLabel:'المتتامتان والمتكاملتان', type:'mcq', svg:()=>svgAnglePair('supp','90°','?'), opts:['90°','0°','180°','45°'], ansStr:'90°', prompt:'ما هي مكملة الزاوية القائمة (90°)؟', hint:'180° − 90°.', exp:'180° − 90° = 90°.' },
+      { id:47, cat:'angles', catLabel:'المتتامتان والمتكاملتان', type:'mcq', svg:()=>svgAnglePair('comp','35°','55°'), opts:['متتامتان','متكاملتان','ليستا متتامتين ولا متكاملتين'], ansStr:'متتامتان', prompt:'الزاويتان 35° و 55° هما زاويتان:', hint:'احسب المجموع: 35° + 55°.', exp:'35° + 55° = 90°، إذن هما زاويتان متتامتان.' },
+      { id:48, cat:'angles', catLabel:'المتتامتان والمتكاملتان', type:'mcq', svg:()=>svgAnglePair('supp','110°','70°'), opts:['متكاملتان','متتامتان','ليستا متتامتين ولا متكاملتين'], ansStr:'متكاملتان', prompt:'الزاويتان 110° و 70° هما زاويتان:', hint:'احسب المجموع: 110° + 70°.', exp:'110° + 70° = 180°، إذن هما زاويتان متكاملتان.' },
+      { id:49, cat:'angles', catLabel:'المتتامتان والمتكاملتان', type:'mcq', svg:()=>svgAnglePair('comp','63°','?'), opts:['27°','37°','117°','17°'], ansStr:'27°', prompt:'ما هي متممة الزاوية التي تقيس 63°؟', hint:'90° − 63°.', exp:'90° − 63° = 27°.' },
+      { id:50, cat:'angles', catLabel:'المتتامتان والمتكاملتان', type:'mcq', svg:()=>svgAnglePair('supp','138°','?'), opts:['42°','52°','32°','48°'], ansStr:'42°', prompt:'ما هي مكملة الزاوية التي تقيس 138°؟', hint:'180° − 138°.', exp:'180° − 138° = 42°.' }
+    ];
+
+    const BADGES = [
+      { id:'b_dec', icon:'🧮', name:'بطل العشرية', desc:'إنجاز تمارين العشرية الـ 10', check: s => EXERCISES.filter(e=>e.cat==='decimals').every(e=>s.status[e.id]==='correct') },
+      { id:'b_fac', icon:'🔬', name:'خبير العوامل', desc:'إنجاز تمارين التفكيك الـ 10', check: s => EXERCISES.filter(e=>e.cat==='factors').every(e=>s.status[e.id]==='correct') },
+      { id:'b_sym', icon:'🪞', name:'فنان التناظر', desc:'إنجاز تمارين التناظر الـ 10', check: s => EXERCISES.filter(e=>e.cat==='symmetry').every(e=>s.status[e.id]==='correct') },
+      { id:'b_ang', icon:'📐', name:'مهندس الزوايا', desc:'إنجاز زوايا المثلث والمتتامة/المتكاملة (20)', check: s => EXERCISES.filter(e=>e.cat==='triangles'||e.cat==='angles').every(e=>s.status[e.id]==='correct') },
+      { id:'b_all', icon:'🌟', name:'نجم الريان 50/50', desc:'إكمال جميع الـ 50 تحدياً', check: s => EXERCISES.every(e=>s.status[e.id]==='correct') }
+    ];
+
+    // =========================================================================
+    // 3. STATE, SOUND & CONFETTI
+    // =========================================================================
+    const STORE_KEY = 'alrayyan_50_7eme_state_v1';
+    let state = {
+      mode: 'practice',
+      timerEnabled: false,
+      dark: false,
+      muted: false,
+      filter: 'all',
+      xp: 0,
+      streak: 0,
+      lives: 3,
+      studentName: '',
+      status: {}, // id -> 'correct' | 'wrong'
+      currentIdx: 0,
+      timerSec: 0
+    };
+
+    let keypadVal = '';
+    let ladderRem = 1;
+    let ladderSteps = [];
+    let timerHandle = null;
+    let audioCtx = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function playSound(kind) {
+      if (state.muted) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const beep = (f, t, d, type='sine', v=0.12) => {
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = type; o.frequency.setValueAtTime(f, now + t);
+          g.gain.setValueAtTime(v, now + t); g.gain.exponentialRampToValueAtTime(0.001, now + t + d);
+          o.connect(g); g.connect(audioCtx.destination); o.start(now + t); o.stop(now + t + d + 0.01);
+        };
+        if (kind === 'click') beep(540, 0, 0.06, 'triangle', 0.08);
+        else if (kind === 'correct') { beep(523, 0, 0.12); beep(659, 0.09, 0.2); }
+        else if (kind === 'wrong') { beep(200, 0, 0.15, 'sawtooth', 0.08); beep(150, 0.1, 0.18, 'sawtooth', 0.08); }
+        else if (kind === 'fanfare') [523,659,784,1046].forEach((f,i)=>beep(f,i*0.1,0.35,'triangle',0.14));
+      } catch (e) {}
+    }
+
+    const cCanvas = document.getElementById('confettiCanvas');
+    const cCtx = cCanvas.getContext('2d');
+    let confetti = [], cAnim = null;
+    function resizeC(){ cCanvas.width = innerWidth; cCanvas.height = innerHeight; }
+    window.addEventListener('resize', resizeC); resizeC();
+    function launchConfetti(n = 60) {
+      const cols = ['#4f46e5','#10b981','#f59e0b','#ec4899','#06b6d4'];
+      for (let i=0; i<n; i++) confetti.push({ x:Math.random()*cCanvas.width, y:-15-Math.random()*90, w:7+Math.random()*5, h:10+Math.random()*6, vx:(Math.random()-0.5)*5, vy:3+Math.random()*4, r:Math.random()*3, vr:(Math.random()-0.5)*0.2, c:cols[i%cols.length] });
+      if (!cAnim) stepConfetti();
+    }
+    function stepConfetti() {
+      cCtx.clearRect(0,0,cCanvas.width,cCanvas.height);
+      confetti.forEach(p => { p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; cCtx.save(); cCtx.translate(p.x,p.y); cCtx.rotate(p.r); cCtx.fillStyle=p.c; cCtx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cCtx.restore(); });
+      confetti = confetti.filter(p => p.y < cCanvas.height + 30);
+      cAnim = confetti.length ? requestAnimationFrame(stepConfetti) : null;
+    }
+
+    // =========================================================================
+    // 4. UI UPDATES & NAVIGATION
+    // =========================================================================
+    function applyTheme() {
+      document.body.classList.toggle('dark', !!state.dark);
+      document.getElementById('themeBtn').textContent = state.dark ? '☀️' : '🌙';
+    }
+    function toggleTheme() { state.dark = !state.dark; applyTheme(); saveState(); }
+    function toggleMute() { state.muted = !state.muted; document.getElementById('muteBtn').textContent = state.muted ? '🔇' : '🔊'; saveState(); }
+
+    function setMode(m) {
+      state.mode = m;
+      if (m === 'challenge') state.lives = 3;
+      saveState();
+      updateHUD();
+      renderHome();
+    }
+
+    function updateHUD() {
+      const doneCount = Object.values(state.status).filter(v => v === 'correct').length;
+      document.getElementById('hudXp').textContent = state.xp;
+      document.getElementById('hudStreak').textContent = state.streak;
+      document.getElementById('hudProgress').textContent = `${doneCount} / 50`;
+      document.getElementById('progressBarFill').style.width = `${(doneCount / 50) * 100}%`;
+      document.getElementById('muteBtn').textContent = state.muted ? '🔇' : '🔊';
+      const lw = document.getElementById('hudLivesWrap');
+      lw.classList.toggle('hidden', state.mode !== 'challenge');
+      document.getElementById('hudLives').textContent = '❤️'.repeat(Math.max(0, state.lives)) + '🖤'.repeat(Math.max(0, 3 - state.lives));
+
+      const unlocked = BADGES.filter(b => b.check(state)).length;
+      document.getElementById('badgeCountTop').textContent = `${unlocked}/${BADGES.length}`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (state.mode !== 'challenge' || !state.timerEnabled) return;
+      document.getElementById('hudTimerWrap').classList.remove('hidden');
+      timerHandle = setInterval(() => {
+        state.timerSec++;
+        const m = String(Math.floor(state.timerSec/60)).padStart(2,'0');
+        const s = String(state.timerSec%60).padStart(2,'0');
+        document.getElementById('hudTimer').textContent = `${m}:${s}`;
+      }, 1000);
+    }
+    function stopTimer() {
+      if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+      document.getElementById('hudTimerWrap').classList.add('hidden');
+    }
+
+    function goHome() {
+      stopTimer();
+      document.getElementById('playerView').classList.add('hidden');
+      document.getElementById('homeView').classList.remove('hidden');
+      renderHome();
+      updateHUD();
+    }
+
+    function renderHome() {
+      document.getElementById('modePracticeBtn').className = state.mode === 'practice' ? 'btn btn-success' : 'btn';
+      document.getElementById('modeChallengeBtn').className = state.mode === 'challenge' ? 'btn btn-warn' : 'btn';
+      document.getElementById('timerToggle').checked = !!state.timerEnabled;
+
+      document.getElementById('filterTabs').innerHTML = CATEGORIES.map(c => `
+        <button type="button" class="tab-btn ${state.filter===c.id?'active':''}" onclick="state.filter='${c.id}'; saveState(); renderHome();">${c.label}</button>
+      `).join('');
+
+      const list = EXERCISES.filter(e => state.filter === 'all' || e.cat === state.filter);
+      document.getElementById('exercisesGrid').innerHTML = list.map(e => {
+        const st = state.status[e.id];
+        const cls = st === 'correct' ? 'done' : st === 'wrong' ? 'wrong' : '';
+        const icon = st === 'correct' ? '✅' : st === 'wrong' ? '❌' : '○';
+        return `<button type="button" class="ex-tile ${cls}" onclick="openExercise(${e.id - 1})">
+          <div class="ex-tile-top"><span>تحدي #${e.id}</span><span>${icon}</span></div>
+          <div class="ex-tile-cat">${e.catLabel}</div>
+        </button>`;
+      }).join('');
+    }
+
+    function openExercise(idx) {
+      state.currentIdx = idx;
+      if (state.mode === 'challenge' && state.lives <= 0) state.lives = 3;
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('playerView').classList.remove('hidden');
+      if (state.mode === 'challenge' && state.timerEnabled && !timerHandle) startTimer();
+      renderPlayer();
+    }
+
+    function navigate(delta) {
+      const n = state.currentIdx + delta;
+      if (n >= 0 && n < EXERCISES.length) { state.currentIdx = n; renderPlayer(); }
+      else if (n >= EXERCISES.length) openCertificate();
+    }
+
+    // =========================================================================
+    // 5. EXERCISE PLAYER RENDERERS
+    // =========================================================================
+    function renderPlayer() {
+      const ex = EXERCISES[state.currentIdx];
+      document.getElementById('playerNumPill').textContent = `تمرين ${ex.id} / 50`;
+      document.getElementById('playerCatPill').textContent = ex.catLabel;
+      document.getElementById('prevBtn').disabled = state.currentIdx === 0;
+      document.getElementById('nextBtn').textContent = state.currentIdx === 49 ? 'الشهادة 🏆' : 'التالي ←';
+      document.getElementById('feedbackBanner').className = 'hidden';
+      document.getElementById('hintBanner').className = 'hidden';
+
+      const card = document.getElementById('workspaceCard');
+      card.classList.remove('anim-pop', 'anim-shake'); void card.offsetWidth; card.classList.add('anim-pop');
+
+      if (ex.type === 'keypad') {
+        keypadVal = '';
+        const [aI, aD='00'] = ex.a.split('.');
+        const [bI, bD='00'] = ex.b.split('.');
+        const keys = ['7','8','9','4','5','6','1','2','3',',','0','⌫'];
+        card.innerHTML = `
+          <div class="prompt-text">${ex.prompt}</div>
+          <div class="equation-box math-ltr">${ex.eq}</div>
+          <div class="split-grid">
+            <div class="align-box">
+              <div style="font-size:12px; font-weight:800; color:var(--text-muted); margin-bottom:8px;">محاذاة الفاصلة العشرية</div>
+              <table class="align-table math-ltr">
+                <tr><td></td><td>${aI}</td><td class="align-comma">,</td><td>${aD}</td></tr>
+                <tr><td style="color:var(--success)">+</td><td>${bI}</td><td class="align-comma">,</td><td>${bD}</td></tr>
+                <tr class="align-line"><td colspan="4"></td></tr>
+              </table>
+            </div>
+            <div>
+              <div class="keypad-display math-ltr" id="kpDisp">?</div>
+              <div class="keypad-grid">
+                ${keys.map(k => `<button type="button" class="key-btn ${k==='⌫'?'key-del':k===','?'key-comma':''}" onclick="tapKey('${k}')">${k}</button>`).join('')}
+              </div>
+              <button type="button" class="btn btn-success" style="width:100%; margin-top:10px; padding:12px; font-size:16px;" onclick="checkKeypad()">✓ تحقق من الإجابة</button>
+            </div>
+          </div>`;
+      } else if (ex.type === 'mcq') {
+        card.innerHTML = `
+          <div class="prompt-text">${ex.prompt}</div>
+          ${ex.svg ? `<div class="svg-wrap">${ex.svg()}</div>` : ''}
+          ${ex.eq ? `<div class="equation-box math-ltr">${ex.eq}</div>` : ''}
+          <div class="choices-grid">
+            ${ex.opts.map(o => `<button type="button" class="choice-btn" onclick="checkMcq('${o.replace(/'/g,"\\'")}')"><span class="math-ltr">${o}</span></button>`).join('')}
+          </div>`;
+      } else if (ex.type === 'ladder') {
+        ladderRem = ex.num; ladderSteps = [];
+        renderLadder(ex);
+      }
+      updateHUD();
+    }
+
+    function tapKey(k) {
+      playSound('click');
+      if (k === '⌫') keypadVal = keypadVal.slice(0, -1);
+      else if (k === ',') { if (!keypadVal.includes(',')) keypadVal += keypadVal ? ',' : '0,'; }
+      else if (keypadVal.length < 9) keypadVal += k;
+      document.getElementById('kpDisp').textContent = keypadVal || '?';
+    }
+
+    function checkKeypad() {
+      const ex = EXERCISES[state.currentIdx];
+      const v = parseFloat(keypadVal.replace(',', '.'));
+      if (Number.isNaN(v)) return showBanner('feedbackBanner', 'banner-warn', 'الرجاء إدخال عدد أولاً.');
+      if (Math.abs(v - ex.ans) < 0.001) markResult(ex, true, `أحسنت! النتيجة الصحيحة هي <span class="math-ltr">${ex.ansStr}</span>.`);
+      else markResult(ex, false, `إجابة غير مطابقة. النتيجة الصحيحة هي <span class="math-ltr">${ex.ansStr}</span>. ${ex.exp}`);
+    }
+
+    function checkMcq(val) {
+      const ex = EXERCISES[state.currentIdx];
+      if (val === ex.ansStr) markResult(ex, true, `رائع! إجابة صحيحة. ${ex.exp}`);
+      else markResult(ex, false, `ليست دقيقة. الإجابة الصحيحة هي <span class="math-ltr">${ex.ansStr}</span>. ${ex.exp}`);
+    }
+
+    function renderLadder(ex) {
+      const primes = [2,3,5,7,11,13];
+      const rows = ladderSteps.map(r => `<div class="ladder-row"><div class="ladder-left">${r.d}</div><div class="ladder-right">${r.p}</div></div>`).join('');
+      const done = ladderRem === 1;
+      document.getElementById('workspaceCard').innerHTML = `
+        <div class="prompt-text">${ex.prompt}</div>
+        <div class="split-grid">
+          <div class="align-box">
+            <div style="font-size:12px; font-weight:800; color:var(--text-muted); margin-bottom:10px;">سلم القسمة المتتالية</div>
+            <div class="ladder-table">
+              ${rows}
+              <div class="ladder-row">
+                <div class="ladder-left" style="color:${done?'var(--success)':'var(--primary)'}">${ladderRem}</div>
+                <div class="ladder-right">${done?'✓':'?'}</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            ${done ? `
+              <div style="text-align:center; font-weight:900; color:var(--success); margin-bottom:10px;">ممتاز! اختر الكتابة الأسّية الصحيحة:</div>
+              <div class="choices-grid">
+                ${ex.opts.map(o => `<button type="button" class="choice-btn" onclick="checkMcq('${o}')"><span class="math-ltr">${o}</span></button>`).join('')}
+              </div>
+            ` : `
+              <div style="text-align:center; font-weight:800; margin-bottom:10px;">انقر على قاسم أولي للعدد <span class="math-ltr" style="color:var(--primary)">${ladderRem}</span>:</div>
+              <div class="primes-grid">
+                ${primes.map(p => `<button type="button" class="prime-btn" onclick="tryPrime(${p})">${p}</button>`).join('')}
+              </div>
+              <div id="ladMsg" style="text-align:center; color:var(--danger); font-weight:800; margin-top:8px; min-height:22px;"></div>
+            `}
+          </div>
+        </div>`;
+    }
+
+    function tryPrime(p) {
+      const ex = EXERCISES[state.currentIdx];
+      if (ladderRem % p === 0) {
+        playSound('click');
+        ladderSteps.push({ d: ladderRem, p });
+        ladderRem /= p;
+        renderLadder(ex);
+      } else {
+        playSound('wrong');
+        const m = document.getElementById('ladMsg');
+        if (m) m.textContent = `العدد ${ladderRem} لا يقبل القسمة على ${p}!`;
+      }
+    }
+
+    function markResult(ex, ok, html) {
+      const prev = state.status[ex.id];
+      state.status[ex.id] = ok ? 'correct' : 'wrong';
+      if (ok) {
+        state.streak++;
+        const bonus = (state.mode === 'challenge' && state.streak >= 3) ? 2 : 1;
+        if (prev !== 'correct') state.xp += 10 * bonus;
+        playSound('correct');
+        const done = Object.values(state.status).filter(v => v === 'correct').length;
+        if (done % 10 === 0 || done === 50) launchConfetti(80);
+        showBanner('feedbackBanner', 'banner-ok', `🎉 ${html} ${bonus>1?'🔥 (XP ×2)':''}`);
+      } else {
+        state.streak = 0;
+        if (state.mode === 'challenge') state.lives = Math.max(0, state.lives - 1);
+        playSound('wrong');
+        document.getElementById('workspaceCard').classList.add('anim-shake');
+        showBanner('feedbackBanner', 'banner-err', `⚠️ ${html}`);
+      }
+      saveState();
+      updateHUD();
+    }
+
+    function showBanner(id, cls, html) {
+      const el = document.getElementById(id);
+      el.className = `banner ${cls} anim-pop`;
+      el.innerHTML = html;
+    }
+    function showHint() {
+      showBanner('hintBanner', 'banner-warn', `💡 <strong>تلميح:</strong> ${EXERCISES[state.currentIdx].hint}`);
+    }
+    function showSolution() {
+      const ex = EXERCISES[state.currentIdx];
+      showBanner('hintBanner', 'banner-info', `📝 <strong>تفسير الحل (<span class="math-ltr">${ex.ansStr}</span>):</strong> ${ex.exp}`);
+    }
+
+    function openReminderForCurrent() {
+      openModal('remindersModal');
+      const cat = EXERCISES[state.currentIdx].cat;
+      const el = document.getElementById('rem-' + cat);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // =========================================================================
+    // 6. MODALS, BADGES, CERTIFICATE & RESET
+    // =========================================================================
+    function openModal(id) {
+      if (id === 'badgesModal') {
+        document.getElementById('badgesGrid').innerHTML = BADGES.map(b => {
+          const u = b.check(state);
+          return `<div class="badge-card ${u?'unlocked':''}">
+            <div style="font-size:34px;">${b.icon}</div>
+            <div style="font-weight:900; margin-top:4px;">${b.name}</div>
+            <div style="font-size:11.5px; color:var(--text-muted);">${b.desc}</div>
+          </div>`;
+        }).join('');
+      }
+      document.getElementById(id).classList.add('open');
+    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function openCertificate() {
+      const done = Object.values(state.status).filter(v => v === 'correct').length;
+      document.getElementById('certNameInput').value = state.studentName || '';
+      document.getElementById('certDone').textContent = `${done} / 50`;
+      document.getElementById('certXp').textContent = state.xp;
+      document.getElementById('certDate').textContent = new Date().toLocaleDateString('ar-TN');
+      if (done === 50) { playSound('fanfare'); launchConfetti(120); }
+      openModal('certModal');
+    }
+
+    function resetAll() {
+      state = { mode:'practice', timerEnabled:false, dark:state.dark, muted:state.muted, filter:'all', xp:0, streak:0, lives:3, studentName:'', status:{}, currentIdx:0, timerSec:0 };
+      saveState();
+      closeModal('resetModal');
+      goHome();
+    }
+
+    // Boot
+    loadState();
+    applyTheme();
+    updateHUD();
+    renderHome();
+  </script>
+</body>
+</html>
