@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9ème Année — Séries d'exercices | Al Rayyan Mathématiques</title>
+    <!-- Chargement de Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Polices Inter & Cairo depuis Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Configuration Tailwind pour le mode sombre via classe -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Cairo', 'sans-serif'],
+                        arabic: ['Cairo', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Styles personnalisés : fond ultra-dark obsidienne (#03050a) avec accents turquoise/cyan discrets -->
+    <style>
+        body {
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+        }
+
+        /* Fond sombre profond façon tableau de mathématiques (#03050a) */
+        html.dark body {
+            background-color: #03050a;
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(6, 182, 212, 0.11) 0%, transparent 38%),
+                radial-gradient(circle at 88% 12%, rgba(20, 184, 166, 0.10) 0%, transparent 38%),
+                radial-gradient(circle at 50% 90%, rgba(6, 182, 212, 0.06) 0%, transparent 42%),
+                linear-gradient(rgba(6, 182, 212, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(20, 184, 166, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        }
+
+        /* Fond clair lumineux */
+        html:not(.dark) body {
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(circle at 10% 15%, rgba(6, 182, 212, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 90% 10%, rgba(20, 184, 166, 0.12) 0%, transparent 40%),
+                linear-gradient(rgba(6, 182, 212, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(20, 184, 166, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        }
+
+        /* Effet flottant doux pour le logo */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .animate-float {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+
+        /* Animation au survol des cartes de série */
+        .serie-row {
+            transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .serie-row:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- ==================== EN-TÊTE COMPACT NON-STICKY ==================== -->
+    <header class="border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#03050a]/90 backdrop-blur-xl shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row items-center justify-between gap-4">
+
+            <!-- Logo géométrique SVG officiel Al Rayyan -->
+            <a href="index.html" class="flex items-center gap-3.5 group focus:outline-none">
+                <div class="animate-float shrink-0 relative">
+                    <div class="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-cyan-500 via-indigo-500 to-violet-500 opacity-40 blur-md group-hover:opacity-75 transition duration-300"></div>
+                    <svg class="relative w-14 h-14 rounded-2xl shadow-xl" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Al Rayyan Mathématiques">
+                        <defs>
+                            <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#030712"/>
+                                <stop offset="50%" stop-color="#0f172a"/>
+                                <stop offset="100%" stop-color="#1e1b4b"/>
+                            </linearGradient>
+                            <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#06b6d4"/>
+                                <stop offset="50%" stop-color="#6366f1"/>
+                                <stop offset="100%" stop-color="#a855f7"/>
+                            </linearGradient>
+                            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fde68a"/>
+                                <stop offset="50%" stop-color="#f59e0b"/>
+                                <stop offset="100%" stop-color="#ea580c"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Carré arrondi sombre avec bordure cyan-indigo-violet -->
+                        <rect x="4" y="4" width="112" height="112" rx="24" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="6"/>
+                        <!-- Triangle intérieur dégradé cyan-indigo-violet -->
+                        <polygon points="60,18 98,88 22,88" fill="rgba(6, 182, 212, 0.08)" stroke="url(#borderGrad)" stroke-width="3.5" stroke-linejoin="round"/>
+                        <line x1="60" y1="18" x2="60" y2="88" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.65"/>
+                        <!-- Symbole Pi (π) doré -->
+                        <text x="60" y="79" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="bold" fill="url(#goldGrad)" text-anchor="middle" style="filter: drop-shadow(0 2px 6px rgba(245,158,11,0.5));">π</text>
+                        <!-- Sommets lumineux -->
+                        <circle cx="60" cy="18" r="3.5" fill="#fbbf24"/>
+                        <circle cx="98" cy="88" r="3" fill="#06b6d4"/>
+                        <circle cx="22" cy="88" r="3" fill="#a855f7"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h1 class="text-lg sm:text-xl font-black tracking-tight bg-gradient-to-r from-cyan-400 via-teal-300 to-amber-300 bg-clip-text text-transparent leading-tight">
+                        Al Rayyan Mathématiques
+                    </h1>
+                    <p class="text-xs sm:text-sm font-bold font-arabic text-slate-700 dark:text-slate-300">
+                        9ème Année • <span class="text-cyan-600 dark:text-cyan-400">التاسعة أساسي</span> — Séries d'exercices
+                    </p>
+                </div>
+            </a>
+
+            <!-- Navigation & Bouton Thème -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-200/80 dark:bg-slate-900 hover:bg-slate-300 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700/80 text-xs sm:text-sm font-bold transition-all active:scale-95">
+                    <span>←</span> Accueil
+                </a>
+                <a href="9emecours.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500/10 to-teal-500/10 hover:from-cyan-500 hover:to-teal-500 text-cyan-700 dark:text-cyan-300 hover:text-white border border-cyan-500/35 text-xs sm:text-sm font-bold transition-all active:scale-95">
+                    <span>📘</span> Résumés de cours
+                </a>
+                <button id="themeToggle" type="button" aria-label="Basculer le thème" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-200/80 dark:bg-slate-900 hover:bg-slate-300 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700/80 text-xs sm:text-sm font-bold transition-all active:scale-95">
+                    <span id="themeIcon" class="text-base">☀️</span>
+                    <span id="themeLabel">Mode Clair</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== CONTENU PRINCIPAL ==================== -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+        <!-- Hero & Barre de progression -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-cyan-500/10 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300 mb-3">
+                    <span>📝</span> 9ème Année • <span class="font-arabic">التاسعة أساسي</span> — Séries d'exercices (1 à 10)
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-black tracking-tight mb-2">
+                    Liste des <span class="bg-gradient-to-r from-cyan-400 via-teal-400 to-sky-400 bg-clip-text text-transparent">Séries d'exercices</span>
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-2xl">
+                    Cliquez sur <strong>Ouvrir →</strong> pour accéder directement à chaque série (<code class="text-xs px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-800">serie9eme1.html</code> à <code class="text-xs px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-800">serie9eme10.html</code>) et cochez vos séries terminées.
+                </p>
+            </div>
+
+            <!-- Suivi de progression sauvegardé dans localStorage -->
+            <div class="w-full lg:w-80 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border border-slate-200 dark:border-cyan-500/25 rounded-2xl p-4 shadow-lg dark:shadow-black/50">
+                <div class="flex items-center justify-between text-sm font-bold mb-2">
+                    <span class="text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                        <span>🏆</span> Progression
+                    </span>
+                    <span id="progressText" class="text-cyan-600 dark:text-cyan-400">0 / 10 séries terminées (0%)</span>
+                </div>
+                <div class="w-full h-3 bg-slate-200 dark:bg-slate-900 rounded-full overflow-hidden border border-slate-300/60 dark:border-slate-800">
+                    <div id="progressBar" class="h-full w-0 bg-gradient-to-r from-cyan-500 via-teal-400 to-sky-400 rounded-full transition-all duration-500"></div>
+                </div>
+                <div class="flex items-center justify-end mt-2 text-xs text-slate-500 dark:text-slate-400">
+                    <button id="resetProgress" type="button" class="hover:text-rose-500 underline transition-colors font-medium">Réinitialiser</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barre de recherche minimale par numéro -->
+        <div class="bg-white/90 dark:bg-slate-950/80 backdrop-blur-md border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl shadow-slate-900/5 dark:shadow-black/60 mb-8">
+            <div class="relative">
+                <svg class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+                </svg>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Rechercher par numéro (ex: 1, 5, 10...)"
+                    class="w-full pl-12 pr-4 py-3 rounded-xl bg-slate-100 dark:bg-[#050811] border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 text-sm sm:text-base font-medium transition-all"
+                >
+            </div>
+        </div>
+
+        <!-- Message si aucun résultat -->
+        <div id="noResults" class="hidden text-center py-14 px-4 rounded-2xl border border-dashed border-slate-300 dark:border-slate-800 bg-white/60 dark:bg-slate-950/60">
+            <div class="text-5xl mb-3">🔍</div>
+            <h3 class="text-xl font-bold mb-1">Aucune série trouvée</h3>
+            <p class="text-slate-500 dark:text-slate-400 text-sm">Essayez un numéro entre 1 et 10.</p>
+        </div>
+
+        <!-- Grille interactive numérotée (Série 1 à Série 10) -->
+        <div id="seriesList" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Générée dynamiquement par JavaScript -->
+        </div>
+    </main>
+
+    <!-- ==================== PIED DE PAGE (FOOTER) ==================== -->
+    <footer class="border-t border-slate-200 dark:border-slate-800/80 bg-white/70 dark:bg-[#03050a]/90 backdrop-blur-md py-6 px-4 text-center text-sm text-slate-600 dark:text-slate-400 mt-auto">
+        <p class="font-medium">
+            © 2026 <strong class="bg-gradient-to-r from-cyan-400 to-amber-300 bg-clip-text text-transparent font-bold">Al Rayyan Mathématiques</strong> — Prof. Anwer |
+            <a href="index.html" class="text-teal-600 dark:text-teal-400 hover:underline font-semibold">@alrayyanmathematics</a>
+        </p>
+    </footer>
+
+    <!-- ==================== SCRIPT JAVASCRIPT ==================== -->
+    <script>
+        // Liste des 10 séries numérotées pour 9ème Année (aucun nom de chapitre ni description)
+        const SERIES_DATA = [
+            { num: 1,  code: '01', labelFr: 'Série 1',  labelAr: 'السلسلة 1',  file: 'serie9eme1.html' },
+            { num: 2,  code: '02', labelFr: 'Série 2',  labelAr: 'السلسلة 2',  file: 'serie9eme2.html' },
+            { num: 3,  code: '03', labelFr: 'Série 3',  labelAr: 'السلسلة 3',  file: 'serie9eme3.html' },
+            { num: 4,  code: '04', labelFr: 'Série 4',  labelAr: 'السلسلة 4',  file: 'serie9eme4.html' },
+            { num: 5,  code: '05', labelFr: 'Série 5',  labelAr: 'السلسلة 5',  file: 'serie9eme5.html' },
+            { num: 6,  code: '06', labelFr: 'Série 6',  labelAr: 'السلسلة 6',  file: 'serie9eme6.html' },
+            { num: 7,  code: '07', labelFr: 'Série 7',  labelAr: 'السلسلة 7',  file: 'serie9eme7.html' },
+            { num: 8,  code: '08', labelFr: 'Série 8',  labelAr: 'السلسلة 8',  file: 'serie9eme8.html' },
+            { num: 9,  code: '09', labelFr: 'Série 9',  labelAr: 'السلسلة 9',  file: 'serie9eme9.html' },
+            { num: 10, code: '10', labelFr: 'Série 10', labelAr: 'السلسلة 10', file: 'serie9eme10.html' }
+        ];
+
+        // Clé localStorage dédiée aux séries de 9ème Année
+        const STORAGE_KEY = 'alrayyan_9eme_done';
+        let completed = [];
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) completed = JSON.parse(saved);
+        } catch (e) {
+            completed = [];
+        }
+
+        // Références DOM
+        const seriesList = document.getElementById('seriesList');
+        const searchInput = document.getElementById('searchInput');
+        const noResults = document.getElementById('noResults');
+        const progressText = document.getElementById('progressText');
+        const progressBar = document.getElementById('progressBar');
+        const resetProgressBtn = document.getElementById('resetProgress');
+
+        // Met à jour la barre de progression en temps réel
+        function updateProgressUI() {
+            const total = SERIES_DATA.length;
+            const count = completed.length;
+            const pct = Math.round((count / total) * 100);
+            progressText.textContent = `${count} / ${total} séries terminées (${pct}%)`;
+            progressBar.style.width = `${pct}%`;
+        }
+
+        // Bascule l'état terminé / non terminé d'une série
+        function toggleDone(num) {
+            if (completed.includes(num)) {
+                completed = completed.filter(n => n !== num);
+            } else {
+                completed.push(num);
+            }
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(completed));
+            } catch (e) {}
+            updateProgressUI();
+            renderList();
+        }
+
+        // Affiche la grille filtrée strictement par numéro (1 à 10)
+        function renderList() {
+            const query = searchInput.value.trim().toLowerCase();
+
+            const filtered = SERIES_DATA.filter(s => {
+                return query === '' ||
+                    String(s.num).includes(query) ||
+                    s.code.includes(query);
+            });
+
+            seriesList.innerHTML = '';
+            noResults.classList.toggle('hidden', filtered.length > 0);
+
+            filtered.forEach(s => {
+                const isDone = completed.includes(s.num);
+                const row = document.createElement('div');
+                row.className = `serie-row flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-white/95 dark:bg-slate-950/90 backdrop-blur-sm border shadow-lg dark:shadow-black/50 ${
+                    isDone
+                        ? 'border-teal-400/80 shadow-teal-500/15'
+                        : 'border-slate-200 dark:border-slate-800/90 hover:border-cyan-500/70'
+                }`;
+
+                row.innerHTML = `
+                    <!-- Partie gauche : Badge numéroté + Titre court -->
+                    <div class="flex items-center gap-4 min-w-0">
+                        <div class="shrink-0 w-14 h-14 rounded-2xl bg-gradient-to-br ${
+                            isDone ? 'from-teal-400 to-cyan-600 shadow-teal-500/30' : 'from-cyan-600 via-teal-600 to-sky-700 shadow-cyan-500/20'
+                        } text-white flex items-center justify-center text-xl font-black shadow-md">
+                            ${s.code}
+                        </div>
+
+                        <div class="min-w-0">
+                            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-tight ${isDone ? 'line-through decoration-teal-500/60 opacity-85' : ''}">
+                                ${s.labelFr}
+                            </h3>
+                            <div class="flex flex-wrap items-center gap-2 mt-1">
+                                <span class="text-xs font-bold font-arabic text-cyan-600 dark:text-cyan-400">${s.labelAr}</span>
+                                <code class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800">
+                                    ${s.file}
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Partie droite : Checkbox + Bouton Ouvrir -->
+                    <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+                        <label class="flex items-center gap-2 px-3 py-2 rounded-xl cursor-pointer select-none border text-xs font-bold transition-all ${
+                            isDone
+                                ? 'bg-teal-500/20 border-teal-500/50 text-teal-700 dark:text-teal-300'
+                                : 'bg-slate-100 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-cyan-500/60'
+                        }">
+                            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleDone(${s.num})" class="w-4 h-4 accent-teal-500 rounded cursor-pointer">
+                            <span>${isDone ? 'Terminée ✓' : 'Terminée'}</span>
+                        </label>
+
+                        <a href="${s.file}" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-500 hover:from-cyan-500 hover:to-teal-400 text-white text-xs sm:text-sm font-bold shadow-md shadow-cyan-500/20 transition-all active:scale-95 whitespace-nowrap">
+                            Ouvrir <span>→</span>
+                        </a>
+                    </div>
+                `;
+                seriesList.appendChild(row);
+            });
+        }
+
+        searchInput.addEventListener('input', renderList);
+
+        resetProgressBtn.addEventListener('click', () => {
+            completed = [];
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (e) {}
+            updateProgressUI();
+            renderList();
+        });
+
+        // Mode Sombre / Clair
+        const htmlEl = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeLabel = document.getElementById('themeLabel');
+
+        function updateThemeButton() {
+            const isDark = htmlEl.classList.contains('dark');
+            themeIcon.textContent = isDark ? '☀️' : '🌙';
+            themeLabel.textContent = isDark ? 'Mode Clair' : 'Mode Sombre';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            updateThemeButton();
+        });
+
+        // Initialisation
+        updateThemeButton();
+        updateProgressUI();
+        renderList();
+    </script>
+</body>
+</html>
