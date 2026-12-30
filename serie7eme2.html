@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al Rayyan — 50 تمرينا في الرياضيات للسنة السابعة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B2A4A;
+    --paper:#FFF8EC;
+    --teal:#0FA3A3;
+    --coral:#FF6B5B;
+    --sun:#FFC93C;
+    --violet:#7B5CE0;
+    --leaf:#3DBE6B;
+    --muted:#6B7A99;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Cairo',system-ui,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.7;
+    min-height:100vh;
+    background-image:
+      radial-gradient(circle at 10% 0%, rgba(255,201,60,.35) 0, transparent 30%),
+      radial-gradient(circle at 100% 20%, rgba(15,163,163,.25) 0, transparent 32%),
+      radial-gradient(circle at 50% 100%, rgba(255,107,91,.22) 0, transparent 35%);
+    background-attachment:fixed;
+  }
+  a{color:inherit}
+  .wrap{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+
+  /* Header */
+  header{text-align:center;padding:18px 0 10px}
+  .brand{
+    display:inline-block;
+    text-decoration:none;
+    font-weight:900;
+    font-size:clamp(44px,9vw,76px);
+    line-height:1.1;
+    padding:0 6px;
+    background:linear-gradient(90deg,var(--coral),var(--sun),var(--leaf),var(--teal),var(--violet));
+    background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shine 6s linear infinite;
+    transition:transform .3s;
+  }
+  .brand:hover{transform:scale(1.04) rotate(-1deg)}
+  @keyframes shine{to{background-position:200% center}}
+  .subtitle{font-weight:600;color:var(--muted);margin-top:6px;font-size:18px}
+  .level{
+    display:inline-block;margin-top:12px;
+    background:var(--ink);color:var(--paper);
+    padding:6px 18px;border-radius:999px;font-weight:700;font-size:15px;
+  }
+
+  /* Progress */
+  .panel{
+    background:#fff;border-radius:var(--radius);
+    padding:18px 22px;margin:22px 0;
+    box-shadow:0 8px 0 var(--ink);
+    border:3px solid var(--ink);
+  }
+  .score-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  .score{font-weight:800;font-size:20px}
+  .score span{color:var(--teal)}
+  .bar{height:14px;background:#eee4d0;border-radius:999px;overflow:hidden;margin-top:12px;border:2px solid var(--ink)}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--leaf));transition:width .5s ease}
+  .btn{
+    font-family:inherit;font-weight:800;font-size:15px;
+    border:3px solid var(--ink);background:#fff;color:var(--ink);
+    padding:8px 16px;border-radius:14px;cursor:pointer;
+    box-shadow:0 4px 0 var(--ink);
+    transition:transform .1s, box-shadow .1s;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+  .btn:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+  .btn.primary{background:var(--teal);color:#fff}
+  .btn.ghost{background:transparent;box-shadow:none;border-style:dashed}
+  .btn.ghost:active{transform:none}
+
+  /* Tabs */
+  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .tab{
+    font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;
+    padding:8px 14px;border-radius:999px;border:2px solid var(--ink);
+    background:#fff;color:var(--ink);transition:background .2s,color .2s;
+  }
+  .tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+  .tab:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+
+  /* Cards */
+  .list{display:grid;gap:16px}
+  .card{
+    background:#fff;border-radius:var(--radius);
+    padding:18px 20px 16px;
+    border:3px solid var(--ink);
+    position:relative;overflow:hidden;
+    transition:opacity .3s;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0 auto 0 0;width:10px;background:var(--c,var(--teal));
+  }
+  .card.done{background:#EFFBF3}
+  .card.done::after{
+    content:"✓";position:absolute;left:14px;top:12px;
+    width:34px;height:34px;border-radius:50%;background:var(--leaf);color:#fff;
+    display:grid;place-items:center;font-weight:900;font-size:20px;
+    animation:pop .4s cubic-bezier(.3,1.6,.5,1);
+  }
+  @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+  .card.hidden{display:none}
+  .head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .num{
+    font-weight:900;font-size:15px;color:#fff;background:var(--c,var(--teal));
+    border-radius:12px;padding:2px 12px;
+  }
+  .tag{font-size:13px;font-weight:700;color:var(--muted)}
+  .q{font-size:18px;font-weight:700;margin-bottom:12px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:800;color:var(--ink)}
+
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  input[type=text]{
+    font-family:inherit;font-size:18px;font-weight:700;
+    width:min(260px,100%);padding:10px 14px;border-radius:14px;
+    border:3px solid var(--ink);background:var(--paper);color:var(--ink);
+    direction:ltr;text-align:center;
+  }
+  input[type=text]:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(15,163,163,.25)}
+  input.bad{border-color:var(--coral);animation:shake .35s}
+  input.good{border-color:var(--leaf);background:#EFFBF3}
+  @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+  .symbols{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .sym{
+    font-family:inherit;font-weight:800;font-size:18px;min-width:44px;
+    padding:4px 10px;border-radius:12px;cursor:pointer;
+    border:2px solid var(--ink);background:var(--paper);color:var(--ink);
+  }
+  .sym:hover{background:#FFF3C4}
+  .sym:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+  .msg{font-weight:700;font-size:15px;min-height:24px;margin-top:8px}
+  .msg.ok{color:var(--leaf)}
+  .msg.no{color:var(--coral)}
+  .hint{display:none;margin-top:8px;padding:10px 14px;background:#FFF3C4;border-radius:14px;font-size:15px;border:2px dashed var(--ink)}
+  .hint.show{display:block}
+  .answer{display:none;margin-top:8px;font-size:15px;color:var(--violet);font-weight:700}
+  .answer.show{display:block}
+
+  .finish{
+    display:none;text-align:center;padding:28px 20px;
+    background:var(--sun);border-radius:var(--radius);border:3px solid var(--ink);
+    box-shadow:0 8px 0 var(--ink);margin-top:24px;
+  }
+  .finish.show{display:block;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+  .finish h2{font-size:28px;font-weight:900}
+  .finish p{font-weight:600;margin-top:4px}
+
+  footer{text-align:center;color:var(--muted);font-size:14px;margin-top:40px}
+
+  @media (max-width:560px){
+    .q{font-size:17px}
+    .wrap{padding:16px 12px 48px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <a class="brand" href="index.html">Al Rayyan</a>
+    <p class="subtitle">56 تمرينا تفاعليا في الرياضيات</p>
+    <span class="level">السنة السابعة من التعليم الأساسي</span>
+  </header>
+
+  <section class="panel" aria-label="تقدم التمارين">
+    <div class="score-row">
+      <div class="score">النقاط: <span id="score">0</span> / 56</div>
+      <button class="btn ghost" id="resetBtn" type="button">إعادة البدء</button>
+    </div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="56" aria-valuenow="0" aria-label="نسبة الإنجاز"><i id="bar"></i></div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="مواضيع التمارين">
+    <button class="tab" role="tab" data-topic="all" aria-selected="true" type="button">الكل</button>
+    <button class="tab" role="tab" data-topic="f" aria-selected="false" type="button">التحليل إلى عوامل أولية</button>
+    <button class="tab" role="tab" data-topic="p" aria-selected="false" type="button">PGCD</button>
+    <button class="tab" role="tab" data-topic="m" aria-selected="false" type="button">PPCM</button>
+    <button class="tab" role="tab" data-topic="d" aria-selected="false" type="button">الأعداد العشرية</button>
+    <button class="tab" role="tab" data-topic="s" aria-selected="false" type="button">التناظر المحوري</button>
+  </div>
+
+  <main class="list" id="list"></main>
+
+  <div class="finish" id="finish" role="status">
+    <h2>برافو يا بطل! 🎉</h2>
+    <p>أكملت كل التمارين الستة والخمسين. واصل التدرب وراجع الأخطاء.</p>
+  </div>
+
+  <footer>Al Rayyan · تمارين الرياضيات · السنة السابعة</footer>
+</div>
+
+<script>
+/* ---------- المواضيع والألوان ---------- */
+const TOPICS = {
+  f: {name:'التحليل إلى عوامل أولية', color:'#7B5CE0', hint:'ابدأ بالقسمة على أصغر عدد أولي: 2 ثم 3 ثم 5 ثم 7 وهكذا، واكتب النتيجة بالأسس عند الحاجة.'},
+  p: {name:'PGCD', color:'#0FA3A3', hint:'حلّل كل عدد إلى عوامل أولية، ثم خذ العوامل المشتركة فقط بأصغر أس.'},
+  m: {name:'PPCM', color:'#FF6B5B', hint:'حلّل كل عدد إلى عوامل أولية، ثم خذ كل العوامل بأكبر أس.'},
+  d: {name:'الأعداد العشرية', color:'#F5A300', hint:'ضع الفاصلات تحت بعضها، ثم أكمل الخانات الفارغة بالأصفار واجمع.'},
+  s: {name:'التناظر المحوري', color:'#3DBE6B', hint:'فكّر في المستقيمات التي تقسم الشكل إلى جزأين متطابقين تماما.'}
+};
+
+/* ---------- التمارين الخمسون ---------- */
+const Q = [
+  /* التحليل إلى عوامل أولية */
+  {t:'f', q:'حلّل العدد 60 إلى جداء عوامل أولية', a:'2^2×3×5'},
+  {t:'f', q:'حلّل العدد 84 إلى جداء عوامل أولية', a:'2^2×3×7'},
+  {t:'f', q:'حلّل العدد 90 إلى جداء عوامل أولية', a:'2×3^2×5'},
+  {t:'f', q:'حلّل العدد 120 إلى جداء عوامل أولية', a:'2^3×3×5'},
+  {t:'f', q:'حلّل العدد 150 إلى جداء عوامل أولية', a:'2×3×5^2'},
+  {t:'f', q:'حلّل العدد 225 إلى جداء عوامل أولية', a:'3^2×5^2'},
+  {t:'f', q:'حلّل العدد 144 إلى جداء عوامل أولية', a:'2^4×3^2'},
+  {t:'f', q:'حلّل العدد 196 إلى جداء عوامل أولية', a:'2^2×7^2'},
+  {t:'f', q:'حلّل العدد 210 إلى جداء عوامل أولية', a:'2×3×5×7'},
+  {t:'f', q:'حلّل العدد 300 إلى جداء عوامل أولية', a:'2^2×3×5^2'},
+  {t:'f', q:'حلّل العدد 350 إلى جداء عوامل أولية', a:'2×5^2×7'},
+  {t:'f', q:'حلّل العدد 512 إلى جداء عوامل أولية', a:'2^9'},
+
+  /* PGCD */
+  {t:'p', q:'احسب PGCD(12 ; 18)', a:'6'},
+  {t:'p', q:'احسب PGCD(24 ; 36)', a:'12'},
+  {t:'p', q:'احسب PGCD(45 ; 60)', a:'15'},
+  {t:'p', q:'احسب PGCD(56 ; 70)', a:'14'},
+  {t:'p', q:'احسب PGCD(84 ; 126)', a:'42'},
+  {t:'p', q:'احسب PGCD(100 ; 75)', a:'25'},
+  {t:'p', q:'احسب PGCD(48 ; 180)', a:'12'},
+  {t:'p', q:'احسب PGCD(35 ; 48)', a:'1'},
+  {t:'p', q:'احسب PGCD(121 ; 33)', a:'11'},
+  {t:'p', q:'احسب PGCD(108 ; 72)', a:'36'},
+  {t:'p', q:'احسب PGCD(91 ; 130)', a:'13'},
+  {t:'p', q:'احسب PGCD(360 ; 420)', a:'60'},
+
+  /* PPCM */
+  {t:'m', q:'احسب PPCM(4 ; 6)', a:'12'},
+  {t:'m', q:'احسب PPCM(8 ; 12)', a:'24'},
+  {t:'m', q:'احسب PPCM(15 ; 20)', a:'60'},
+  {t:'m', q:'احسب PPCM(9 ; 12)', a:'36'},
+  {t:'m', q:'احسب PPCM(7 ; 11)', a:'77'},
+  {t:'m', q:'احسب PPCM(14 ; 21)', a:'42'},
+  {t:'m', q:'احسب PPCM(18 ; 24)', a:'72'},
+  {t:'m', q:'احسب PPCM(10 ; 25)', a:'50'},
+  {t:'m', q:'احسب PPCM(16 ; 20)', a:'80'},
+  {t:'m', q:'احسب PPCM(30 ; 45)', a:'90'},
+  {t:'m', q:'احسب PPCM(12 ; 35)', a:'420'},
+  {t:'m', q:'احسب PPCM(6 ; 8 ; 10)', a:'120'},
+
+  /* الأعداد العشرية */
+  {t:'d', q:'احسب: 2,5 + 3,75', a:'6.25'},
+  {t:'d', q:'احسب: 12,4 + 0,68', a:'13.08'},
+  {t:'d', q:'احسب: 7,309 + 2,691', a:'10'},
+  {t:'d', q:'احسب: 0,125 + 0,375', a:'0.5'},
+  {t:'d', q:'احسب: 3,2 + 4,08 + 1,5', a:'8.78'},
+  {t:'d', q:'احسب: 45,7 + 9,36', a:'55.06'},
+  {t:'d', q:'احسب: 0,9 + 0,99', a:'1.89'},
+  {t:'d', q:'اشترى علي كراسة بـ 2,350 دينار وقلما بـ 1,25 دينار. ما المبلغ الجملي الذي دفعه؟ (بالدينار)', a:'3.6'},
+
+  /* التناظر المحوري */
+  {t:'s', q:'كم عدد محاور التناظر لمربّع؟', a:'4'},
+  {t:'s', q:'كم عدد محاور التناظر لمثلث متساوي الأضلاع؟', a:'3'},
+  {t:'s', q:'كم عدد محاور التناظر لمستطيل ليس مربعا؟', a:'2'},
+  {t:'s', q:'كم عدد محاور التناظر لحرف A الكبير؟', a:'1'},
+  {t:'s', q:'ما إحداثيات النقطة المتناظرة للنقطة A(2 ; 3) بالنسبة إلى محور الفواصل؟ (اكتب على الشكل (س ; ص))', a:'(2;-3)'},
+  {t:'s', q:'كم عدد محاور التناظر لقطعة مستقيم [AB]؟', a:'2'},
+
+  /* التناظر المحوري: حفظ المسافات والزوايا */
+  {t:'s', q:'القطعة [AB] طولها 7 cm. ما طول قطعتها المتناظرة [A\'B\'] بالنسبة إلى محور؟ (بالسنتيمتر)', a:'7'},
+  {t:'s', q:'الزاوية ∠ABC قياسها 40°. ما قياس الزاوية المتناظرة ∠A\'B\'C\' ؟ (بالدرجة)', a:'40'},
+  {t:'s', q:'النقطة M تبعد 5 cm عن المحور (d). ما بُعد النقطة المتناظرة M\' عن المحور (d)؟ (بالسنتيمتر)', a:'5'},
+  {t:'s', q:'النقطة M تبعد 3 cm عن المحور (d)، و M\' نقطتها المتناظرة. ما المسافة MM\' ؟ (بالسنتيمتر)', a:'6'},
+  {t:'s', q:'المثلث ABC محيطه 18 cm. ما محيط المثلث المتناظر A\'B\'C\' ؟ (بالسنتيمتر)', a:'18'},
+  {t:'s', q:'مجموع زوايا المثلث ABC يساوي 180°. ما مجموع زوايا المثلث المتناظر A\'B\'C\' ؟ (بالدرجة)', a:'180'}
+];
+
+/* ---------- التحقق من الإجابة ---------- */
+function checkAnswer(item, raw){
+  const u = raw.trim();
+  if(!u) return false;
+  if(item.t === 'f'){
+    const SUP = {'²':'2','³':'3'};
+    const norm = s => s
+      .toLowerCase()
+      .replace(/[²³]/g, c => '^' + SUP[c])
+      .replace(/\s+/g,'')
+      .replace(/\*\*/g,'^')
+      .replace(/[x*·×]/g,'×')
+      .split('×').filter(Boolean).sort().join('×');
+    return norm(u) === norm(item.a);
+  }
+  if(isNaN(parseFloat(item.a))){
+    const norm = s => s.replace(/\s+/g,'').replace(/;/g,',').toLowerCase();
+    return norm(u) === norm(item.a);
+  }
+  const n = parseFloat(u.replace(/\s+/g,'').replace(',','.'));
+  return !isNaN(n) && Math.abs(n - parseFloat(item.a)) < 1e-9;
+}
+
+/* ---------- بناء الواجهة ---------- */
+const list = document.getElementById('list');
+const solved = new Set();
+let currentTopic = 'all';
+
+Q.forEach((item, i) => {
+  const T = TOPICS[item.t];
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.style.setProperty('--c', T.color);
+  card.dataset.topic = item.t;
+  card.innerHTML = `
+    <div class="head">
+      <span class="num">${i+1}</span>
+      <span class="tag">${T.name}</span>
+    </div>
+    <p class="q">${item.q.replace(/(PGCD|PPCM)\(([^)]*)\)/g,(m)=>`<span class="ltr">${m}</span>`)}</p>
+    <div class="row">
+      <input type="text" inputmode="${item.t==='f'?'text':'decimal'}" autocomplete="off" aria-label="إجابة التمرين ${i+1}" placeholder="اكتب الجواب" data-i="${i}">
+      <button class="btn primary check" type="button">تحقق</button>
+      <button class="btn ghost hintBtn" type="button">تلميح</button>
+      <button class="btn ghost ansBtn" type="button">الجواب</button>
+    </div>
+    ${item.t==='f' ? `<div class="symbols" aria-label="رموز مساعدة">
+      <button class="sym" type="button" data-s="×">×</button>
+      <button class="sym" type="button" data-s="^">^</button>
+      <button class="sym" type="button" data-s="²">²</button>
+      <button class="sym" type="button" data-s="³">³</button>
+    </div>` : ''}
+    <div class="msg" aria-live="polite"></div>
+    <div class="hint">💡 ${T.hint}</div>
+    <div class="answer">الجواب الصحيح: <span class="ltr">${item.a.replace('^','^')}</span></div>
+  `;
+  list.appendChild(card);
+
+  const input = card.querySelector('input');
+  card.querySelectorAll('.sym').forEach(b => b.addEventListener('click', () => {
+    const st = input.selectionStart ?? input.value.length;
+    const en = input.selectionEnd ?? st;
+    const s = b.dataset.s;
+    input.value = input.value.slice(0, st) + s + input.value.slice(en);
+    input.focus();
+    input.setSelectionRange(st + s.length, st + s.length);
+    input.classList.remove('bad');
+  }));
+  const msg = card.querySelector('.msg');
+  const ans = card.querySelector('.answer');
+
+  function verify(){
+    if(solved.has(i)) return;
+    const ok = checkAnswer(item, input.value);
+    if(ok){
+      solved.add(i);
+      card.classList.add('done');
+      input.classList.remove('bad');
+      input.classList.add('good');
+      input.disabled = true;
+      msg.textContent = 'أحسنت! 🎉';
+      msg.className = 'msg ok';
+      ans.classList.remove('show');
+      updateProgress();
+    }else{
+      input.classList.remove('bad');
+      void input.offsetWidth;
+      input.classList.add('bad');
+      msg.textContent = input.value.trim() ? 'ليست صحيحة، حاول مجددا.' : 'اكتب إجابتك أولا.';
+      msg.className = 'msg no';
+    }
+  }
+
+  card.querySelector('.check').addEventListener('click', verify);
+  input.addEventListener('keydown', e => { if(e.key === 'Enter') verify(); });
+  input.addEventListener('input', () => input.classList.remove('bad'));
+  card.querySelector('.hintBtn').addEventListener('click', e => {
+    card.querySelector('.hint').classList.toggle('show');
+  });
+  card.querySelector('.ansBtn').addEventListener('click', () => {
+    ans.classList.add('show');
+  });
+});
+
+/* ---------- التقدم ---------- */
+function updateProgress(){
+  const n = solved.size;
+  document.getElementById('score').textContent = n;
+  const pct = (n / Q.length) * 100;
+  document.getElementById('bar').style.width = pct + '%';
+  document.querySelector('.bar').setAttribute('aria-valuenow', n);
+  document.getElementById('finish').classList.toggle('show', n === Q.length);
+}
+
+/* ---------- التصفية ---------- */
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    currentTopic = tab.dataset.topic;
+    document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t === tab));
+    document.querySelectorAll('.card').forEach(c => {
+      c.classList.toggle('hidden', currentTopic !== 'all' && c.dataset.topic !== currentTopic);
+    });
+  });
+});
+
+/* ---------- إعادة البدء ---------- */
+document.getElementById('resetBtn').addEventListener('click', () => {
+  solved.clear();
+  document.querySelectorAll('.card').forEach(card => {
+    card.classList.remove('done');
+    const input = card.querySelector('input');
+    input.value = '';
+    input.disabled = false;
+    input.classList.remove('good','bad');
+    card.querySelector('.msg').textContent = '';
+    card.querySelector('.msg').className = 'msg';
+    card.querySelector('.hint').classList.remove('show');
+    card.querySelector('.answer').classList.remove('show');
+  });
+  updateProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+</script>
+</body>
+</html>
