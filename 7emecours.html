@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Rayyan - ملخصات الرياضيات (السنة السابعة أساسي)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Tajawal pour une typographie arabe claire et moderne -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Configuration personnalisée de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0f2b46',
+                            navyLight: '#1a4269',
+                            teal: '#0d9488',
+                            tealLight: '#14b8a6',
+                            tealSoft: '#ccfbf1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Styles pour des formules mathématiques lisibles (LTR à l'intérieur d'un document RTL) */
+        .math {
+            direction: ltr;
+            display: inline-block;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            unicode-bidi: isolate;
+        }
+        /* Animation fluide de l'accordéon via CSS Grid */
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s ease-out;
+        }
+        .accordion-item.open .accordion-content {
+            grid-template-rows: 1fr;
+        }
+        .accordion-inner {
+            overflow: hidden;
+        }
+        .accordion-chevron {
+            transition: transform 0.3s ease;
+        }
+        .accordion-item.open .accordion-chevron {
+            transform: rotate(180deg);
+        }
+        /* Fraction CSS propre pour la notation mathématique tunisienne */
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 3px;
+            font-size: 0.9em;
+            line-height: 1.1;
+        }
+        .frac .num {
+            border-bottom: 1.5px solid currentColor;
+            padding: 0 4px 1px 4px;
+        }
+        .frac .den {
+            padding: 1px 4px 0 4px;
+        }
+        /* Barre de défilement douce */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- En-tête (Header) compact et NON collant (non-sticky) -->
+    <header class="bg-gradient-to-l from-brand-navy via-brand-navyLight to-brand-teal text-white shadow-md">
+        <div class="max-w-5xl mx-auto px-4 py-4 sm:py-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <!-- Logo et Titre -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center border border-white/25 shrink-0">
+                        <svg class="w-6 h-6 text-teal-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center flex-wrap gap-x-2">
+                            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Al Rayyan</h1>
+                            <span class="text-xs sm:text-sm text-teal-200 font-medium dir-ltr math">@alrayyanmathematics</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-200 mt-0.5">ملخصات الرياضيات - السنة السابعة أساسي</p>
+                    </div>
+                </div>
+
+                <!-- Lien vers la page d'accueil index.html -->
+                <a href="index.html" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white text-brand-navy font-bold text-sm hover:bg-teal-50 transition shadow-sm shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    <span>العودة إلى الرئيسية</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenu Principal -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- Barre de recherche, filtres et bouton Tout ouvrir / Tout fermer -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-6">
+            <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+                <!-- Champ de recherche -->
+                <div class="relative flex-1">
+                    <svg class="w-5 h-5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="ابحث عن درس (مثال: القوى، PGCD، الموسط، الزوايا...)"
+                        class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-teal focus:border-brand-teal transition">
+                </div>
+
+                <!-- Filtres par catégorie -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-bold transition bg-brand-navy text-white shadow-sm">
+                        الكل (13)
+                    </button>
+                    <button type="button" data-filter="algebre" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+                        الجبر (7)
+                    </button>
+                    <button type="button" data-filter="geometrie" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+                        الهندسة (6)
+                    </button>
+                    <!-- Bouton discret Tout ouvrir / Tout fermer -->
+                    <button type="button" id="toggleAllBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-teal-200 text-brand-teal bg-teal-50 hover:bg-teal-100 transition inline-flex items-center gap-1.5 mr-auto md:mr-2">
+                        <svg id="toggleAllIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                        </svg>
+                        <span id="toggleAllText">توسيع الكل</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Message si aucun résultat -->
+        <div id="noResults" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200">
+            <svg class="w-12 h-12 text-slate-300 mx-auto mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+            </svg>
+            <p class="text-slate-600 font-bold">لم يتم العثور على دروس مطابقة لبحثك</p>
+            <p class="text-slate-400 text-sm mt-1">جرّب كتابة كلمة أخرى أو اختر "الكل"</p>
+        </div>
+
+        <!-- ========================================= -->
+        <!-- القسم الأول : الجبر (Algèbre)             -->
+        <!-- ========================================= -->
+        <section id="section-algebre" class="category-section mb-8">
+            <div class="flex items-center gap-2.5 mb-4">
+                <span class="w-2.5 h-7 rounded-full bg-brand-navy inline-block"></span>
+                <h2 class="text-xl font-extrabold text-brand-navy">القسم الأول : الجبر</h2>
+                <span class="text-xs font-bold bg-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full">7 دروس</span>
+            </div>
+
+            <div class="space-y-3">
+
+                <!-- 1. الجمع والطرح في مجموعة الأعداد الصحيحة الطبيعية -->
+                <article class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition hover:border-teal-300" data-category="algebre" data-keywords="الجمع الطرح الأعداد الصحيحة الطبيعية التبديلية التجميعية المحايد المعادلات">
+                    <button type="button" class="accordion-header w-full text-right px-4 sm:px-5 py-4 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-brand-navy text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg text-slate-900">الجمع والطرح في مجموعة الأعداد الصحيحة الطبيعية</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">خواص الجمع • الفرق • المعادلات البسيطة</p>
+                            </div>
+                        </div>
+                        <svg class="accordion-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner border-t border-slate-100 px-4 sm:px-5 py-4 bg-slate-50/50 space-y-3 text-sm sm:text-base leading-relaxed">
+                            <div>
+                                <h4 class="font-bold text-brand-navy mb-1">• خواص الجمع :</h4>
+                                <ul class="list-disc list-inside space-y-1 text-slate-700 mr-2">
+                                    <li><strong>التبديلية :</strong> لا يتغير المجموع إذا غيّرنا ترتيب حدّيه: <span class="math font-semibold bg-white px-2 py-0.5 rounded border border-slate-200">a + b = b + a</span></li>
+                                    <li><strong>التجميعية :</strong> لا يتغير المجموع إذا جمّعنا حدوده بطريقة مختلفة: <span class="math font-semibold bg-white px-2 py-0.5 rounded border border-slate-200">(a + b) + c = a + (b + c)</span></li>
+                                    <li><strong>العنصر المحايد (0) :</strong> إضافة الصفر لا تغيّر العدد: <span class="math font-semibold bg-white px-2 py-0.5 rounded border border-slate-200">a + 0 = 0 + a = a</span></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-navy mb-1">• الفرق والمعادلات البسيطة :</h4>
+                                <ul class="list-disc list-inside space-y-1 text-slate-700 mr-2">
+                                    <li>إذا كان <span class="math font-semibold">a &ge; b</span> فإن الفرق <span class="math font-semibold">a &minus; b = c</span> يعني <span class="math font-semibold">b + c = a</span>.</li>
+                                    <li>حل المعادلة <span class="math font-semibold bg-white px-2 py-0.5 rounded border border-slate-200">x + a = b</span> (مع <span class="math">b &ge; a</span>) هو <span class="math font-semibold bg-white px-2 py-0.5 rounded border border-slate-200">x = b &minus; a</span>.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-teal-50 border border-teal-200 rounded-xl p-3">
+                                <span class="font-bold text-brand-teal">مثال محلول :</span>
+                                <span class="text-slate-700"> حلّ المعادلة <span class="math font-semibold">x + 17 = 42</span> : لدينا <span class="math font-semibold">x = 42 &minus; 17 = 25</span>. وللحساب الذهني: <span class="math font-semibold">18 + 35 + 12 = (18 + 12) + 35 = 30 + 35 = 65</span>.</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. الأعداد العشرية (الجمع والطرح) -->
+                <article class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition hover:border-teal-300" data-category="algebre" data-keywords="الأعداد العشرية الفاصلة الجمع الطرح الترتيب المقارنة">
+                    <button type="button" class="accordion-header w-full text-right px-4 sm:px-5 py-4 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-brand-navy text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg text-slate-900">الأعداد العشرية (الجمع والطرح)</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">الكتابة العشرية • الترتيب والمقارنة • ترتيب الفاصلة</p>
+                            </div>
+                        </div>
+                        <svg class="accordion-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner border-t border-slate-100 px-4 sm:px-5 py-4 bg-slate-50/50 space-y-3 text-sm sm:text-base leading-relaxed">
+                            <ul class="list-disc list-inside space-y-1.5 text-slate-700 mr-2">
+                                <li><strong>الكتابة العشرية :</strong> يتكون العدد العشري من جزء صحيح وجزء عشري تفصل بينهما فاصلة (مثال: <span class="math font-semibold">14,35 = 14 + 0,35</span>). إضافة أصفار على يمين الجزء العشري لا تغيّر قيمة العدد (<span class="math">14,35 = 14,350</span>).</li>
+                                <li><strong>المقارنة والترتيب :</strong> نقارن أولاً الجزأين الصحيحين. إذا تساويا، نقارن رقم الأعشار، ثم الأجزاء من المائة، ثم الأجزاء من الألف...</li>
+                                <li><strong>الجمع والطرح :</strong> نضع الأرقام المتوافقة تحت بعضها البعض بحيث تكون <strong>الفاصلة تحت الفاصلة</strong>، ثم نضيف أصفاراً مساعدة عند الحاجة.</li>
+                            </ul>
+                            <div class="bg-teal-50 border border-teal-200 rounded-xl p-3">
+                                <span class="font-bold text-brand-teal">مثال محلول :</span>
+                                <span class="text-slate-700"> احسب <span class="math font-semibold">12,5 + 3,25</span> و <span class="math font-semibold">8,4 &minus; 2,15</span> : نكتب <span class="math font-semibold">12,50 + 3,25 = 15,75</span> و <span class="math font-semibold">8,40 &minus; 2,15 = 6,25</span>.</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. قابلية القسمة في مجموعة الأعداد الصحيحة -->
+                <article class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition hover:border-teal-300" data-category="algebre" data-keywords="قابلية القسمة قواسم مضاعفات 2 3 4 5 9 10 25">
+                    <button type="button" class="accordion-header w-full text-right px-4 sm:px-5 py-4 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-brand-navy text-white font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg text-slate-900">قابلية القسمة في مجموعة الأعداد الصحيحة</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">القواسم والمضاعفات • قواعد 2، 3، 4، 5، 9، 10، 25</p>
+                            </div>
+                        </div>
+                        <svg class="accordion-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner border-t border-slate-100 px-4 sm:px-5 py-4 bg-slate-50/50 space-y-3 text-sm sm:text-base leading-relaxed">
+                            <p class="text-slate-700">يكون العدد الصحيح <span class="math font-semibold">a</span> مضاعفاً لـ <span class="math font-semibold">b</span> (أو <span class="math font-semibold">b</span> قاسماً لـ <span class="math font-semibold">a</span>) إذا وجد عدد صحيح <span class="math font-semibold">k</span> بحيث <span class="math font-semibold bg-white px-2 py-0.5 rounded border border-slate-200">a = b &times; k</span>.</p>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm border-collapse bg-white rounded-xl overflow-hidden border border-slate-200">
+                                    <thead class="bg-brand-navy text-white">
+                                        <tr>
+                                            <th class="py-2 px-3 text-right">القسمة على</th>
+                                            <th class="py-2 px-3 text-right">القاعدة</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                                        <tr><td class="py-2 px-3 font-bold math">2</td><td class="py-2 px-3">رقم آحاده زوجي: <span class="math">0, 2, 4, 6, 8</span></td></tr>
+                                        <tr><td class="py-2 px-3 font-bold math">5</td><td class="py-2 px-3">رقم آحاده <span class="math">0</span> أو <span class="math">5</span></td></tr>
+                                        <tr><td class="py-2 px-3 font-bold math">10</td><td class="py-2 px-3">رقم آحاده <span class="math">0</span></td></tr>
+                                        <tr><td class="py-2 px-3 font-bold math">3</td><td class="py-2 px-3">مجموع أرقامه يقبل القسمة على <span class="math">3</span></td></tr>
+                                        <tr><td class="py-2 px-3 font-bold math">9</td><td class="py-2 px-3">مجموع أرقامه يقبل القسمة على <span class="math">9</span></td></tr>
+                                        <tr><td class="py-2 px-3 font-bold math">4</td><td class="py-2 px-3">العدد المكون من رقمي الآحاد والعشرات يقبل القسمة على <span class="math">4</span></td></tr>
+                                        <tr><td class="py-2 px-3 font-bold math">25</td><td class="py-2 px-3">ينتهي بـ <span class="math">00</span> أو <span class="math">25</span> أو <span class="math">50</span> أو <span class="math">75</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="bg-teal-50 border border-teal-200 rounded-xl p-3">
+                                <span class="font-bold text-brand-teal">مثال محلول :</span>
+                                <span class="text-slate-700"> العدد <span class="math font-semibold">4500</span> يقبل القسمة على <span class="math">2, 5, 10</span> (آحاده 0)، وعلى <span class="math">3, 9</span> (<span class="math">4+5+0+0=9</span>)، وعلى <span class="math">4, 25</span> (ينتهي بـ <span class="math">00</span>).</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. الأعداد الأولية والتفكيك إلى جذاء عوامل أولية -->
+                <article class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition hover:border-teal-300" data-category="algebre" data-keywords="الأعداد الأولية التفكيك جذاء عوامل أولية">
+                    <button type="button" class="accordion-header w-full text-right px-4 sm:px-5 py-4 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-brand-navy text-white font-extrabold text-sm flex items-center justify-center shrink-0">4</span>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg text-slate-900">الأعداد الأولية والتفكيك إلى جذاء عوامل أولية</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">تعريف العدد الأولي • طريقة التفكيك</p>
+                            </div>
+                        </div>
+                        <svg class="accordion-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner border-t border-slate-100 px-4 sm:px-5 py-4 bg-slate-50/50 space-y-3 text-sm sm:text-base leading-relaxed">
+                            <ul class="list-disc list-inside space-y-1.5 text-slate-700 mr-2">
+                                <li><strong>العدد الأولي :</strong> هو عدد صحيح طبيعي يقبل قاسمين مختلفين فقط هما <span class="math font-semibold">1</span> ونفسه. (العدد <span class="math">0</span> و <span class="math">1</span> ليسا أوليين).</li>
+                                <li><strong>قائمة الأعداد الأولية الأولى :</strong> <span class="math font-semibold bg-white px-2 py-0.5 rounded border border-slate-200">2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31...</span> (العدد <span class="math">2</span> هو العدد الأولي الزوجي الوحيد).</li>
+                                <li><strong>طريقة التفكيك :</strong> نقسم العدد بالتتالي على أصغر عدد أولي يقسمه، ونكرّر العملية على خارج القسمة حتى نصل إلى <span class="math">1</span>.</li>
+                            </ul>
+                            <div class="bg-teal-50 border border-teal-200 rounded-xl p-3">
+                                <span class="font-bold text-brand-teal">مثال محلول :</span>
+                                <span class="text-slate-700"> فكّك العدد <span class="math font-semibold">120</span> : نقسم <span class="math">120 &divide; 2 = 60</span>، ثم <span class="math">60 &divide; 2 = 30</span>، ثم <span class="math">30 &divide; 2 = 15</span>، ثم <span class="math">15 &divide; 3 = 5</span>، ثم <span class="math">5 &divide; 5 = 1</span>. إذن: <span class="math font-bold">120 = 2<sup>3</sup> &times; 3 &times; 5</span>.</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5. القاسم المشترك الأكبر (PGCD) والمضاعف المشترك الأصغر (PPCM) -->
+                <article class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition hover:border-teal-300" data-category="algebre" data-keywords="القاسم المشترك الأكبر المضاعف المشترك الأصغر PGCD PPCM">
+                    <button type="button" class="accordion-header w-full text-right px-4 sm:px-5 py-4 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-brand-navy text-white font-extrabold text-sm flex items-center justify-center shrink-0">5</span>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg text-slate-900">القاسم المشترك الأكبر (<span class="math">PGCD</span>) والمضاعف المشترك الأصغر (<span class="math">PPCM</span>)</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">الحساب بالتفكيك إلى عوامل أولية • العلاقة الأساسية</p>
+                            </div>
+                        </div>
+                        <svg class="accordion-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner border-t border-slate-100 px-4 sm:px-5 py-4 bg-slate-50/50 space-y-3 text-sm sm:text-base leading-relaxed">
+                            <ul class="list-disc list-inside space-y-1.5 text-slate-700 mr-2">
+                                <li><strong><span class="math">PGCD(a, b)</span> (القاسم المشترك الأكبر) :</strong> هو جذاء العوامل الأولية <strong>المشتركة فقط</strong> مأخوذة بـ <strong>أصغر أس</strong>.</li>
+                                <li><strong><span class="math">PPCM(a, b)</span> (المضاعف المشترك الأصغر) :</strong> هو جذاء العوامل الأولية <strong>المشتركة وغير المشتركة</strong> مأخوذة بـ <strong>أكبر أس</strong>.</li>
+                                <li><strong>العلاقة الأساسية :</strong> لكل عددين صحيحين طبيعيين غير منعدمين <span class="math">a</span> و <span class="math">b</span>: <span class="math font-bold bg-white px-2 py-0.5 rounded border border-slate-200">PGCD(a, b) &times; PPCM(a, b) = a &times; b</span></li>
+                            </ul>
+                            <div class="bg-teal-50 border border-teal-200 rounded-xl p-3">
+                                <span class="font-bold text-brand-teal">مثال محلول :</span>
+                                <span class="text-slate-700"> لدينا <span class="math font-semibold">12 = 2<sup>2</sup> &times; 3</span> و <span class="math font-semibold">18 = 2 &times; 3<sup>2</sup></span>. إذن: <span class="math font-bold">PGCD(12, 18) = 2 &times; 3 = 6</span> و <span class="math font-bold">PPCM(12, 18) = 2<sup>2</sup> &times; 3<sup>2</sup> = 36</span>. (تحقّق: <span class="math">6 &times; 36 = 216 = 12 &times; 18</span>).</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. القوى في مجموعة الأعداد الصحيحة الطبيعية -->
+                <article class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition hover:border-teal-300" data-category="algebre" data-keywords="القوى الأس الأساس قوة القوة">
+                    <button type="button" class="accordion-header w-full text-right px-4 sm:px-5 py-4 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-brand-navy text-white font-extrabold text-sm flex items-center justify-center shrink-0">6</span>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg text-slate-900">القوى في مجموعة الأعداد الصحيحة الطبيعية</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">التعريف • حالات خاصة • قواعد الحساب</p>
+                            </div>
+                        </div>
+                        <svg class="accordion-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner border-t border-slate-100 px-4 sm:px-5 py-4 bg-slate-50/50 space-y-3 text-sm sm:text-base leading-relaxed">
+                            <ul class="list-disc list-inside space-y-1.5 text-slate-700 mr-2">
+                                <li><strong>التعريف :</strong> لعدد <span class="math">a</span> وعدد صحيح <span class="math">n &ge; 2</span>: <span class="math font-semibold">a<sup>n</sup> = a &times; a &times; ... &times; a</span> (<span class="math">n</span> من العوامل).</li>
+                                <li><strong>حالات خاصة :</strong> لكل عدد غير منعدم <span class="math">a</span>: <span class="math font-semibold bg-white px-2 py-0.5 rounded border border-slate-200">a<sup>0</sup> = 1</span> و <span class="math font-semibold bg-white px-2 py-0.5 rounded border border-slate-200">a<sup>1</sup> = a</span>.</li>
+                                <li><strong>جذاء قوتين لهما نفس الأساس :</strong> <span class="math font-semibold bg-white px-2 py-0.5 rounded border border-slate-200">a<sup>m</sup> &times; a<sup>n</sup> = a<sup>m+n</sup></span></li>
+                                <li><strong>قوة القوة :</strong> <span class="math font-semibold bg-white px-2 py-0.5 rounded border border-slate-200">(a<sup>m</sup>)<sup>n</sup> = a<sup>m&times;n</sup></span></li>
+                                <li><strong>جذاء قوتين لهما نفس الأس :</strong> <span class="math font-semibold bg-white px-2 py-0.5 rounded border border-slate-200">a<sup>n</sup> &times; b<sup>n</sup> = (a &times; b)<sup>n</sup></span></li>
+                            </ul>
+                            <div class="bg-teal-50 border border-teal-200 rounded-xl p-3">
+                                <span class="font-bold text-brand-teal">مثال محلول :</span>
+                                <span class="text-slate-700"> اختصر العبارة: <span class="math font-semibold">2<sup>3</sup> &times; 2<sup>4</sup> = 2<sup>3+4</sup> = 2<sup>7</sup></span> ، و <span class="math font-semibold">(5<sup>2</sup>)<sup>3</sup> = 5<sup>2&times;3</sup> = 5<sup>6</sup></span> ، و <span class="math font-semibold">2<sup>4</sup> &times; 5<sup>4</sup> = (2 &times; 5)<sup>4</sup> = 10<sup>4</sup> = 10000</span>.</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 7. الأعداد الكسرية (الجمع والطرح) -->
+                <article class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition hover:border-teal-300" data-category="algebre" data-keywords="الأعداد الكسرية الكسور توحيد المقامات الاختزال الجمع الطرح">
+                    <button type="button" class="accordion-header w-full text-right px-4 sm:px-5 py-4 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-brand-navy text-white font-extrabold text-sm flex items-center justify-center shrink-0">7</span>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg text-slate-900">الأعداد الكسرية (الجمع والطرح)</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">توحيد المقامات • الجمع والطرح • الاختزال</p>
+                            </div>
+                        </div>
+                        <svg class="accordion-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner border-t border-slate-100 px-4 sm:px-5 py-4 bg-slate-50/50 space-y-3 text-sm sm:text-base leading-relaxed">
+                            <ul class="list-disc list-inside space-y-2 text-slate-700 mr-2">
+                                <li><strong>نفس المقام :</strong> نحتفظ بالمقام ونجمع أو نطرح البسطين:
+                                    <span class="math font-semibold bg-white px-2 py-1 rounded border border-slate-200 mt-1">
+                                        <span class="frac"><span class="num">a</span><span class="den">c</span></span> + <span class="frac"><span class="num">b</span><span class="den">c</span></span> = <span class="frac"><span class="num">a + b</span><span class="den">c</span></span>
+                                    </span>
+                                </li>
+                                <li><strong>مقامان مختلفان :</strong> نوحّد المقامين أولاً (باستعمال المضاعف المشترك الأصغر <span class="math">PPCM</span> للمقامين)، ثم نجمع أو نطرح.</li>
+                                <li><strong>الاختزال إلى أبسط شكل :</strong> نقسم البسط والمقام على القاسم المشترك الأكبر لهما (<span class="math">PGCD</span>).</li>
+                            </ul>
+                            <div class="bg-teal-50 border border-teal-200 rounded-xl p-3">
+                                <span class="font-bold text-brand-teal">مثال محلول :</span>
+                                <span class="text-slate-700"> احسب واختزل:
+                                    <span class="math font-semibold">
+                                        <span class="frac"><span class="num">1</span><span class="den">6</span></span> + <span class="frac"><span class="num">3</span><span class="den">4</span></span> = <span class="frac"><span class="num">2</span><span class="den">12</span></span> + <span class="frac"><span class="num">9</span><span class="den">12</span></span> = <span class="frac"><span class="num">11</span><span class="den">12</span></span>
+                                    </span>
+                                    (مقام مشترك <span class="math">PPCM(6,4) = 12</span>).
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- القسم الثاني : الهندسة (Géométrie)        -->
+        <!-- ========================================= -->
+        <section id="section-geometrie" class="category-section">
+            <div class="flex items-center gap-2.5 mb-4">
+                <span class="w-2.5 h-7 rounded-full bg-brand-teal inline-block"></span>
+                <h2 class="text-xl font-extrabold text-brand-navy">القسم الثاني : الهندسة</h2>
+                <span class="text-xs font-bold bg-teal-100 text-brand-teal px-2.5 py-0.5 rounded-full">6 دروس</span>
+            </div>
+
+            <div class="space-y-3">
+
+                <!-- 8. الموسط العمودي لقطعة مستقيم -->
+                <article class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition hover:border-teal-300" data-category="geometrie" data-keywords="الموسط العمودي قطعة مستقيم البركار المسطرة">
+                    <button type="button" class="accordion-header w-full text-right px-4 sm:px-5 py-4 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-brand-teal text-white font-extrabold text-sm flex items-center justify-center shrink-0">8</span>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg text-slate-900">الموسط العمودي لقطعة مستقيم</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">التعريف • الخاصية الأساسية • طريقة الرسم بالبركار</p>
+                            </div>
+                        </div>
+                        <svg class="accordion-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner border-t border-slate-100 px-4 sm:px-5 py-4 bg-slate-50/50 space-y-3 text-sm sm:text-base leading-relaxed">
+                            <ul class="list-disc list-inside space-y-1.5 text-slate-700 mr-2">
+                                <li><strong>التعريف :</strong> الموسط العمودي لقطعة مستقيم <span class="math">[AB]</span> هو المستقيم العمودي على <span class="math">(AB)</span> والذي يمرّ من منتصفها <span class="math">I</span>.</li>
+                                <li><strong>الخاصية الأساسية :</strong> كل نقطة <span class="math">M</span> تنتمي إلى الموسط العمودي لـ <span class="math">[AB]</span> تبعد نفس البعد عن طرفي القطعة: <span class="math font-semibold bg-white px-2 py-0.5 rounded border border-slate-200">MA = MB</span> (والعكس صحيح).</li>
+                                <li><strong>الرسم بالبركار والمسطرة :</strong> نفتح البركار بفتحة أكبر من نصف <span class="math">AB</span>، ثم نرسم قوسين من <span class="math">A</span> وقوسين من <span class="math">B</span> يتقاطعان في نقطتين، ثم نصل بينهما بالمسطرة.</li>
+                            </ul>
+                            <div class="bg-teal-50 border border-teal-200 rounded-xl p-3">
+                                <span class="font-bold text-brand-teal">مثال محلول :</span>
+                                <span class="text-slate-700"> إذا كانت النقطة <span class="math">M</span> تنتمي إلى الموسط العمودي لـ <span class="math">[AB]</span> وكان <span class="math font-semibold">MA = 5 cm</span>، فإن <span class="math font-semibold">MB = 5 cm</span> مباشرةً والمثلث <span class="math">MAB</span> متقايس الضلعين في <span class="math">M</span>.</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 9. الزوايا -->
+                <article class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition hover:border-teal-300" data-category="geometrie" data-keywords="الزوايا حادة قائمة منفرجة مستقيمة متجاورتان متتامتان متكاملتان متقابلتان بالرأس منصف الزاوية">
+                    <button type="button" class="accordion-header w-full text-right px-4 sm:px-5 py-4 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-brand-teal text-white font-extrabold text-sm flex items-center justify-center shrink-0">9</span>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg text-slate-900">الزوايا</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">الأنواع • المتتامتان والمتكاملتان • المتقابلتان بالرأس • المنصف</p>
+                            </div>
+                        </div>
+                        <svg class="accordion-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner border-t border-slate-100 px-4 sm:px-5 py-4 bg-slate-50/50 space-y-3 text-sm sm:text-base leading-relaxed">
+                            <ul class="list-disc list-inside space-y-1.5 text-slate-700 mr-2">
+                                <li><strong>أنواع الزوايا :</strong> حادة (أقل من <span class="math">90&deg;</span>)، قائمة (<span class="math">90&deg;</span>)، منفرجة (بين <span class="math">90&deg;</span> و <span class="math">180&deg;</span>)، مستقيمة (<span class="math">180&deg;</span>).</li>
+                                <li><strong>زاويتان متجاورتان :</strong> لهما نفس الرأس وضلع مشترك يفصل بينهما.</li>
+                                <li><strong>زاويتان متتامتان :</strong> مجموع قيسيهما يساوي <span class="math font-semibold bg-white px-2 py-0.5 rounded border border-slate-200">90&deg;</span>.</li>
+                                <li><strong>زاويتان متكاملتان :</strong> مجموع قيسيهما يساوي <span class="math font-semibold bg-white px-2 py-0.5 rounded border border-slate-200">180&deg;</span>.</li>
+                                <li><strong>زاويتان متقابلتان بالرأس :</strong> هما زاويتان متقايستان دوماً.</li>
+                                <li><strong>منصف الزاوية :</strong> هو نصف المستقيم الذي يقسم الزاوية إلى زاويتين متجاورتين ومتقايستين.</li>
+                            </ul>
+                            <div class="bg-teal-50 border border-teal-200 rounded-xl p-3">
+                                <span class="font-bold text-brand-teal">مثال محلول :</span>
+                                <span class="text-slate-700"> إذا كانت الزاوية <span class="math">x&Ocirc;y = 35&deg;</span> فإن الزاوية المتممة لها قيسها <span class="math font-semibold">90&deg; &minus; 35&deg; = 55&deg;</span>، والمكملة لها قيسها <span class="math font-semibold">180&deg; &minus; 35&deg; = 145&deg;</span>.</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 10. التناظر المحوري -->
+                <article class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition hover:border-teal-300" data-category="geometrie" data-keywords="التناظر المحوري محور تناظر الأبعاد الاستقامية الزوايا">
+                    <button type="button" class="accordion-header w-full text-right px-4 sm:px-5 py-4 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-brand-teal text-white font-extrabold text-sm flex items-center justify-center shrink-0">10</span>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg text-slate-900">التناظر المحوري</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">مناظرة نقطة وقطعة ومستقيم ودائرة • الخواص</p>
+                            </div>
+                        </div>
+                        <svg class="accordion-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner border-t border-slate-100 px-4 sm:px-5 py-4 bg-slate-50/50 space-y-3 text-sm sm:text-base leading-relaxed">
+                            <ul class="list-disc list-inside space-y-1.5 text-slate-700 mr-2">
+                                <li><strong>مناظرة نقطة <span class="math">A</span> بالنسبة لمحور <span class="math">&Delta;</span> :</strong> هي النقطة <span class="math">A'</span> بحيث يكون <span class="math">&Delta;</span> هو الموسط العمودي للقطعة <span class="math">[AA']</span>. (إذا كانت <span class="math">A &isin; &Delta;</span> فإن <span class="math">A' = A</span>).</li>
+                                <li><strong>الأشكال المناظرة :</strong> مناظر قطعة مستقيم هو قطعة مستقيم تقايسها، ومناظر مستقيم هو مستقيم، ومناظر دائرة مركزها <span class="math">O</span> وشعاعها <span class="math">R</span> هو دائرة مركزها <span class="math">O'</span> ولها نفس الشعاع <span class="math">R</span>.</li>
+                                <li><strong>خواص التناظر المحوري :</strong> يحافظ التناظر المحوري على <strong>الأبعاد</strong>، <strong>الاستقامية</strong>، <strong>قيس الزوايا</strong>، و<strong>التوازي والتعامد</strong>.</li>
+                            </ul>
+                            <div class="bg-teal-50 border border-teal-200 rounded-xl p-3">
+                                <span class="font-bold text-brand-teal">مثال محلول :</span>
+                                <span class="text-slate-700"> إذا كان <span class="math">[A'B']</span> مناظر <span class="math">[AB]</span> بالتناظر المحوري الذي محوره <span class="math">&Delta;</span>، وكان <span class="math font-semibold">AB = 6 cm</span>، فإن <span class="math font-semibold">A'B' = 6 cm</span> لأن التناظر المحوري يحافظ على الأبعاد.</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 11. الرباعيات الخاصة -->
+                <article class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition hover:border-teal-300" data-category="geometrie" data-keywords="الرباعيات الخاصة المستطيل المربع المعين شبه المنحرف">
+                    <button type="button" class="accordion-header w-full text-right px-4 sm:px-5 py-4 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-brand-teal text-white font-extrabold text-sm flex items-center justify-center shrink-0">11</span>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg text-slate-900">الرباعيات الخاصة</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">المستطيل • المربع • المعين • شبه المنحرف</p>
+                            </div>
+                        </div>
+                        <svg class="accordion-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner border-t border-slate-100 px-4 sm:px-5 py-4 bg-slate-50/50 space-y-3 text-sm sm:text-base leading-relaxed">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="bg-white p-3 rounded-xl border border-slate-200">
+                                    <h4 class="font-bold text-brand-navy mb-1">1. المستطيل</h4>
+                                    <p class="text-slate-700 text-sm">له 4 زوايا قائمة، أضلاعه المتقابلة متقايسة ومتوازية، وقطراه <strong>متقايسان ويتقاطعان في منتصفهما</strong>.</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-xl border border-slate-200">
+                                    <h4 class="font-bold text-brand-navy mb-1">2. المعين</h4>
+                                    <p class="text-slate-700 text-sm">أضلاعه الأربعة متقايسة، زواياه المتقابلة متقايسة، وقطراه <strong>متعامدان ويتقاطعان في منتصفهما</strong>.</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-xl border border-slate-200">
+                                    <h4 class="font-bold text-brand-navy mb-1">3. المربع</h4>
+                                    <p class="text-slate-700 text-sm">هو مستطيل ومعين في آن واحد: 4 أضلاع متقايسة، 4 زوايا قائمة، وقطراه <strong>متقايسان ومتعامدان ويتقاطعان في منتصفهما</strong>.</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-xl border border-slate-200">
+                                    <h4 class="font-bold text-brand-navy mb-1">4. شبه المنحرف</h4>
+                                    <p class="text-slate-700 text-sm">رباعي له ضلعان متقابلان متوازيان فقط (يُسميان القاعدتين). في شبه المنحرف متقايس الضلعين يكون القطران متقايسين.</p>
+                                </div>
+                            </div>
+                            <div class="bg-teal-50 border border-teal-200 rounded-xl p-3">
+                                <span class="font-bold text-brand-teal">تذكير مهم :</span>
+                                <span class="text-slate-700"> كل مربع هو مستطيل ومعين، لكن ليس كل مستطيل أو معين مربعاً.</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 12. متوازي الأضلاع -->
+                <article class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition hover:border-teal-300" data-category="geometrie" data-keywords="متوازي الأضلاع الأضلاع المتقابلة الأقطار الزوايا">
+                    <button type="button" class="accordion-header w-full text-right px-4 sm:px-5 py-4 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-brand-teal text-white font-extrabold text-sm flex items-center justify-center shrink-0">12</span>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg text-slate-900">متوازي الأضلاع</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">التعريف • خصائص الأضلاع والأقطار والزوايا</p>
+                            </div>
+                        </div>
+                        <svg class="accordion-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner border-t border-slate-100 px-4 sm:px-5 py-4 bg-slate-50/50 space-y-3 text-sm sm:text-base leading-relaxed">
+                            <p class="text-slate-700">متوازي الأضلاع هو رباعي كل ضلعين متقابلين فيه <strong>متوازيان</strong>.</p>
+                            <ul class="list-disc list-inside space-y-1.5 text-slate-700 mr-2">
+                                <li><strong>الأضلاع :</strong> كل ضلعين متقابلين متقايسان ومتوازيان (<span class="math">AB = DC</span> و <span class="math">AD = BC</span>).</li>
+                                <li><strong>الأقطار :</strong> القطران <span class="math">[AC]</span> و <span class="math">[BD]</span> يتقاطعان في منتصفهما <span class="math">O</span> (مركز تناظر متوازي الأضلاع).</li>
+                                <li><strong>الزوايا :</strong> كل زاويتين متقابلتين متقايستان (<span class="math">A&#770; = C&#770;</span> و <span class="math">B&#770; = D&#770;</span>)، وكل زاويتين متتاليتين متكاملتان (مجموعهما <span class="math">180&deg;</span>).</li>
+                            </ul>
+                            <div class="bg-teal-50 border border-teal-200 rounded-xl p-3">
+                                <span class="font-bold text-brand-teal">مثال محلول :</span>
+                                <span class="text-slate-700"> في متوازي الأضلاع <span class="math">ABCD</span>، إذا كانت الزاوية <span class="math font-semibold">A&#770; = 70&deg;</span>، فإن <span class="math font-semibold">C&#770; = 70&deg;</span> (متقابلتان)، و <span class="math font-semibold">B&#770; = D&#770; = 180&deg; &minus; 70&deg; = 110&deg;</span> (متتاليتان متكاملتان).</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 13. المثلثات والمستقيمات الخاصة -->
+                <article class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition hover:border-teal-300" data-category="geometrie" data-keywords="المثلثات المستقيمات الخاصة الموسطات العمودية الدائرة المحيطة المحاطة منصفات الزوايا الارتفاعات المركز القائم مركز الثقل الثلثين">
+                    <button type="button" class="accordion-header w-full text-right px-4 sm:px-5 py-4 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-brand-teal text-white font-extrabold text-sm flex items-center justify-center shrink-0">13</span>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg text-slate-900">المثلثات والمستقيمات الخاصة</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">الموسطات العمودية • منصفات الزوايا • الارتفاعات • الموسطات ومركز الثقل</p>
+                            </div>
+                        </div>
+                        <svg class="accordion-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner border-t border-slate-100 px-4 sm:px-5 py-4 bg-slate-50/50 space-y-3 text-sm sm:text-base leading-relaxed">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                                    <h4 class="font-bold text-brand-navy mb-1">1. الموسطات العمودية (Médiatrices)</h4>
+                                    <p class="text-slate-700 text-sm">تتلاقى في نقطة واحدة <span class="math font-semibold">O</span> هي <strong>مركز الدائرة المحيطة بالمثلث</strong> (<span class="math">OA = OB = OC</span>).</p>
+                                </div>
+                                <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                                    <h4 class="font-bold text-brand-navy mb-1">2. منصفات الزوايا (Bissectrices)</h4>
+                                    <p class="text-slate-700 text-sm">تتلاقى في نقطة واحدة <span class="math font-semibold">I</span> هي <strong>مركز الدائرة المحاطة بالمثلث</strong> (تمسّ الأضلاع الثلاثة من الداخل).</p>
+                                </div>
+                                <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                                    <h4 class="font-bold text-brand-navy mb-1">3. الارتفاعات (Hauteurs)</h4>
+                                    <p class="text-slate-700 text-sm">المستقيمات المارة من الرأس والعمودية على الضلع المقابل. تتلاقى في نقطة <span class="math font-semibold">H</span> تُسمى <strong>المركز القائم (Orthocentre)</strong>.</p>
+                                </div>
+                                <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                                    <h4 class="font-bold text-brand-navy mb-1">4. الموسطات / المتوسطات (Médianes)</h4>
+                                    <p class="text-slate-700 text-sm">المستقيمات المارة من الرأس ومنتصف الضلع المقابل. تتلاقى في نقطة <span class="math font-semibold">G</span> هي <strong>مركز ثقل المثلث</strong>.</p>
+                                </div>
+                            </div>
+                            <div class="bg-teal-50 border border-teal-200 rounded-xl p-3">
+                                <span class="font-bold text-brand-teal">قاعدة الثلثين (2/3) لمركز الثقل :</span>
+                                <span class="text-slate-700"> إذا كان <span class="math">[AA']</span> موسطاً في المثلث <span class="math">ABC</span> و <span class="math">G</span> مركز ثقله، فإن:
+                                    <span class="math font-bold">
+                                        AG = <span class="frac"><span class="num">2</span><span class="den">3</span></span> AA'
+                                    </span>
+                                    و
+                                    <span class="math font-bold">
+                                        GA' = <span class="frac"><span class="num">1</span><span class="den">3</span></span> AA'
+                                    </span>.
+                                    مثال: إذا كان <span class="math">AA' = 9 cm</span> فإن <span class="math font-semibold">AG = 6 cm</span> و <span class="math font-semibold">GA' = 3 cm</span>.
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pied de page (Footer) -->
+    <footer class="bg-brand-navy text-slate-300 mt-10">
+        <div class="max-w-5xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
+            <p class="font-medium text-center sm:text-right">
+                &copy; Al Rayyan Mathematics - <span class="text-teal-300 math">@alrayyanmathematics</span>
+            </p>
+            <a href="index.html" class="inline-flex items-center gap-1.5 text-white hover:text-teal-300 font-bold transition">
+                <span>العودة إلى الصفحة الرئيسية (index.html)</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                </svg>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Script d'interactivité (Accordéon, Filtres, Recherche, Tout ouvrir / Tout fermer) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const searchInput = document.getElementById('searchInput');
+            const toggleAllBtn = document.getElementById('toggleAllBtn');
+            const toggleAllText = document.getElementById('toggleAllText');
+            const noResults = document.getElementById('noResults');
+            const sectionAlgebre = document.getElementById('section-algebre');
+            const sectionGeometrie = document.getElementById('section-geometrie');
+
+            let currentFilter = 'all';
+            let allExpanded = false;
+
+            // 1. Ouvrir / Fermer une carte accordéon au clic
+            accordionItems.forEach(item => {
+                const header = item.querySelector('.accordion-header');
+                header.addEventListener('click', () => {
+                    item.classList.toggle('open');
+                });
+            });
+
+            // 2. Filtrer par catégorie + Recherche
+            function applyFilters() {
+                const query = searchInput.value.trim().toLowerCase();
+                let visibleAlgebre = 0;
+                let visibleGeometrie = 0;
+
+                accordionItems.forEach(item => {
+                    const category = item.dataset.category;
+                    const text = (item.textContent + ' ' + (item.dataset.keywords || '')).toLowerCase();
+
+                    const matchesCategory = (currentFilter === 'all' || currentFilter === category);
+                    const matchesSearch = (query === '' || text.includes(query));
+
+                    if (matchesCategory && matchesSearch) {
+                        item.classList.remove('hidden');
+                        if (category === 'algebre') visibleAlgebre++;
+                        if (category === 'geometrie') visibleGeometrie++;
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+
+                sectionAlgebre.classList.toggle('hidden', visibleAlgebre === 0);
+                sectionGeometrie.classList.toggle('hidden', visibleGeometrie === 0);
+                noResults.classList.toggle('hidden', (visibleAlgebre + visibleGeometrie) > 0);
+            }
+
+            // Boutons de filtre
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentFilter = btn.dataset.filter;
+                    filterButtons.forEach(b => {
+                        b.classList.remove('bg-brand-navy', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-slate-100', 'text-slate-700');
+                    });
+                    btn.classList.add('bg-brand-navy', 'text-white', 'shadow-sm');
+                    btn.classList.remove('bg-slate-100', 'text-slate-700');
+                    applyFilters();
+                });
+            });
+
+            // Recherche en temps réel
+            searchInput.addEventListener('input', applyFilters);
+
+            // 3. Bouton Tout ouvrir / Tout fermer
+            toggleAllBtn.addEventListener('click', () => {
+                allExpanded = !allExpanded;
+                accordionItems.forEach(item => {
+                    if (!item.classList.contains('hidden')) {
+                        item.classList.toggle('open', allExpanded);
+                    }
+                });
+                toggleAllText.textContent = allExpanded ? 'طي الكل' : 'توسيع الكل';
+            });
+        });
+    </script>
+</body>
+</html>
